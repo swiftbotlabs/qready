@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qready"
+version = "0.1.0"
+description = "Quantum and BN254 readiness scanner for Solana programs: program ID or repo in, findings and migration paths out."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "Swift Bot Labs" }]
+keywords = ["solana", "post-quantum", "bn254", "security", "scanner"]
+
+[project.scripts]
+qready = "qready.cli:main"
+
+[tool.setuptools]
+packages = ["qready"]
+
+[tool.setuptools.package-data]
+qready = ["static/*.html"]

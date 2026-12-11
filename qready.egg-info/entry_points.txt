@@ -1,0 +1,2 @@
+[console_scripts]
+qready = qready.cli:main

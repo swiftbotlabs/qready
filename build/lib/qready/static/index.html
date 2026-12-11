@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qready · quantum readiness for Solana programs</title>
+<style>
+:root{
+  --bg:#0d1117;--panel:#151b23;--line:#2a3340;--text:#e8edf3;--muted:#93a1b2;--accent:#7ee0c3;
+  --crit:#ff5d6c;--high:#ff8a5c;--med:#ffcc4d;--low:#6cc4ff;--info:#a5b1c2;--ok:#5fd38d;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+header .brand{font:600 14px var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;max-width:640px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 360px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);
+  font:15px var(--mono);padding:14px 14px;border-radius:10px;outline:none}
+input:focus{border-color:var(--accent)}
+button{background:var(--accent);color:#06261d;border:0;font-weight:700;font-size:15px;padding:0 22px;
+  border-radius:10px;cursor:pointer;min-height:50px}
+@media (max-width:520px){#go{flex:1 1 100%}}
+button:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);font:13px var(--mono);
+  padding:6px 10px;border-radius:999px;cursor:pointer;min-height:0}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+#status{margin:22px 0 0;color:var(--muted);font:14px var(--mono);min-height:20px}
+.verdict{margin:26px 0 8px;padding:20px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.vlabel{display:inline-block;font:800 13px var(--mono);letter-spacing:.08em;padding:6px 10px;border-radius:6px}
+.v-EXPOSED-NOW .vlabel{background:var(--crit);color:#fff}
+.v-QUANTUM-EXPOSED .vlabel{background:var(--high);color:#2b0f00}
+.v-NEEDS-A-PLAN .vlabel{background:var(--med);color:#2b2100}
+.v-LOW-EXPOSURE .vlabel{background:var(--ok);color:#03210f}
+.vtext{font-size:19px;margin:12px 0 4px;font-weight:600}
+.target{font:13px var(--mono);color:var(--muted);word-break:break-all}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:14px 0 0;font-size:13px}
+dl.meta dt{color:var(--muted)} dl.meta dd{margin:0;font-family:var(--mono);word-break:break-all}
+.finding{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:12px;background:var(--panel);
+  padding:16px 18px;margin:14px 0}
+.finding.critical{border-left-color:var(--crit)}.finding.high{border-left-color:var(--high)}
+.finding.medium{border-left-color:var(--med)}.finding.low{border-left-color:var(--low)}.finding.ok{border-left-color:var(--ok)}
+.fhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sev{font:800 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;
+  background:#ffffff14}
+.critical .sev{color:var(--crit)}.high .sev{color:var(--high)}.medium .sev{color:var(--med)}
+.low .sev{color:var(--low)}.ok .sev{color:var(--ok)}.info .sev{color:var(--info)}
+.ftitle{font-weight:650;font-size:17px;flex:1 1 300px}
+.tags{font:12px var(--mono);color:var(--muted);margin:6px 0 10px}
+.ev{font:12.5px/1.6 var(--mono);color:#c6d0dc;background:#0b0f14;border-radius:8px;padding:10px 12px;margin:0 0 10px;
+  white-space:pre-wrap;word-break:break-all}
+.why{margin:0 0 8px;color:#d4dbe4}
+.mig{margin:0;padding-left:18px}
+.mig li{margin:4px 0}
+.mig a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">qready</div>
+  <h1>Is this Solana program ready for quantum computers?</h1>
+  <p class="sub">Paste a program ID. qready reads the program's deployed bytecode from mainnet (read-only) and shows every place it depends on cryptography a quantum computer, or the BN254 result, would break, with the migration path for each.</p>
+</header>
+<form id="f">
+  <input id="pid" placeholder="Program ID, e.g. worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth" autocomplete="off" spellcheck="false" aria-label="Program ID">
+  <button id="go" type="submit">Scan</button>
+</form>
+<div class="chips" id="chips"></div>
+<div id="status" role="status"></div>
+<section id="out"></section>
+<footer>Read-only: qready only calls getAccountInfo. A call site in bytecode shows a dependency, not that the code path is reachable; every finding lists its evidence so you can check it.</footer>
+</main>
+<script>
+const EXAMPLES=[["Light system","SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7"],["Wormhole core","worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth"],
+["Token-2022","TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"],["Squads v4","SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf"]];
+const $=s=>document.querySelector(s);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+for(const [n,id] of EXAMPLES){const b=el("button","chip",n);b.type="button";b.onclick=()=>{$("#pid").value=id;scan();};$("#chips").append(b);}
+$("#f").onsubmit=e=>{e.preventDefault();scan();};
+async function scan(){
+  const id=$("#pid").value.trim(); if(!id)return;
+  $("#go").disabled=true; $("#out").replaceChildren(); $("#status").textContent="Fetching deployed bytecode for "+id+" …";
+  const t0=performance.now();
+  try{
+    const r=await fetch("/api/scan?id="+encodeURIComponent(id)); const j=await r.json();
+    if(!r.ok){$("#status").textContent="Could not scan: "+j.error;return;}
+    $("#status").textContent="Scanned "+j.meta.elf_bytes.toLocaleString()+" bytes of SBPF bytecode in "+((performance.now()-t0)/1000).toFixed(1)+" s";
+    render(j);
+  }catch(e){$("#status").textContent="Network error: "+e;}
+  finally{$("#go").disabled=false;}
+}
+function render(j){
+  const v=el("div","verdict v-"+j.verdict.label.replaceAll(" ","-"));
+  v.append(el("span","vlabel",j.verdict.label),el("div","vtext",j.verdict.text),el("div","target",j.target));
+  const dl=el("dl","meta"); const m=j.meta;
+  for(const [k,val] of [["loader",m.loader],["SBPF",m.sbpf_version],["upgrade authority",m.upgrade_authority||"none (immutable)"],
+    ["authority type",m.authority_kind],["bytecode sha256",m.elf_sha256.slice(0,16)+"…"]]){dl.append(el("dt",null,k),el("dd",null,val));}
+  v.append(dl); $("#out").append(v);
+  for(const f of j.findings){
+    const c=el("article","finding "+f.severity); const h=el("div","fhead");
+    h.append(el("span","sev",f.severity),el("span","ftitle",f.title)); c.append(h);
+    c.append(el("div","tags",f.id+" · threat: "+f.threat+" · confidence: "+f.confidence));
+    c.append(el("pre","ev",f.evidence.join("\n")));
+    if(f.severity!=="ok"){
+      c.append(el("p","why",f.why));
+      const ul=el("ul","mig");
+      for(const mg of f.migration){const li=el("li");
+        if(mg.url){const a=el("a",null,mg.text);a.href=mg.url;a.target="_blank";a.rel="noopener";li.append(a);}else li.textContent=mg.text;
+        ul.append(li);}
+      c.append(ul);
+    }
+    $("#out").append(c);
+  }
+}
+</script>
+</body>
+</html>

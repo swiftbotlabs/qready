@@ -1,0 +1,183 @@
+import json
+import os
+import random
+import tempfile
+import unittest
+
+from qready.chain import Deployed
+from qready.elf import parse, ElfError
+from qready.report import markdown, sarif, text
+from qready.rules import analyse_bytecode, analyse_authority, verdict
+from qready.scan import scan_elf_bytes, scan_dir
+from qready.util import b58decode, b58encode, murmur3_32, is_on_curve, parse_pubkey
+
+from tests.elfbuild import build, ins, mov_r1, lddw_key, static_call, EXIT
+
+ED25519_PRECOMPILE = b58decode("Ed25519SigVerify111111111111111111111111111")
+IX_SYSVAR = b58decode("Sysvar1nstructions1111111111111111111111111")
+NOP = ins(0xB7, dst=3, imm=7)  # mov r3, 7
+
+
+def ids(findings):
+    return {f.id for f in findings}
+
+
+class UtilTests(unittest.TestCase):
+    def test_murmur_matches_simd_0178_example(self):
+        # SIMD-0178: abort is encoded as "85 00 00 00 11 1a fc b6"
+        self.assertEqual(murmur3_32(b"abort"), 0xB6FC1A11)
+
+    def test_base58_roundtrip_and_validation(self):
+        pid = "worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth"
+        self.assertEqual(b58encode(b58decode(pid)), pid)
+        self.assertEqual(len(parse_pubkey(pid)), 32)
+        for bad in ["", "abc", "0OIl" * 10, "x" * 60]:
+            with self.assertRaises(ValueError):
+                parse_pubkey(bad)
+
+    def test_on_curve(self):
+        base_point = bytes.fromhex("5866666666666666666666666666666666666666666666666666666666666666")
+        self.assertTrue(is_on_curve(base_point))
+        rnd = random.Random(7)
+        hits = sum(is_on_curve(bytes(rnd.getrandbits(8) for _ in range(32))) for _ in range(400))
+        self.assertTrue(140 < hits < 260, hits)  # about half of all 32-byte strings decode to a point
+
+
+class ElfTests(unittest.TestCase):
+    def test_rejects_non_elf(self):
+        with self.assertRaises(ElfError):
+            parse(b"not an elf at all" * 10)
+
+    def test_dynamic_bn254_pairing_positive_control(self):
+        text = NOP + mov_r1(3) + b"\0" * 8 + EXIT
+        elf = build(text, dyn_calls=[(16, "sol_alt_bn128_group_op")])
+        prog = parse(elf)
+        self.assertIn("sol_alt_bn128_group_op", prog.imports)
+        self.assertEqual(prog.calls[0].r1_imm, 3)
+        f = analyse_bytecode(prog)
+        self.assertIn("QR-BN254", ids(f))
+        self.assertIn("pairing", next(x for x in f if x.id == "QR-BN254").title)
+        self.assertEqual(verdict(f)["label"], "EXPOSED NOW")
+
+    def test_static_syscall_v3_secp256k1(self):
+        elf = build(NOP + static_call("sol_secp256k1_recover") + EXIT, e_flags=3)
+        prog = parse(elf)
+        self.assertEqual(prog.sbpf_version, "v3")
+        self.assertEqual([c.how for c in prog.calls], ["static hash"])
+        f = analyse_bytecode(prog)
+        self.assertIn("QR-SECP256K1-RECOVER", ids(f))
+        self.assertEqual(verdict(f)["label"], "QUANTUM-EXPOSED")
+
+    def test_precompile_ids_as_code_constants(self):
+        elf = build(lddw_key(ED25519_PRECOMPILE) + EXIT, rodata=IX_SYSVAR)
+        f = analyse_bytecode(parse(elf))
+        self.assertIn("QR-PRECOMPILE-ED25519", ids(f))
+        x = next(x for x in f if x.id == "QR-PRECOMPILE-ED25519")
+        self.assertEqual(x.confidence, "high")
+        self.assertTrue(any("four 64-bit constants" in e for e in x.evidence))
+
+    def test_introspection_without_precompile_is_info(self):
+        f = analyse_bytecode(parse(build(EXIT, rodata=IX_SYSVAR)))
+        self.assertEqual({x.id: x.severity for x in f}, {"QR-INTROSPECTION": "info"})
+
+    def test_curve_id_resolution(self):
+        text = mov_r1(1) + static_call("sol_curve_group_op") + mov_r1(5) + static_call("sol_curve_group_op") + EXIT
+        f = analyse_bytecode(parse(build(text, e_flags=3)))
+        x = next(x for x in f if x.id == "QR-CURVE-OPS")
+        self.assertIn("Curve25519 Ristretto", x.title)
+        self.assertIn("BLS12-381 G1", x.title)
+
+    def test_r1_not_guessed_when_overwritten(self):
+        text = mov_r1(1) + ins(0xBF, dst=1, src=6) + static_call("sol_curve_group_op") + EXIT  # mov r1, r6
+        prog = parse(build(text, e_flags=3))
+        self.assertIsNone(prog.calls[0].r1_imm)
+
+    def test_negative_control_hashes_only(self):
+        elf = build(NOP + static_call("sol_sha256") + static_call("sol_log_") + EXIT, e_flags=3)
+        f = analyse_bytecode(parse(elf))
+        self.assertEqual(ids(f), {"QR-HASHES"})
+        self.assertEqual(verdict(f)["label"], "LOW EXPOSURE")
+
+
+class AuthorityTests(unittest.TestCase):
+    def dep(self, authority, kind, owner=None):
+        return Deployed("x", "upgradeable", b"", authority, kind, owner, 1, None)
+
+    def test_single_key(self):
+        f = analyse_authority(self.dep("7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY", "ed25519 key"))
+        self.assertEqual(f[0].id, "QR-UPGRADE-KEY")
+        self.assertEqual(verdict(f)["label"], "NEEDS A PLAN")
+
+    def test_pda_and_immutable(self):
+        self.assertEqual(analyse_authority(self.dep("A" * 43, "program-derived address"))[0].id, "QR-UPGRADE-PDA")
+        self.assertEqual(analyse_authority(self.dep(None, "none"))[0].id, "QR-IMMUTABLE")
+
+
+class SourceTests(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, "programs/vault/src"))
+        with open(os.path.join(self.d, "programs/vault/Cargo.toml"), "w") as f:
+            f.write('[package]\nname="vault"\nversion="0.1.0"\n\n[dependencies]\ngroth16-solana = "0.0.3"\n'
+                    'solana-winternitz = "0.1.1"\n\n[dev-dependencies]\nk256 = "0.13"\n')
+        with open(os.path.join(self.d, "Cargo.lock"), "w") as f:
+            f.write('version = 3\n\n[[package]]\nname = "solana-winternitz"\nversion = "0.1.1"\n\n'
+                    '[[package]]\nname = "groth16-solana"\nversion = "0.0.3"\n')
+        with open(os.path.join(self.d, "programs/vault/src/lib.rs"), "w") as f:
+            f.write("use solana_program::sysvar::instructions::load_instruction_at_checked;\n"
+                    "// ed25519_program::ID in a comment must not count\n"
+                    "fn check(ix: &Instruction) -> bool { ix.program_id == ed25519_program::ID }\n")
+
+    def test_source_rules(self):
+        rep = scan_dir(self.d)
+        got = {f["id"]: f for f in rep["findings"]}
+        self.assertEqual(got["SRC-WINTERNITZ-0.1"]["severity"], "critical")
+        self.assertIn("SRC-BN254", got)
+        self.assertEqual(got["SRC-SECP256K1"]["severity"], "info")  # dev-dependency only
+        self.assertEqual(len(got["SRC-PRECOMPILE"]["evidence"]), 1)  # the comment line is skipped
+        self.assertTrue(got["SRC-PRECOMPILE"]["evidence"][0].startswith("programs/vault/src/lib.rs:3"))
+        self.assertEqual(rep["verdict"]["label"], "EXPOSED NOW")
+        s = sarif(rep)
+        locs = [r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] for r in s["runs"][0]["results"]
+                if "physicalLocation" in r["locations"][0]]
+        self.assertIn("Cargo.lock", locs)
+
+
+class ReportTests(unittest.TestCase):
+    def test_renderers(self):
+        text_ = NOP + mov_r1(3) + b"\0" * 8 + EXIT
+        rep = scan_elf_bytes(build(text_, dyn_calls=[(16, "sol_alt_bn128_group_op")]), "fixture.so")
+        self.assertIn("EXPOSED NOW", text(rep, color=False))
+        md = markdown(rep)
+        self.assertIn("## HIGH: Uses the BN254", md)
+        self.assertIn("bn254-to-bls12-381", md)
+        json.dumps(sarif(rep))
+        self.assertEqual(sarif(rep)["runs"][0]["results"][0]["level"], "error")
+
+
+@unittest.skipUnless(os.environ.get("QREADY_LIVE"), "set QREADY_LIVE=1 to run against Solana mainnet")
+class LiveMainnetTests(unittest.TestCase):
+    """Positive and negative controls on real deployed programs (read-only getAccountInfo)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from qready.chain import Rpc
+        from qready.scan import scan_program
+        cls.scan = staticmethod(lambda pid: scan_program(pid, Rpc()))
+
+    def fids(self, pid):
+        return {f["id"] for f in self.scan(pid)["findings"]}
+
+    def test_light_system_program_is_bn254(self):
+        self.assertIn("QR-BN254", self.fids("SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7"))
+
+    def test_wormhole_core_checks_secp256k1_precompile(self):
+        self.assertIn("QR-PRECOMPILE-SECP256K1", self.fids("worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth"))
+
+    def test_squads_v4_low_exposure(self):
+        rep = self.scan("SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf")
+        self.assertEqual(rep["verdict"]["label"], "LOW EXPOSURE")
+
+
+if __name__ == "__main__":
+    unittest.main()
