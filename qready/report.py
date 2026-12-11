@@ -16,7 +16,7 @@ def _c(code, s, color):
 
 def text(rep, color=None, width=92):
     if color is None:
-        color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
+        color = (sys.stdout.isatty() or bool(os.environ.get("FORCE_COLOR"))) and not os.environ.get("NO_COLOR")
     w = lambda s, ind="    ": textwrap.fill(s, width, initial_indent=ind, subsequent_indent=ind)
     m = rep["meta"]
     st = m.get("security_txt") or {}
