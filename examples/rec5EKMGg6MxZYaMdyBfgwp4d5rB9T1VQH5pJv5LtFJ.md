@@ -15,7 +15,7 @@
 | sbpf version | v0 (legacy) |
 | syscalls imported | `abort`, `sol_get_clock_sysvar`, `sol_get_rent_sysvar`, `sol_invoke_signed_rust`, `sol_keccak256`, `sol_log_`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_secp256k1_recover`, `sol_sha256`, `sol_try_find_program_address` |
 | syscall call sites | 385 |
-| scanned | 2026-12-11T10:04:41Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:23:08Z (qready 0.1.0) |
 
 ## HIGH: Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover
 

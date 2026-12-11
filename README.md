@@ -21,8 +21,9 @@ qready 0.1.0  ·  worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth
 ## Why
 
 Solana's post-quantum plan protects wallets (backup-key registration, target 31 March 2027) and validators (hash-based
-consensus, end of 2027). Programs are a separate problem. Anza's own words: "programs that check signatures themselves,
-such as bridges, will need their own upgrade path." Separately, on 6 December 2026 the Ethereum Foundation said BN254,
+consensus, end of 2027). Programs are a separate problem. In Anza's words, the exception to "most programs should not
+notice a switch" is "programs that check signatures themselves, such as bridges, which will need their own upgrade
+path. We are still working through which programs and features are affected." Separately, on 6 December 2026 the Ethereum Foundation said BN254,
 the curve behind most Groth16 verifiers on Solana, "should now be treated as insecure, including against classical,
 non-quantum attackers", and Solana Developers asked teams using it to assess their exposure.
 

@@ -15,7 +15,7 @@
 | sbpf version | v0 (legacy) |
 | syscalls imported | `abort`, `sol_curve_group_op`, `sol_get_clock_sysvar`, `sol_get_processed_sibling_instruction`, `sol_get_rent_sysvar`, `sol_get_stack_height`, `sol_invoke_signed_rust`, `sol_log_`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_panic_`, `sol_set_return_data`, `sol_try_find_program_address` |
 | syscall call sites | 196 |
-| scanned | 2026-12-11T10:04:38Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:23:11Z (qready 0.1.0) |
 
 ## MEDIUM: Elliptic-curve arithmetic on Curve25519 Ristretto
 

@@ -33,7 +33,7 @@ INSTRUCTIONS_SYSVAR = "Sysvar1nstructions1111111111111111111111111"
 CURVE_IDS = {0: "Curve25519 Edwards", 1: "Curve25519 Ristretto", 4: "BLS12-381", 0x84: "BLS12-381",
              5: "BLS12-381 G1", 0x85: "BLS12-381 G1", 6: "BLS12-381 G2", 0x86: "BLS12-381 G2",
              7: "secp256r1", 0x87: "secp256r1"}
-BN128_OPS = {0: "add", 1: "sub", 2: "mul", 3: "pairing"}
+BN128_OPS = {0: "G1 add", 1: "G1 sub", 2: "G1 mul", 3: "pairing", 4: "G2 add", 5: "G2 sub", 6: "G2 mul"}
 BN128_COMPRESSION = {0: "G1 compress", 1: "G1 decompress", 2: "G2 compress", 3: "G2 decompress"}
 
 
@@ -123,8 +123,8 @@ def analyse_bytecode(prog):
             "Verifies %s signatures itself through %s" % (scheme, label),
             ev,
             "This program reads the transaction's instructions to accept a signature checked by %s. Solana's own "
-            "post-quantum upgrade covers wallets and validators; Anza notes that 'programs that check signatures "
-            "themselves, such as bridges, will need their own upgrade path'. A quantum computer that recovers the "
+            "post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check "
+            "signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the "
             "signer's private key from its public key could produce signatures this program accepts." % label,
             [("Plan a second, post-quantum signature check this program can switch to: Falcon-512 verification on "
               "Solana (Anza prototype), or a hash-based scheme (Winternitz 0.2+, cheaper with the Keccak-p1600 "

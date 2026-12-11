@@ -15,7 +15,7 @@
 | sbpf version | v0 (legacy) |
 | syscalls imported | `abort`, `sol_get_rent_sysvar`, `sol_invoke_signed_rust`, `sol_log_`, `sol_memcmp_`, `sol_memcpy_`, `sol_memset_`, `sol_try_find_program_address` |
 | syscall call sites | 380 |
-| scanned | 2026-12-11T10:04:36Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:23:06Z (qready 0.1.0) |
 
 ## HIGH: Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile
 
@@ -26,7 +26,7 @@
 - `secp256k1 program id KeccakSecp256k11111111111111111111111111111 found as four 64-bit constants in code`
 - `Instructions sysvar id found as raw bytes at file offset 0x4cf18 (instruction introspection)`
 
-**Why it matters.** This program reads the transaction's instructions to accept a signature checked by the secp256k1 (Ethereum-style) signature precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza notes that 'programs that check signatures themselves, such as bridges, will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.
+**Why it matters.** This program reads the transaction's instructions to accept a signature checked by the secp256k1 (Ethereum-style) signature precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.
 
 **Migration path**
 

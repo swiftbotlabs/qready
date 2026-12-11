@@ -1,0 +1,9 @@
+# a first sample of well-known mainnet programs (not a ranking)
+SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7  # Light Protocol system
+worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth  # Wormhole core bridge
+rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ  # Pyth receiver
+TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb  # Token-2022
+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf  # Squads v4
+dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH  # Drift v2
+KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD  # Kamino lending
+MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD  # Marinade

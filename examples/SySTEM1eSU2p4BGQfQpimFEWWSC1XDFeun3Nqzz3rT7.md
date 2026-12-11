@@ -15,7 +15,7 @@
 | sbpf version | v0 (legacy) |
 | syscalls imported | `abort`, `sol_alt_bn128_compression`, `sol_alt_bn128_group_op`, `sol_create_program_address`, `sol_get_clock_sysvar`, `sol_invoke_signed_c`, `sol_keccak256`, `sol_log_`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_poseidon`, `sol_sha256`, `sol_try_find_program_address` |
 | syscall call sites | 199 |
-| scanned | 2026-12-11T10:04:34Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:23:03Z (qready 0.1.0) |
 
 ## HIGH: Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)
 
@@ -28,7 +28,7 @@
 - `sol_alt_bn128_group_op call at file offset 0x742d8 (relocation)`
 - `sol_alt_bn128_compression call at file offset 0x73e40 (relocation)`
 - `... 1 more call sites`
-- `BN254 operations resolved from the call arguments: add, mul, pairing`
+- `BN254 operations resolved from the call arguments: G1 add, G1 mul, pairing`
 - `point compression modes: G1 decompress, G2 decompress`
 
 **Why it matters.** BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation said BN254 'should now be treated as insecure, including against classical, non-quantum attackers', and Solana Developers asked teams relying on it to assess their exposure. A forged proof would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer.
