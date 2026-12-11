@@ -1,0 +1,58 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:15Z",
+  "target": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+    "authority_kind": "program-derived address",
+    "programdata": "2DWGYwAUkcKYKNiHcoH17ZA3VcYDrwUHd6LYeDXdTcNz",
+    "last_deploy_slot": 480098866,
+    "elf_bytes": 1652520,
+    "elf_sha256": "298745cd4c53b8858e7e3ba4721fbd7cc40b61b0e32ddb2fe8180cf5efb59d87",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 197,
+    "security_txt": null
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "evidence": [
+        "upgrade authority: JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+      ],
+      "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+      "migration": [
+        {
+          "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    }
+  ]
+}

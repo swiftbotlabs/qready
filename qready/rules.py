@@ -164,7 +164,20 @@ def analyse_bytecode(prog):
                                "sol_curve_pairing_map", "sol_curve_decompress") for c in calls(n)]
     curve_imported = [n for n in ("sol_curve_group_op", "sol_curve_multiscalar_mul", "sol_curve_validate_point",
                                   "sol_curve_pairing_map", "sol_curve_decompress") if imported_only(n)]
-    if curve_calls or curve_imported:
+    check_only = (curve_calls and not curve_imported
+                  and all(c.name == "sol_curve_validate_point" and c.r1_imm in CURVE_IDS
+                          and "Curve25519" in CURVE_IDS[c.r1_imm] for c in curve_calls))
+    if check_only:
+        f.append(Finding(
+            "QR-CURVE-CHECK", "info", "not affected",
+            "Only validates Curve25519 points (no curve arithmetic)",
+            _sites(curve_calls) + ["curves resolved from the call arguments: " +
+                                   ", ".join(sorted({CURVE_IDS[c.r1_imm] for c in curve_calls}))],
+            "sol_curve_validate_point only tells whether 32 bytes are a valid curve point, which programs often use "
+            "to tell a wallet key from a program-derived address. No signature, secret or proof rests on this call, "
+            "so a quantum computer gains nothing from it.",
+            [], confidence="high"))
+    elif curve_calls or curve_imported:
         named = sorted({CURVE_IDS.get(c.r1_imm, "curve id %s" % c.r1_imm) for c in curve_calls
                         if c.r1_imm is not None})
         unresolved = sum(1 for c in curve_calls if c.r1_imm is None)

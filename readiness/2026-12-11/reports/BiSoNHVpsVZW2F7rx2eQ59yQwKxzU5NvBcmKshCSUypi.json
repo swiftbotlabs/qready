@@ -1,0 +1,113 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:15Z",
+  "target": "BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "6dDjBZdpafRKe7WuVHYTF1HphW1BWiKqioMD5eBGYipS",
+    "authority_kind": "ed25519 key",
+    "programdata": "42snJ7ip4zKKsip3EtaMoBo8wzoRsQJSzgUSFXAVJFfG",
+    "last_deploy_slot": 477463391,
+    "elf_bytes": 252552,
+    "elf_sha256": "4902281604aae57bb0c8a249e39dd0187c7b88fdf1a1819c99b78ff224cb8396",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 61,
+    "security_txt": null
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-SECP256K1-RECOVER",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+      "evidence": [
+        "sol_secp256k1_recover call at file offset 0x10c90 (static hash)"
+      ],
+      "why": "ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from Ethereum keys, bridge guardians or oracles. The call appears in the bytecode; reachability is not analysed, so confirm it is used.",
+      "migration": [
+        {
+          "text": "The signer set must move to a post-quantum scheme off-chain as well; on Solana, verify Falcon-512 or a hash-based signature instead. Coordinate with the bridge or oracle that signs these messages.",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "bytecode"
+    },
+    {
+      "id": "QR-UPGRADE-KEY",
+      "severity": "medium",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a single Ed25519 key",
+      "evidence": [
+        "upgrade authority: 6dDjBZdpafRKe7WuVHYTF1HphW1BWiKqioMD5eBGYipS (on the Ed25519 curve, so a normal keypair)",
+        "loader: upgradeable (BPFLoaderUpgradeable)"
+      ],
+      "why": "Whoever controls this one key can replace the program's code. Its public key is on-chain, so once a quantum computer can derive Ed25519 private keys, this key is the program's single point of failure.",
+      "migration": [
+        {
+          "text": "Move the authority to a multisig, and register a post-quantum backup key for it when Solana's PQ Key Registry goes live (target 2027-03-31). Make the program immutable once no more upgrades are planned.",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    },
+    {
+      "id": "QR-INTROSPECTION",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Reads other instructions in the transaction (instruction introspection)",
+      "evidence": [
+        "Instructions sysvar id found as four 64-bit constants in code"
+      ],
+      "why": "Introspection is how Solana programs usually check a signature-verify precompile or a native proof program in the same transaction. No precompile id was found in the bytecode, so this may be harmless (for example flash-loan or CPI guards). Review what it checks.",
+      "migration": [
+        {
+          "text": "Review which instructions are inspected; if a signature or proof program is checked, list its scheme in your migration plan.",
+          "url": null
+        }
+      ],
+      "confidence": "low",
+      "category": "bytecode"
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256, sol_sha256",
+      "evidence": [
+        "sol_keccak256 used",
+        "sol_sha256 used"
+      ],
+      "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+      "migration": [],
+      "confidence": "high",
+      "category": "bytecode"
+    }
+  ]
+}

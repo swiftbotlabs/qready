@@ -96,10 +96,11 @@ async function scan(){
 }
 function render(j){
   const v=el("div","verdict v-"+j.verdict.label.replaceAll(" ","-"));
-  v.append(el("span","vlabel",j.verdict.label),el("div","vtext",j.verdict.text),el("div","target",j.target));
+  const st=j.meta.security_txt||{};
+  v.append(el("span","vlabel",j.verdict.label),el("div","vtext",j.verdict.text),el("div","target",j.target+(st.name?"  ·  "+st.name:"")));
   const dl=el("dl","meta"); const m=j.meta;
   for(const [k,val] of [["loader",m.loader],["SBPF",m.sbpf_version],["upgrade authority",m.upgrade_authority||"none (immutable)"],
-    ["authority type",m.authority_kind],["bytecode sha256",m.elf_sha256.slice(0,16)+"…"]]){dl.append(el("dt",null,k),el("dd",null,val));}
+    ["authority type",m.authority_kind],["bytecode sha256",m.elf_sha256.slice(0,16)+"…"],["security.txt",st.contacts?("contacts: "+st.contacts):"none embedded"]]){dl.append(el("dt",null,k),el("dd",null,val));}
   v.append(dl); $("#out").append(v);
   for(const f of j.findings){
     const c=el("article","finding "+f.severity); const h=el("div","fhead");

@@ -1,0 +1,90 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:15Z",
+  "target": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "CJ5WEjifs4d77pEA9DpewppByFjHcAkNv3YYSuSoDk7c",
+    "last_deploy_slot": 294179293,
+    "elf_bytes": 424248,
+    "elf_sha256": "a89179ae024ac36aa5fc308251caa84cd0a3390ae66d8523514004a86d5148bb",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_create_program_address",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_get_stack_height",
+      "sol_invoke_signed_rust",
+      "sol_keccak256",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 399,
+    "security_txt": {
+      "name": "Lighthouse Protocol",
+      "project_url": "https://github.com/Jac0xb/lighthouse",
+      "contacts": "email:security@rektdefi.net",
+      "policy": "https://github.com/Jac0xb/lighthouse/blob/main/SECURITY.md",
+      "preferred_languages": "en",
+      "source_code": "https://github.com/Jac0xb/lighthouse"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "evidence": [
+        "loader: upgradeable (BPFLoaderUpgradeable)",
+        "upgrade authority: none"
+      ],
+      "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+      "migration": [
+        {
+          "text": "If a finding above applies, plan the replacement program and the state migration now.",
+          "url": null
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256",
+      "evidence": [
+        "sol_keccak256 used"
+      ],
+      "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+      "migration": [],
+      "confidence": "high",
+      "category": "bytecode"
+    }
+  ]
+}

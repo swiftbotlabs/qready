@@ -68,6 +68,26 @@ class Program:
         return None
 
 
+SEC_BEGIN, SEC_END = b"=======BEGIN SECURITY.TXT V1=======\0", b"=======END SECURITY.TXT V1======="
+
+
+def security_txt(d: bytes):
+    """The program's embedded security.txt (solana-security-txt), as a dict, or None."""
+    i = d.find(SEC_BEGIN)
+    if i < 0:
+        return None
+    j = d.find(SEC_END, i)
+    if j < 0 or j - i > 16384:
+        return None
+    parts = d[i + len(SEC_BEGIN):j].split(b"\0")
+    out = {}
+    for k, v in zip(parts[0::2], parts[1::2]):
+        k = k.decode("utf-8", "replace").strip()
+        if k and len(k) < 40:
+            out[k] = v.decode("utf-8", "replace").strip()[:500]
+    return out or None
+
+
 def _sections(d):
     shoff, = struct.unpack_from("<Q", d, 0x28)
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x3A)

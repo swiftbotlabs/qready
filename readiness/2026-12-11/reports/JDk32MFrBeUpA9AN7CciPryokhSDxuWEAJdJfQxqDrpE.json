@@ -1,0 +1,58 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:16Z",
+  "target": "JDk32MFrBeUpA9AN7CciPryokhSDxuWEAJdJfQxqDrpE",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "3KBoBXXCPrpumiVobgkHRwkkpnQJhayKsGTufiBuhfGf",
+    "last_deploy_slot": 469781032,
+    "elf_bytes": 20512,
+    "elf_sha256": "39c3a84da527b0bac1a8c3400d16f691c6b200520e3554bf51d459e4988ca741",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "sol_get_clock_sysvar",
+      "sol_invoke_signed_c"
+    ],
+    "syscall_call_sites": 2,
+    "security_txt": null
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "evidence": [
+        "loader: upgradeable (BPFLoaderUpgradeable)",
+        "upgrade authority: none"
+      ],
+      "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+      "migration": [
+        {
+          "text": "If a finding above applies, plan the replacement program and the state migration now.",
+          "url": null
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    }
+  ]
+}

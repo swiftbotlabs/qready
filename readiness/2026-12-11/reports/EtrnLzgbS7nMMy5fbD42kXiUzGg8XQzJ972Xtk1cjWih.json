@@ -1,0 +1,66 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:14Z",
+  "target": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "GPgADQrhzGoUgLqxsZMKvSpwcLaJFVTq6gEixKhmcwpm",
+    "authority_kind": "program-derived address",
+    "programdata": "B5ayDaz9HegiNZqYeBtcFqfZBVSGwjB2CJgHshoSfMQg",
+    "last_deploy_slot": 476706611,
+    "elf_bytes": 3624048,
+    "elf_sha256": "de072ffb995179fc20629f9eed1537ae43e02521edc0cba3d4c724d2409f4698",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 3099,
+    "security_txt": {
+      "name": "Phoenix: Eternal",
+      "project_url": "https://phoenix.trade/",
+      "contacts": "link:https://bounty.phoenix.trade/,email:maintainers@ellipsislabs.xyz",
+      "policy": "https://bounty.phoenix.trade/",
+      "preferred_languages": "en",
+      "source_code": "https://github.com/Ellipsis-Labs/phoenix",
+      "auditors": "contact@asymmetric.re"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "evidence": [
+        "upgrade authority: GPgADQrhzGoUgLqxsZMKvSpwcLaJFVTq6gEixKhmcwpm (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+      ],
+      "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+      "migration": [
+        {
+          "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    }
+  ]
+}

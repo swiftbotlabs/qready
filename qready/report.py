@@ -19,7 +19,9 @@ def text(rep, color=None, width=92):
         color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
     w = lambda s, ind="    ": textwrap.fill(s, width, initial_indent=ind, subsequent_indent=ind)
     m = rep["meta"]
-    out = [_c("1", "qready %s  ·  %s" % (rep["version"], rep["target"]), color)]
+    st = m.get("security_txt") or {}
+    title = rep["target"] + ("  (%s)" % st["name"] if st.get("name") else "")
+    out = [_c("1", "qready %s  ·  %s" % (rep["version"], title), color)]
     if rep["kind"] == "program":
         out.append("  loader: %s · SBPF %s · %s bytes · upgrade authority: %s" % (
             m["loader"], m["sbpf_version"], f"{m['elf_bytes']:,}", m["upgrade_authority"] or "none"))
@@ -50,6 +52,8 @@ def markdown(rep):
          "**Verdict: %s.** %s" % (v["label"], v["text"]), "",
          "| | |", "|---|---|"]
     for k, val in m.items():
+        if isinstance(val, dict):
+            val = "; ".join("%s: %s" % (a, b) for a, b in val.items())
         if isinstance(val, list):
             val = ", ".join("`%s`" % x for x in val) or "none"
         L.append("| %s | %s |" % (k.replace("_", " "), val if val not in (None, "") else "none"))

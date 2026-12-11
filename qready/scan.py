@@ -6,7 +6,7 @@ import shutil
 
 from . import __version__
 from .chain import Rpc, fetch_program
-from .elf import parse
+from .elf import parse, security_txt
 from .rules import analyse_bytecode, analyse_authority, verdict, SEVERITY_ORDER
 from .source import scan_source, clone_github
 
@@ -30,7 +30,7 @@ def scan_elf_bytes(elf, target, kind="file", meta=None, dep=None):
     m = dict(meta or {})
     m.update({"elf_bytes": prog.size, "elf_sha256": hashlib.sha256(elf).hexdigest(),
               "sbpf_version": prog.sbpf_version, "syscalls_imported": sorted(prog.imports),
-              "syscall_call_sites": len(prog.calls)})
+              "syscall_call_sites": len(prog.calls), "security_txt": security_txt(elf)})
     return _report(target, kind, analyse_bytecode(prog) + analyse_authority(dep), m)
 
 

@@ -1,0 +1,77 @@
+# Quantum readiness report: `DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH`
+
+**Verdict: QUANTUM-EXPOSED.** Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.
+
+| | |
+|---|---|
+| cluster rpc | https://api.mainnet-beta.solana.com |
+| loader | upgradeable (BPFLoaderUpgradeable) |
+| upgrade authority | 9uo2iJKJkmiYwy5MrkrbGQXbPqwHXqvQaUqxhCkowgsh |
+| authority kind | program-derived address |
+| programdata | HKHbVGGPJCbEkbY8Lg5kqdda3Mo8BJqUYaXqyPBaxy3m |
+| last deploy slot | 479873678 |
+| elf bytes | 3488749 |
+| elf sha256 | 0fef8033191f3ef4752ae56ae82c3b5660983f3776804c459492da266175e47b |
+| sbpf version | v0 (legacy) |
+| syscalls imported | `abort`, `sol_curve_group_op`, `sol_curve_validate_point`, `sol_get_clock_sysvar`, `sol_get_last_restart_slot`, `sol_get_rent_sysvar`, `sol_invoke_signed_rust`, `sol_log_`, `sol_log_data`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_sha256`, `sol_try_find_program_address` |
+| syscall call sites | 219 |
+| security txt | none |
+| scanned | 2026-12-11T10:48:16Z (qready 0.1.0) |
+
+## MEDIUM: Elliptic-curve arithmetic on Curve25519 Edwards
+
+`QR-CURVE-OPS` · threat: quantum, future · confidence: high
+
+**Evidence**
+
+- `sol_curve_group_op call at file offset 0x2a54d0 (relocation)`
+- `sol_curve_group_op call at file offset 0x2a5598 (relocation)`
+- `sol_curve_validate_point call at file offset 0x2a5440 (relocation)`
+- `curves resolved from the call arguments: Curve25519 Edwards`
+
+**Why it matters.** Elliptic-curve group operations rest on the discrete-log problem, which Shor's algorithm solves. Whatever these operations protect fails against a large quantum computer. On Curve25519/Ristretto this is typically ElGamal encryption or Pedersen commitments with sigma or range proofs (for example confidential balances): ciphertexts stored on-chain today could be decrypted later ('harvest now, decrypt later'), and proofs could be forged.
+
+**Migration path**
+
+- Solana has no post-quantum replacement for these syscalls yet. Keep long-lived secrets out of on-chain ciphertexts, keep the program upgradeable, and track the network's post-quantum roadmap.
+- [Anza: securing Solana against a powerful quantum adversary](https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary)
+
+## INFO: Reads other instructions in the transaction (instruction introspection)
+
+`QR-INTROSPECTION` · threat: quantum, future · confidence: low
+
+**Evidence**
+
+- `Instructions sysvar id found as four 64-bit constants in code`
+
+**Why it matters.** Introspection is how Solana programs usually check a signature-verify precompile or a native proof program in the same transaction. No precompile id was found in the bytecode, so this may be harmless (for example flash-loan or CPI guards). Review what it checks.
+
+**Migration path**
+
+- Review which instructions are inspected; if a signature or proof program is checked, list its scheme in your migration plan.
+
+## INFO: Upgrade authority is a program-derived address (multisig or governance)
+
+`QR-UPGRADE-PDA` · threat: quantum, future · confidence: high
+
+**Evidence**
+
+- `upgrade authority: 9uo2iJKJkmiYwy5MrkrbGQXbPqwHXqvQaUqxhCkowgsh (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve`
+
+**Why it matters.** A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.
+
+**Migration path**
+
+- Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).
+- [Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era)
+
+## OK: Hash syscalls: sol_sha256
+
+`QR-HASHES` · threat: not affected · confidence: high
+
+**Evidence**
+
+- `sol_sha256 used`
+
+---
+Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence before acting.

@@ -87,6 +87,17 @@ class ElfTests(unittest.TestCase):
         self.assertIn("Curve25519 Ristretto", x.title)
         self.assertIn("BLS12-381 G1", x.title)
 
+    def test_point_check_alone_is_not_exposure(self):
+        text = mov_r1(0) + static_call("sol_curve_validate_point") + EXIT
+        f = analyse_bytecode(parse(build(text, e_flags=3)))
+        self.assertEqual({x.id: x.severity for x in f}, {"QR-CURVE-CHECK": "info"})
+        self.assertEqual(verdict(f)["label"], "LOW EXPOSURE")
+        # positive control: the same check next to curve arithmetic stays exposed
+        text = mov_r1(0) + static_call("sol_curve_validate_point") + mov_r1(0) + static_call("sol_curve_group_op") + EXIT
+        f = analyse_bytecode(parse(build(text, e_flags=3)))
+        self.assertIn("QR-CURVE-OPS", ids(f))
+        self.assertEqual(verdict(f)["label"], "QUANTUM-EXPOSED")
+
     def test_r1_not_guessed_when_overwritten(self):
         text = mov_r1(1) + ins(0xBF, dst=1, src=6) + static_call("sol_curve_group_op") + EXIT  # mov r1, r6
         prog = parse(build(text, e_flags=3))
@@ -97,6 +108,16 @@ class ElfTests(unittest.TestCase):
         f = analyse_bytecode(parse(elf))
         self.assertEqual(ids(f), {"QR-HASHES"})
         self.assertEqual(verdict(f)["label"], "LOW EXPOSURE")
+
+
+class SecurityTxtTests(unittest.TestCase):
+    def test_parse_and_absent(self):
+        from qready.elf import security_txt
+        blob = (b"xx=======BEGIN SECURITY.TXT V1=======\0name\0Demo Program\0contacts\0email:sec@example.com\0"
+                b"=======END SECURITY.TXT V1=======\0")
+        self.assertEqual(security_txt(build(EXIT, rodata=blob)),
+                         {"name": "Demo Program", "contacts": "email:sec@example.com"})
+        self.assertIsNone(security_txt(build(EXIT)))
 
 
 class AuthorityTests(unittest.TestCase):

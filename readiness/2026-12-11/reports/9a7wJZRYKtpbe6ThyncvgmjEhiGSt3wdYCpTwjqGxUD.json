@@ -1,0 +1,59 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:16Z",
+  "target": "9a7wJZRYKtpbe6ThyncvgmjEhiGSt3wdYCpTwjqGxUD",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "8jCejCqGBWe5ovgcvzqpu3BN2Dw18uTqo1mhciwEVWxa",
+    "authority_kind": "ed25519 key",
+    "programdata": "GygN8X5peSnLojWbQAqCPMQw5nZ1q8mmEkwFt91igeT",
+    "last_deploy_slot": 480140426,
+    "elf_bytes": 74832,
+    "elf_sha256": "188693e55dd29be6e5c1d76973e66d7b8f48848b8bb79e1f7b798c0b57253eb2",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 17,
+    "security_txt": null
+  },
+  "verdict": {
+    "label": "NEEDS A PLAN",
+    "text": "No breakable cryptography found in the code, but a quantum-breakable key controls upgrades.",
+    "worst": 2,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0,
+      "ok": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-UPGRADE-KEY",
+      "severity": "medium",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a single Ed25519 key",
+      "evidence": [
+        "upgrade authority: 8jCejCqGBWe5ovgcvzqpu3BN2Dw18uTqo1mhciwEVWxa (on the Ed25519 curve, so a normal keypair)",
+        "loader: upgradeable (BPFLoaderUpgradeable)"
+      ],
+      "why": "Whoever controls this one key can replace the program's code. Its public key is on-chain, so once a quantum computer can derive Ed25519 private keys, this key is the program's single point of failure.",
+      "migration": [
+        {
+          "text": "Move the authority to a multisig, and register a post-quantum backup key for it when Solana's PQ Key Registry goes live (target 2027-03-31). Make the program immutable once no more upgrades are planned.",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-11T10:48:15Z",
+  "target": "8Tww5R7ZqEH1YNULRsPfhodvpePaeWSj7LiQnSiQ413y",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F",
+    "authority_kind": "ed25519 key",
+    "programdata": "9ZK4kapXSe2C2M9wqNa63EFMboEE4dmTRyrqqzawm2XP",
+    "last_deploy_slot": 479608724,
+    "elf_bytes": 298176,
+    "elf_sha256": "bd15a64d1b6eae8c06ae06d44522f9583214182afdcd080d1e0c4134713d4e55",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 22,
+    "security_txt": null
+  },
+  "verdict": {
+    "label": "NEEDS A PLAN",
+    "text": "No breakable cryptography found in the code, but a quantum-breakable key controls upgrades.",
+    "worst": 2,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0,
+      "ok": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-UPGRADE-KEY",
+      "severity": "medium",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a single Ed25519 key",
+      "evidence": [
+        "upgrade authority: G9PvVCC9SDb2rKmN7scaH9B5UDFKggJeAL9NZRRzsk4F (on the Ed25519 curve, so a normal keypair)",
+        "loader: upgradeable (BPFLoaderUpgradeable)"
+      ],
+      "why": "Whoever controls this one key can replace the program's code. Its public key is on-chain, so once a quantum computer can derive Ed25519 private keys, this key is the program's single point of failure.",
+      "migration": [
+        {
+          "text": "Move the authority to a multisig, and register a post-quantum backup key for it when Solana's PQ Key Registry goes live (target 2027-03-31). Make the program immutable once no more upgrades are planned.",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "evidence": [
+        "sol_sha256 used"
+      ],
+      "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+      "migration": [],
+      "confidence": "high",
+      "category": "bytecode"
+    }
+  ]
+}

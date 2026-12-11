@@ -1,0 +1,862 @@
+{
+ "sample": {
+  "method": "transactions invoking each program (top level or CPI) in a sample of finalized mainnet blocks",
+  "sampled_at": "2026-12-11T10:40:04Z",
+  "latest_finalized_slot": 480171339,
+  "transactions": 17461
+ },
+ "blocks": 60,
+ "programs_scanned": 50,
+ "skipped": [],
+ "verdicts": {
+  "LOW EXPOSURE": 22,
+  "QUANTUM-EXPOSED": 5,
+  "NEEDS A PLAN": 23
+ },
+ "findings": {
+  "QR-IMMUTABLE": 6,
+  "QR-UPGRADE-PDA": 19,
+  "QR-CURVE-OPS": 2,
+  "QR-INTROSPECTION": 16,
+  "QR-SECP256K1-RECOVER": 2,
+  "QR-UPGRADE-KEY": 25,
+  "QR-CURVE-CHECK": 3,
+  "QR-PRECOMPILE-ED25519": 1
+ },
+ "authority": {
+  "none": 6,
+  "program-derived address": 19,
+  "ed25519 key": 25
+ },
+ "sbpf": {
+  "v0 (legacy)": 31,
+  "v3": 19
+ },
+ "with_security_contact": 8,
+ "rows": [
+  {
+   "rank": 1,
+   "usage_rank": 1,
+   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "name": "SPL Token",
+   "name_source": "well-known id",
+   "tx_share": 0.2297,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 2,
+   "usage_rank": 2,
+   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "name": "SPL Token-2022",
+   "name_source": "security.txt",
+   "tx_share": 0.1947,
+   "verdict": "QUANTUM-EXPOSED",
+   "findings": [
+    "QR-CURVE-OPS",
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 3,
+   "usage_rank": 3,
+   "program": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "name": "SPL Associated Token Account",
+   "name_source": "well-known id",
+   "tx_share": 0.1749,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 4,
+   "usage_rank": 4,
+   "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "name": "PumpSwap AMM",
+   "name_source": "well-known id",
+   "tx_share": 0.1547,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 5,
+   "usage_rank": 5,
+   "program": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.1117,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 6,
+   "usage_rank": 6,
+   "program": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+   "name": "Phoenix: Eternal",
+   "name_source": "security.txt",
+   "tx_share": 0.0766,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v3",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:14Z"
+  },
+  {
+   "rank": 7,
+   "usage_rank": 7,
+   "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "name": "Pump.fun bonding curve",
+   "name_source": "well-known id",
+   "tx_share": 0.0604,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 8,
+   "usage_rank": 8,
+   "program": "BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0412,
+   "verdict": "QUANTUM-EXPOSED",
+   "findings": [
+    "QR-SECP256K1-RECOVER",
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 9,
+   "usage_rank": 9,
+   "program": "Tri3NG4HkZ6DddYPKoX2ehgkqFtDuej9Aspw5BmvSo4",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.036,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-CURVE-CHECK"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 10,
+   "usage_rank": 10,
+   "program": "ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0345,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 11,
+   "usage_rank": 11,
+   "program": "DiabLokxisGR8P4Qqp2QL6PmBhhVsdzPstCE4WoLxc5z",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.034,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 12,
+   "usage_rank": 12,
+   "program": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+   "name": "Lighthouse Protocol",
+   "name_source": "security.txt",
+   "tx_share": 0.0279,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 13,
+   "usage_rank": 13,
+   "program": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+   "name": "Jupiter Aggregator v6",
+   "name_source": "well-known id",
+   "tx_share": 0.0265,
+   "verdict": "QUANTUM-EXPOSED",
+   "findings": [
+    "QR-SECP256K1-RECOVER",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 14,
+   "usage_rank": 14,
+   "program": "dRyxenfjLvhJfkZWx8Gys6Lw4KtJkZYzREFz8Lx9Eqw",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0251,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 15,
+   "usage_rank": 15,
+   "program": "FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0238,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-CURVE-CHECK",
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 16,
+   "usage_rank": 16,
+   "program": "dijkbkCAKfFTCxQg3u1pg82gVU1jJGHBBRcteD11mBu",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0231,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 17,
+   "usage_rank": 17,
+   "program": "4i9Z2N9zbMScC63eUGCmw5JrbZDv2dhJ3dstNtAcNjAv",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.02,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 18,
+   "usage_rank": 18,
+   "program": "W1LDCARDa67SPBG7TFpQivHnEZXRtxCFP13ysEd1bWR",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0199,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 19,
+   "usage_rank": 19,
+   "program": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+   "name": "Meteora DLMM",
+   "name_source": "well-known id",
+   "tx_share": 0.0184,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 20,
+   "usage_rank": 20,
+   "program": "8Tww5R7ZqEH1YNULRsPfhodvpePaeWSj7LiQnSiQ413y",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0164,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 21,
+   "usage_rank": 21,
+   "program": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+   "name": "Orca Whirlpool program",
+   "name_source": "security.txt",
+   "tx_share": 0.0164,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 22,
+   "usage_rank": 22,
+   "program": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0141,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 23,
+   "usage_rank": 23,
+   "program": "9H6tua7jkLhdm3w8BvgpTn5LZNU7g4ZynDmCiNN3q6Rp",
+   "name": "HumidiFi",
+   "name_source": "security.txt",
+   "tx_share": 0.0139,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 24,
+   "usage_rank": 24,
+   "program": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "name": "raydium-clmm",
+   "name_source": "security.txt",
+   "tx_share": 0.0135,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 25,
+   "usage_rank": 25,
+   "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+   "name": "SPL Memo",
+   "name_source": "well-known id",
+   "tx_share": 0.0132,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 26,
+   "usage_rank": 26,
+   "program": "MEViEnscUm6tsQRoGd9h6nLQaQspKj7DB2M5FwM3Xvz",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0123,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 27,
+   "usage_rank": 27,
+   "program": "tickUcsEQegChaAuo9VYQQztB4ZGApY6ZT4FkULWY6N",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0119,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:15Z"
+  },
+  {
+   "rank": 28,
+   "usage_rank": 28,
+   "program": "2DNbzPochEcyCcWMbL4d9S3u9QqQEj5bbe6cSZFvKsbh",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0115,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 29,
+   "usage_rank": 29,
+   "program": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+   "name": "Meteora DAMM v2",
+   "name_source": "well-known id",
+   "tx_share": 0.0114,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 30,
+   "usage_rank": 30,
+   "program": "9KGuApSJZmxHaFzk7pYM6W3feZvowVT1q6thnEGsTfzv",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0107,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 31,
+   "usage_rank": 31,
+   "program": "Prism8hsRo6Ww5jiN5Zeh3YDPLZHqHduCPSAV7JF7qv",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0105,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-CURVE-CHECK",
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 32,
+   "usage_rank": 32,
+   "program": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+   "name": "raydium-amm",
+   "name_source": "security.txt",
+   "tx_share": 0.01,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 33,
+   "usage_rank": 33,
+   "program": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+   "name": "Metaplex Token Metadata",
+   "name_source": "well-known id",
+   "tx_share": 0.0099,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 34,
+   "usage_rank": 34,
+   "program": "HiP3dRdEbzPETVLrwu7Mht6G3XQkPVF6dUgXtDFeiRvH",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0095,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 35,
+   "usage_rank": 35,
+   "program": "MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0094,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 36,
+   "usage_rank": 36,
+   "program": "6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0084,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 37,
+   "usage_rank": 37,
+   "program": "4rhk8VRX8TsR5KJMXhy39DWwwwRfLcKvWXfwsq9qjqvH",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.008,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 38,
+   "usage_rank": 38,
+   "program": "CJVADTfRJ351ar2X8saB54sACbg2i6xR2Wu8EPjpJEdS",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0071,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 39,
+   "usage_rank": 39,
+   "program": "FW6zUqn4iKRaeopwwhwsquTY6ABWLLgjxtrC3VPnaWBf",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.007,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 40,
+   "usage_rank": 40,
+   "program": "7JwTi9ambvCTYwZbNQEZA8hzpG3ymPWRZpAxgKPJ94ZG",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.007,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 41,
+   "usage_rank": 41,
+   "program": "Archer8kgiavM61GyusMzaaS2ft5sALtNsD1HxkUPMhy",
+   "name": "Archer Exchange",
+   "name_source": "security.txt",
+   "tx_share": 0.0069,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": true,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 42,
+   "usage_rank": 42,
+   "program": "B72M6nyCLFgWiJtAN4naUTminMiTmyGcEqQHXwVeRdht",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0069,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 43,
+   "usage_rank": 43,
+   "program": "BackRN8iAAGeHRz8U6vUnXSbENa9YoMgtsNaNjrsNeAX",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0069,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 44,
+   "usage_rank": 44,
+   "program": "King7ki4SKMBPb3iupnQwTyjsq294jaXsgLmJo8cb7T",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0068,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY",
+    "QR-INTROSPECTION"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 45,
+   "usage_rank": 45,
+   "program": "JDk32MFrBeUpA9AN7CciPryokhSDxuWEAJdJfQxqDrpE",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0068,
+   "verdict": "LOW EXPOSURE",
+   "findings": [
+    "QR-IMMUTABLE"
+   ],
+   "authority_kind": "none",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 46,
+   "usage_rank": 46,
+   "program": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0062,
+   "verdict": "QUANTUM-EXPOSED",
+   "findings": [
+    "QR-CURVE-OPS",
+    "QR-INTROSPECTION",
+    "QR-UPGRADE-PDA"
+   ],
+   "authority_kind": "program-derived address",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 47,
+   "usage_rank": 47,
+   "program": "9a7wJZRYKtpbe6ThyncvgmjEhiGSt3wdYCpTwjqGxUD",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0056,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 48,
+   "usage_rank": 48,
+   "program": "3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0055,
+   "verdict": "QUANTUM-EXPOSED",
+   "findings": [
+    "QR-PRECOMPILE-ED25519",
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 49,
+   "usage_rank": 49,
+   "program": "5yCoHFhyQhFVNc1gV21JAqfY9uuo8EitaB9QwboKz1Fy",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0055,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v3",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  },
+  {
+   "rank": 50,
+   "usage_rank": 50,
+   "program": "SCoRcH8c2dpjvcJD6FiPbCSQyQgu3PcUAWj2Xxx3mqn",
+   "name": "",
+   "name_source": "none",
+   "tx_share": 0.0054,
+   "verdict": "NEEDS A PLAN",
+   "findings": [
+    "QR-UPGRADE-KEY"
+   ],
+   "authority_kind": "ed25519 key",
+   "sbpf": "v0 (legacy)",
+   "security_contact": false,
+   "scanned_at": "2026-12-11T10:48:16Z"
+  }
+ ]
+}

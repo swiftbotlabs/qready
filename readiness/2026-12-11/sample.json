@@ -1,0 +1,671 @@
+{
+ "method": "transactions invoking each program (top level or CPI) in a sample of finalized mainnet blocks",
+ "rpc": "https://api.mainnet-beta.solana.com",
+ "sampled_at": "2026-12-11T10:40:04Z",
+ "latest_finalized_slot": 480171339,
+ "slots": [
+  480153339,
+  480153639,
+  480153939,
+  480154239,
+  480154539,
+  480154839,
+  480155139,
+  480155439,
+  480155739,
+  480156039,
+  480156339,
+  480156639,
+  480156939,
+  480157239,
+  480157539,
+  480157839,
+  480158139,
+  480158439,
+  480158739,
+  480159039,
+  480159339,
+  480159639,
+  480159939,
+  480160239,
+  480160539,
+  480160839,
+  480161139,
+  480161439,
+  480161739,
+  480162039,
+  480162339,
+  480162639,
+  480162939,
+  480163239,
+  480163539,
+  480163839,
+  480164139,
+  480164439,
+  480164739,
+  480165039,
+  480165339,
+  480165639,
+  480165939,
+  480166239,
+  480166539,
+  480166839,
+  480167139,
+  480167439,
+  480167739,
+  480168039,
+  480168339,
+  480168639,
+  480168939,
+  480169239,
+  480169539,
+  480169839,
+  480170139,
+  480170439,
+  480170739,
+  480171039
+ ],
+ "transactions": 17461,
+ "programs": [
+  {
+   "rank": 1,
+   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "tx_count": 4010,
+   "tx_share": 0.2297
+  },
+  {
+   "rank": 2,
+   "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "tx_count": 3400,
+   "tx_share": 0.1947
+  },
+  {
+   "rank": 3,
+   "program": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+   "tx_count": 3054,
+   "tx_share": 0.1749
+  },
+  {
+   "rank": 4,
+   "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "tx_count": 2702,
+   "tx_share": 0.1547
+  },
+  {
+   "rank": 5,
+   "program": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+   "tx_count": 1951,
+   "tx_share": 0.1117
+  },
+  {
+   "rank": 6,
+   "program": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+   "tx_count": 1337,
+   "tx_share": 0.0766
+  },
+  {
+   "rank": 7,
+   "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "tx_count": 1055,
+   "tx_share": 0.0604
+  },
+  {
+   "rank": 8,
+   "program": "BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi",
+   "tx_count": 719,
+   "tx_share": 0.0412
+  },
+  {
+   "rank": 9,
+   "program": "Tri3NG4HkZ6DddYPKoX2ehgkqFtDuej9Aspw5BmvSo4",
+   "tx_count": 628,
+   "tx_share": 0.036
+  },
+  {
+   "rank": 10,
+   "program": "ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch",
+   "tx_count": 603,
+   "tx_share": 0.0345
+  },
+  {
+   "rank": 11,
+   "program": "DiabLokxisGR8P4Qqp2QL6PmBhhVsdzPstCE4WoLxc5z",
+   "tx_count": 593,
+   "tx_share": 0.034
+  },
+  {
+   "rank": 12,
+   "program": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+   "tx_count": 488,
+   "tx_share": 0.0279
+  },
+  {
+   "rank": 13,
+   "program": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+   "tx_count": 462,
+   "tx_share": 0.0265
+  },
+  {
+   "rank": 14,
+   "program": "dRyxenfjLvhJfkZWx8Gys6Lw4KtJkZYzREFz8Lx9Eqw",
+   "tx_count": 439,
+   "tx_share": 0.0251
+  },
+  {
+   "rank": 15,
+   "program": "FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z",
+   "tx_count": 415,
+   "tx_share": 0.0238
+  },
+  {
+   "rank": 16,
+   "program": "dijkbkCAKfFTCxQg3u1pg82gVU1jJGHBBRcteD11mBu",
+   "tx_count": 404,
+   "tx_share": 0.0231
+  },
+  {
+   "rank": 17,
+   "program": "4i9Z2N9zbMScC63eUGCmw5JrbZDv2dhJ3dstNtAcNjAv",
+   "tx_count": 350,
+   "tx_share": 0.02
+  },
+  {
+   "rank": 18,
+   "program": "W1LDCARDa67SPBG7TFpQivHnEZXRtxCFP13ysEd1bWR",
+   "tx_count": 348,
+   "tx_share": 0.0199
+  },
+  {
+   "rank": 19,
+   "program": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+   "tx_count": 321,
+   "tx_share": 0.0184
+  },
+  {
+   "rank": 20,
+   "program": "8Tww5R7ZqEH1YNULRsPfhodvpePaeWSj7LiQnSiQ413y",
+   "tx_count": 287,
+   "tx_share": 0.0164
+  },
+  {
+   "rank": 21,
+   "program": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+   "tx_count": 287,
+   "tx_share": 0.0164
+  },
+  {
+   "rank": 22,
+   "program": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+   "tx_count": 246,
+   "tx_share": 0.0141
+  },
+  {
+   "rank": 23,
+   "program": "9H6tua7jkLhdm3w8BvgpTn5LZNU7g4ZynDmCiNN3q6Rp",
+   "tx_count": 242,
+   "tx_share": 0.0139
+  },
+  {
+   "rank": 24,
+   "program": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+   "tx_count": 236,
+   "tx_share": 0.0135
+  },
+  {
+   "rank": 25,
+   "program": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+   "tx_count": 230,
+   "tx_share": 0.0132
+  },
+  {
+   "rank": 26,
+   "program": "MEViEnscUm6tsQRoGd9h6nLQaQspKj7DB2M5FwM3Xvz",
+   "tx_count": 215,
+   "tx_share": 0.0123
+  },
+  {
+   "rank": 27,
+   "program": "tickUcsEQegChaAuo9VYQQztB4ZGApY6ZT4FkULWY6N",
+   "tx_count": 207,
+   "tx_share": 0.0119
+  },
+  {
+   "rank": 28,
+   "program": "2DNbzPochEcyCcWMbL4d9S3u9QqQEj5bbe6cSZFvKsbh",
+   "tx_count": 200,
+   "tx_share": 0.0115
+  },
+  {
+   "rank": 29,
+   "program": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+   "tx_count": 199,
+   "tx_share": 0.0114
+  },
+  {
+   "rank": 30,
+   "program": "9KGuApSJZmxHaFzk7pYM6W3feZvowVT1q6thnEGsTfzv",
+   "tx_count": 186,
+   "tx_share": 0.0107
+  },
+  {
+   "rank": 31,
+   "program": "Prism8hsRo6Ww5jiN5Zeh3YDPLZHqHduCPSAV7JF7qv",
+   "tx_count": 183,
+   "tx_share": 0.0105
+  },
+  {
+   "rank": 32,
+   "program": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+   "tx_count": 174,
+   "tx_share": 0.01
+  },
+  {
+   "rank": 33,
+   "program": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+   "tx_count": 173,
+   "tx_share": 0.0099
+  },
+  {
+   "rank": 34,
+   "program": "HiP3dRdEbzPETVLrwu7Mht6G3XQkPVF6dUgXtDFeiRvH",
+   "tx_count": 166,
+   "tx_share": 0.0095
+  },
+  {
+   "rank": 35,
+   "program": "MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e",
+   "tx_count": 164,
+   "tx_share": 0.0094
+  },
+  {
+   "rank": 36,
+   "program": "6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB",
+   "tx_count": 146,
+   "tx_share": 0.0084
+  },
+  {
+   "rank": 37,
+   "program": "4rhk8VRX8TsR5KJMXhy39DWwwwRfLcKvWXfwsq9qjqvH",
+   "tx_count": 139,
+   "tx_share": 0.008
+  },
+  {
+   "rank": 38,
+   "program": "CJVADTfRJ351ar2X8saB54sACbg2i6xR2Wu8EPjpJEdS",
+   "tx_count": 124,
+   "tx_share": 0.0071
+  },
+  {
+   "rank": 39,
+   "program": "FW6zUqn4iKRaeopwwhwsquTY6ABWLLgjxtrC3VPnaWBf",
+   "tx_count": 123,
+   "tx_share": 0.007
+  },
+  {
+   "rank": 40,
+   "program": "7JwTi9ambvCTYwZbNQEZA8hzpG3ymPWRZpAxgKPJ94ZG",
+   "tx_count": 122,
+   "tx_share": 0.007
+  },
+  {
+   "rank": 41,
+   "program": "Archer8kgiavM61GyusMzaaS2ft5sALtNsD1HxkUPMhy",
+   "tx_count": 121,
+   "tx_share": 0.0069
+  },
+  {
+   "rank": 42,
+   "program": "B72M6nyCLFgWiJtAN4naUTminMiTmyGcEqQHXwVeRdht",
+   "tx_count": 121,
+   "tx_share": 0.0069
+  },
+  {
+   "rank": 43,
+   "program": "BackRN8iAAGeHRz8U6vUnXSbENa9YoMgtsNaNjrsNeAX",
+   "tx_count": 120,
+   "tx_share": 0.0069
+  },
+  {
+   "rank": 44,
+   "program": "King7ki4SKMBPb3iupnQwTyjsq294jaXsgLmJo8cb7T",
+   "tx_count": 119,
+   "tx_share": 0.0068
+  },
+  {
+   "rank": 45,
+   "program": "JDk32MFrBeUpA9AN7CciPryokhSDxuWEAJdJfQxqDrpE",
+   "tx_count": 118,
+   "tx_share": 0.0068
+  },
+  {
+   "rank": 46,
+   "program": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+   "tx_count": 109,
+   "tx_share": 0.0062
+  },
+  {
+   "rank": 47,
+   "program": "9a7wJZRYKtpbe6ThyncvgmjEhiGSt3wdYCpTwjqGxUD",
+   "tx_count": 98,
+   "tx_share": 0.0056
+  },
+  {
+   "rank": 48,
+   "program": "3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU",
+   "tx_count": 96,
+   "tx_share": 0.0055
+  },
+  {
+   "rank": 49,
+   "program": "5yCoHFhyQhFVNc1gV21JAqfY9uuo8EitaB9QwboKz1Fy",
+   "tx_count": 96,
+   "tx_share": 0.0055
+  },
+  {
+   "rank": 50,
+   "program": "SCoRcH8c2dpjvcJD6FiPbCSQyQgu3PcUAWj2Xxx3mqn",
+   "tx_count": 95,
+   "tx_share": 0.0054
+  },
+  {
+   "rank": 51,
+   "program": "2ygRa2JZreUe2iQsUzySxGSM7LoLSuFkS1EzsSGK9Bd4",
+   "tx_count": 95,
+   "tx_share": 0.0054
+  },
+  {
+   "rank": 52,
+   "program": "3vHAVbqXVS4i9gqmfuxsWMb92HRncQo38uQCKDRJyBHg",
+   "tx_count": 94,
+   "tx_share": 0.0054
+  },
+  {
+   "rank": 53,
+   "program": "HBVw6bZtcCaezhcBrmfyXBSBRWCdv72271xQ4GPvms2z",
+   "tx_count": 94,
+   "tx_share": 0.0054
+  },
+  {
+   "rank": 54,
+   "program": "FLASHX8DrLbgeR8FcfNV1F5krxYcYMUdBkrP1EPBtxB9",
+   "tx_count": 92,
+   "tx_share": 0.0053
+  },
+  {
+   "rank": 55,
+   "program": "56gRCLpobhaYKo2rmd9E936godnE14T5M9thmt2rAHxE",
+   "tx_count": 92,
+   "tx_share": 0.0053
+  },
+  {
+   "rank": 56,
+   "program": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+   "tx_count": 89,
+   "tx_share": 0.0051
+  },
+  {
+   "rank": 57,
+   "program": "DZNTS5ujuiyx1mazqCPdYPzEyE2VrTPPb6QbqBUftJbY",
+   "tx_count": 85,
+   "tx_share": 0.0049
+  },
+  {
+   "rank": 58,
+   "program": "SAGE2HAwep459SNq61LHvjxPk4pLPEJLoMETef7f7EE",
+   "tx_count": 79,
+   "tx_share": 0.0045
+  },
+  {
+   "rank": 59,
+   "program": "Au4HEtTkwKz4eTbskbaUCsKyRCWNMuUqySkDSY5n2384",
+   "tx_count": 76,
+   "tx_share": 0.0044
+  },
+  {
+   "rank": 60,
+   "program": "hydHwdP54fiTbJ5QXuKDLZFLY5m8pqx15RSmWcL1yAJ",
+   "tx_count": 73,
+   "tx_share": 0.0042
+  },
+  {
+   "rank": 61,
+   "program": "DRVSpZ2YUYYKgZP8XtLhAGtT1zYSCKzeHfb4DgRnrgqD",
+   "tx_count": 73,
+   "tx_share": 0.0042
+  },
+  {
+   "rank": 62,
+   "program": "phDEVv4w6BcfkLrLNeXr8HhhgQxnxziVGXpGPcaadMf",
+   "tx_count": 73,
+   "tx_share": 0.0042
+  },
+  {
+   "rank": 63,
+   "program": "orafZ4BdfzikRRg498P23vG3EdEyMR7bYoYcD2zcwiD",
+   "tx_count": 72,
+   "tx_share": 0.0041
+  },
+  {
+   "rank": 64,
+   "program": "HVi6VyyLvTtFTA8f8atavxVjUKi8WjmnydfKgoZKzt7H",
+   "tx_count": 71,
+   "tx_share": 0.0041
+  },
+  {
+   "rank": 65,
+   "program": "E2uCGJ4TtYyKPGaK57UMfbs9sgaumwDEZF1aAY6fF3mS",
+   "tx_count": 66,
+   "tx_share": 0.0038
+  },
+  {
+   "rank": 66,
+   "program": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+   "tx_count": 59,
+   "tx_share": 0.0034
+  },
+  {
+   "rank": 67,
+   "program": "8n9QwQhWArF4ccG8PchsWfcGBjTyDDTwXDboPnuxqZap",
+   "tx_count": 58,
+   "tx_share": 0.0033
+  },
+  {
+   "rank": 68,
+   "program": "6MWVTis8rmmk6Vt9zmAJJbmb3VuLpzoQ1aHH4N6wQEGh",
+   "tx_count": 58,
+   "tx_share": 0.0033
+  },
+  {
+   "rank": 69,
+   "program": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+   "tx_count": 57,
+   "tx_share": 0.0033
+  },
+  {
+   "rank": 70,
+   "program": "ZyBrXsrnCYENNS2R2v7v1CZz5j26UeudbLjFRm9664b",
+   "tx_count": 57,
+   "tx_share": 0.0033
+  },
+  {
+   "rank": 71,
+   "program": "idemJL67fKhpev5vKcxHrosuVyTat6wVC9sFfoPVg3Y",
+   "tx_count": 53,
+   "tx_share": 0.003
+  },
+  {
+   "rank": 72,
+   "program": "goonuddtQRrWqqn5nFyczVKaie28f3kDkHWkHtURSLE",
+   "tx_count": 52,
+   "tx_share": 0.003
+  },
+  {
+   "rank": 73,
+   "program": "sattCHvHkM4XHLyadnU4KQtuNWZbWVDKzuPhmJBXCkq",
+   "tx_count": 51,
+   "tx_share": 0.0029
+  },
+  {
+   "rank": 74,
+   "program": "pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt",
+   "tx_count": 50,
+   "tx_share": 0.0029
+  },
+  {
+   "rank": 75,
+   "program": "MktiyFj9mVdLQgj45AXvJdoaHvF9PkuU1UmA2uwPJWM",
+   "tx_count": 49,
+   "tx_share": 0.0028
+  },
+  {
+   "rank": 76,
+   "program": "BoobsBSMpFRBA91sNwKLYShRRQPH5GjoCH4NhLUt4yRo",
+   "tx_count": 49,
+   "tx_share": 0.0028
+  },
+  {
+   "rank": 77,
+   "program": "HpNfyc2Saw7RKkQd8nEL4khUcuPhQ7WwY1B2qjx8jxFq",
+   "tx_count": 48,
+   "tx_share": 0.0027
+  },
+  {
+   "rank": 78,
+   "program": "B3Jsr57ZGFqvWRrkCxT5fczwGBJ7rrXeRJK9HMEUNqPT",
+   "tx_count": 46,
+   "tx_share": 0.0026
+  },
+  {
+   "rank": 79,
+   "program": "BJpmo5NJgDG8MxFaGvmPEwpMeeCEfKb6DidxyZ22nXWS",
+   "tx_count": 45,
+   "tx_share": 0.0026
+  },
+  {
+   "rank": 80,
+   "program": "QuaNtZsgYRe5Z9Bk4LZ4cTD9tbkVoyCNf1R2BN9bBDv",
+   "tx_count": 44,
+   "tx_share": 0.0025
+  },
+  {
+   "rank": 81,
+   "program": "9CyGdgDQEiLEqKCffFy2dbkFEYaXVHyCDhD9gvWft3cc",
+   "tx_count": 44,
+   "tx_share": 0.0025
+  },
+  {
+   "rank": 82,
+   "program": "4Qv3mbzcq1bKmrhGG4voS3EemfPd7f838FLUU7wBHSyi",
+   "tx_count": 44,
+   "tx_share": 0.0025
+  },
+  {
+   "rank": 83,
+   "program": "BPodLBws7bPeqyCPhXuA9hchrqnB7CdLViVmay5VB9Vc",
+   "tx_count": 43,
+   "tx_share": 0.0025
+  },
+  {
+   "rank": 84,
+   "program": "2ejTrhzUZeyyBPJ3YgH9sszBD51oEkQ9CbcAgRCdp9wB",
+   "tx_count": 43,
+   "tx_share": 0.0025
+  },
+  {
+   "rank": 85,
+   "program": "riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j",
+   "tx_count": 42,
+   "tx_share": 0.0024
+  },
+  {
+   "rank": 86,
+   "program": "Fcz43HT1ikiYC6MLt1cmvq8miL5NvmSGA712GtLao6ai",
+   "tx_count": 42,
+   "tx_share": 0.0024
+  },
+  {
+   "rank": 87,
+   "program": "2yfcp1WH3ZuQ9zqvZ2H8HFpMg1w33oqtYDVEREF36kLp",
+   "tx_count": 41,
+   "tx_share": 0.0023
+  },
+  {
+   "rank": 88,
+   "program": "proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u",
+   "tx_count": 40,
+   "tx_share": 0.0023
+  },
+  {
+   "rank": 89,
+   "program": "GKybPT5ZzV5NgkXy1Pa8Bnu14MS7euEtK8j9zWHzYJpx",
+   "tx_count": 40,
+   "tx_share": 0.0023
+  },
+  {
+   "rank": 90,
+   "program": "Point2iBvz7j5TMVef8nEgpmz4pDr7tU7v3RjAfkQbM",
+   "tx_count": 39,
+   "tx_share": 0.0022
+  },
+  {
+   "rank": 91,
+   "program": "FD1amxhTsDpwzoVX41dxp2ygAESURV2zdUACzxM1Dfw9",
+   "tx_count": 39,
+   "tx_share": 0.0022
+  },
+  {
+   "rank": 92,
+   "program": "CtjS9o7rj3UuiNSjUdh4vHih5WiEoLXDk6XE1y3LN8Vg",
+   "tx_count": 39,
+   "tx_share": 0.0022
+  },
+  {
+   "rank": 93,
+   "program": "261eMUSHi6432WL4KbRDiZacnw9HqJLXeWRvN4iJXWW1",
+   "tx_count": 38,
+   "tx_share": 0.0022
+  },
+  {
+   "rank": 94,
+   "program": "MantRCCmk1RtTuLQZfJ7KVQhECoUsavXdhzQdWfd3QY",
+   "tx_count": 37,
+   "tx_share": 0.0021
+  },
+  {
+   "rank": 95,
+   "program": "8J2njBaReTfkohiLkinXGvJ2Hn55e9gp9mC4nCnd32d2",
+   "tx_count": 37,
+   "tx_share": 0.0021
+  },
+  {
+   "rank": 96,
+   "program": "Cargo2VNTPPTi9c1vq1Jw5d3BWUNr18MjRtSupAghKEk",
+   "tx_count": 36,
+   "tx_share": 0.0021
+  },
+  {
+   "rank": 97,
+   "program": "8soCzKAfyeDvxJru5spgptk2Bw1ZC7stmcfX1CGnxFty",
+   "tx_count": 36,
+   "tx_share": 0.0021
+  },
+  {
+   "rank": 98,
+   "program": "5BUruF9NqNN1dkRrR7sANvgNHxE53bExUfPK71BkVUjk",
+   "tx_count": 36,
+   "tx_share": 0.0021
+  },
+  {
+   "rank": 99,
+   "program": "LiveiNLxbiyvZECvKAnhmuSzR4t9CWNY7Rj7XbThu9j",
+   "tx_count": 35,
+   "tx_share": 0.002
+  },
+  {
+   "rank": 100,
+   "program": "6RCmQ8XMQCJnPbNDQa8U9ucAS9hk4tXQeps96V7p6aRY",
+   "tx_count": 34,
+   "tx_share": 0.0019
+  }
+ ]
+}
