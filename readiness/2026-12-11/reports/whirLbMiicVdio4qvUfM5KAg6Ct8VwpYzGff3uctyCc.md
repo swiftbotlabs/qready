@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_get_clock_sysvar`, `sol_get_rent_sysvar`, `sol_get_return_data`, `sol_invoke_signed_c`, `sol_invoke_signed_rust`, `sol_log_`, `sol_log_data`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_sha256`, `sol_try_find_program_address` |
 | syscall call sites | 201 |
 | security txt | name: Orca Whirlpool program; project_url: https://orca.so; contacts: discord:https://discord.orca.so/,twitter:https://twitter.com/orca_so; policy: https://immunefi.com/bounty/orca/; source_code: https://github.com/orca-so/whirlpools |
-| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:17Z (qready 0.1.0) |
 
 ## INFO: Upgrade authority is a program-derived address (multisig or governance)
 

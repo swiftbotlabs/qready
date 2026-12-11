@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_create_program_address`, `sol_get_clock_sysvar`, `sol_get_rent_sysvar`, `sol_get_stack_height`, `sol_invoke_signed_rust`, `sol_keccak256`, `sol_log_`, `sol_log_data`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memset_`, `sol_try_find_program_address` |
 | syscall call sites | 399 |
 | security txt | name: Lighthouse Protocol; project_url: https://github.com/Jac0xb/lighthouse; contacts: email:security@rektdefi.net; policy: https://github.com/Jac0xb/lighthouse/blob/main/SECURITY.md; preferred_languages: en; source_code: https://github.com/Jac0xb/lighthouse |
-| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:16Z (qready 0.1.0) |
 
 ## INFO: Program is immutable (no upgrade authority)
 

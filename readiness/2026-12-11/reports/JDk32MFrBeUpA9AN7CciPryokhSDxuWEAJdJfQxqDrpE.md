@@ -16,7 +16,7 @@
 | syscalls imported | `sol_get_clock_sysvar`, `sol_invoke_signed_c` |
 | syscall call sites | 2 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:29Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:18Z (qready 0.1.0) |
 
 ## INFO: Program is immutable (no upgrade authority)
 

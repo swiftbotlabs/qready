@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_curve_group_op`, `sol_curve_validate_point`, `sol_get_clock_sysvar`, `sol_get_last_restart_slot`, `sol_get_rent_sysvar`, `sol_invoke_signed_rust`, `sol_log_`, `sol_log_data`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_sha256`, `sol_try_find_program_address` |
 | syscall call sites | 219 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:30Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:18Z (qready 0.1.0) |
 
 ## MEDIUM: Elliptic-curve arithmetic on Curve25519 Edwards
 

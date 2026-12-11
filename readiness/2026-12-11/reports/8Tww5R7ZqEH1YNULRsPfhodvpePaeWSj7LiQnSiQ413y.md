@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_get_clock_sysvar`, `sol_get_rent_sysvar`, `sol_invoke_signed_rust`, `sol_log_`, `sol_memcpy_`, `sol_memset_`, `sol_sha256`, `sol_try_find_program_address` |
 | syscall call sites | 22 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:16Z (qready 0.1.0) |
 
 ## MEDIUM: Upgrade authority is a single Ed25519 key
 

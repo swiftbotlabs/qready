@@ -15,9 +15,9 @@
  },
  "findings": {
   "QR-IMMUTABLE": 6,
-  "QR-UPGRADE-PDA": 19,
-  "QR-CURVE-OPS": 2,
   "QR-INTROSPECTION": 16,
+  "QR-CURVE-OPS": 2,
+  "QR-UPGRADE-PDA": 19,
   "QR-SECP256K1-RECOVER": 2,
   "QR-UPGRADE-KEY": 25,
   "QR-CURVE-CHECK": 3,
@@ -49,7 +49,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:15Z"
   },
   {
    "rank": 2,
@@ -71,7 +71,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:15Z"
   },
   {
    "rank": 3,
@@ -88,7 +88,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:15Z"
   },
   {
    "rank": 4,
@@ -105,7 +105,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:15Z"
   },
   {
    "rank": 5,
@@ -122,7 +122,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:15Z"
   },
   {
    "rank": 6,
@@ -139,7 +139,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:27Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 7,
@@ -156,7 +156,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 8,
@@ -177,7 +177,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 9,
@@ -197,7 +197,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 10,
@@ -215,7 +215,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 11,
@@ -232,7 +232,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 12,
@@ -249,7 +249,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 13,
@@ -269,7 +269,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 14,
@@ -286,7 +286,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 15,
@@ -307,7 +307,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 16,
@@ -324,7 +324,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 17,
@@ -341,7 +341,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 18,
@@ -358,7 +358,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 19,
@@ -376,7 +376,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 20,
@@ -393,7 +393,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:16Z"
   },
   {
    "rank": 21,
@@ -410,7 +410,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 22,
@@ -427,7 +427,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 23,
@@ -445,7 +445,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:28Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 24,
@@ -462,7 +462,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 25,
@@ -479,7 +479,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 26,
@@ -497,7 +497,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 27,
@@ -514,7 +514,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 28,
@@ -531,7 +531,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 29,
@@ -551,7 +551,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 30,
@@ -568,7 +568,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 31,
@@ -589,7 +589,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 32,
@@ -606,7 +606,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 33,
@@ -624,7 +624,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 34,
@@ -641,7 +641,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 35,
@@ -658,7 +658,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 36,
@@ -675,7 +675,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 37,
@@ -692,7 +692,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 38,
@@ -709,7 +709,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 39,
@@ -727,7 +727,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 40,
@@ -744,7 +744,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 41,
@@ -762,7 +762,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 42,
@@ -780,7 +780,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 43,
@@ -798,7 +798,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:17Z"
   },
   {
    "rank": 44,
@@ -816,7 +816,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 45,
@@ -833,7 +833,7 @@
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:29Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 46,
@@ -854,7 +854,7 @@
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:30Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 47,
@@ -871,7 +871,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:30Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 48,
@@ -889,7 +889,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:30Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 49,
@@ -906,7 +906,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:30Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   },
   {
    "rank": 50,
@@ -923,7 +923,7 @@
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:49:30Z"
+   "scanned_at": "2026-12-11T10:59:18Z"
   }
  ]
 }

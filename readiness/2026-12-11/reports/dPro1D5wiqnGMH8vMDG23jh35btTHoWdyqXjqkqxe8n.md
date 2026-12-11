@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 197 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:17Z (qready 0.1.0) |
 
 ## INFO: Upgrade authority is a program-derived address (multisig or governance)
 

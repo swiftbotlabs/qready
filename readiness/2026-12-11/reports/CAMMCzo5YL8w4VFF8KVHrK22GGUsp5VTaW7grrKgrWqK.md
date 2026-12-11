@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_create_program_address`, `sol_get_clock_sysvar`, `sol_get_rent_sysvar`, `sol_get_return_data`, `sol_invoke_signed_rust`, `sol_log_`, `sol_log_data`, `sol_log_pubkey`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_panic_`, `sol_try_find_program_address` |
 | syscall call sites | 194 |
 | security txt | name: raydium-clmm; project_url: https://raydium.io; contacts: link:https://immunefi.com/bounty/raydium; policy: https://immunefi.com/bounty/raydium; source_code: https://github.com/raydium-io/raydium-clmm; preferred_languages: en; auditors: https://github.com/raydium-io/raydium-docs/blob/master/audit/OtterSec%20Q3%202022/Raydium%20concentrated%20liquidity%20(CLMM)%20program.pdf |
-| scanned | 2026-12-11T10:49:29Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:17Z (qready 0.1.0) |
 
 ## INFO: Upgrade authority is a program-derived address (multisig or governance)
 

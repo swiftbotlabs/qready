@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 115 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:29Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:17Z (qready 0.1.0) |
 
 ## INFO: Only validates Curve25519 points (no curve arithmetic)
 

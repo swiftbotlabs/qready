@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 3099 |
 | security txt | name: Phoenix: Eternal; project_url: https://phoenix.trade/; contacts: link:https://bounty.phoenix.trade/,email:maintainers@ellipsislabs.xyz; policy: https://bounty.phoenix.trade/; preferred_languages: en; source_code: https://github.com/Ellipsis-Labs/phoenix; auditors: contact@asymmetric.re |
-| scanned | 2026-12-11T10:49:27Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:16Z (qready 0.1.0) |
 
 ## INFO: Upgrade authority is a program-derived address (multisig or governance)
 

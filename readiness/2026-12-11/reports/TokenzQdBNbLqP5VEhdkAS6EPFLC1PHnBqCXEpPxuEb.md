@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_curve_group_op`, `sol_get_clock_sysvar`, `sol_get_processed_sibling_instruction`, `sol_get_rent_sysvar`, `sol_get_stack_height`, `sol_invoke_signed_rust`, `sol_log_`, `sol_memcmp_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_panic_`, `sol_set_return_data`, `sol_try_find_program_address` |
 | syscall call sites | 196 |
 | security txt | name: SPL Token-2022; project_url: https://www.solana-program.com/docs/token-2022; contacts: link:https://github.com/solana-program/token-2022/security/advisories/new,email:security@anza.xyz,discord:https://discord.gg/solana; policy: https://github.com/solana-program/token-2022/blob/main/SECURITY.md; preferred_languages: en; source_code: https://github.com/solana-program/token-2022/tree/main/program; source_release: program@v11.1.0; auditors: https://github.com/anza-xyz/security-audits#token-2022 |
-| scanned | 2026-12-11T10:49:27Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:15Z (qready 0.1.0) |
 
 ## MEDIUM: Elliptic-curve arithmetic on Curve25519 Ristretto
 

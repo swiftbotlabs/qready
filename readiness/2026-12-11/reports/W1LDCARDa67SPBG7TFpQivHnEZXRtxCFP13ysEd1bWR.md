@@ -16,7 +16,7 @@
 | syscalls imported | `sol_log_` |
 | syscall call sites | 2 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:16Z (qready 0.1.0) |
 
 ## MEDIUM: Upgrade authority is a single Ed25519 key
 

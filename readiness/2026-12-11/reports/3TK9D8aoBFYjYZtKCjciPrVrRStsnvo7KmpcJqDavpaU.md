@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 56 |
 | security txt | none |
-| scanned | 2026-12-11T10:49:30Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:59:18Z (qready 0.1.0) |
 
 ## HIGH: Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile
 

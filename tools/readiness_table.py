@@ -144,18 +144,18 @@ def main():
     trs = []
     for r in rows:
         cls = r["verdict"].replace(" ", "-")
-        trs.append("<tr><td>%d</td><td><a href=\"%s/readiness/%s/reports/%s.md\"><code>%s…</code></a><div class=n>%s</div></td>"
+        trs.append("<tr data-v=\"%s\" data-auth=\"%s\" data-sec=\"%d\"><td>%d</td><td><a href=\"%s/readiness/%s/reports/%s.md\"><code>%s…</code></a><div class=n>%s</div></td>"
                    "<td class=num>%.1f%%</td><td><span class=\"v %s\">%s</span></td><td>%s</td><td>%s</td></tr>" % (
-                       r["rank"], REPO, esc(date), esc(r["program"]), esc(r["program"][:10]), esc(r["name"] or "unlabelled"),
+                       esc(r["verdict"]), esc(r["authority_kind"]), int(r["security_contact"]), r["rank"], REPO, esc(date), esc(r["program"]), esc(r["program"][:10]), esc(r["name"] or "unlabelled"),
                        100 * r["tx_share"], cls, esc(r["verdict"]),
                        " ".join("<span class=f>%s</span>" % esc(fid(r, x)) for x in r["findings"]) or "none",
                        esc(r["authority_kind"])))
-    stat = lambda k, t: "<div class=s><b>%d</b><span>%s</span></div>" % (k, t)
+    stat = lambda k, t, f: "<button class=s data-f=\"%s\"><b>%d</b><span>%s</span></button>" % (f, k, t)
     page = PAGE.format(repo=REPO, date=esc(date), n=n, blocks=len(sample["slots"]), tx=f"{sample['transactions']:,}",
-                       stats="".join([stat(by_v.get("EXPOSED NOW", 0), "exposed now (BN254)"),
-                                      stat(by_v.get("QUANTUM-EXPOSED", 0), "quantum-exposed code"),
-                                      stat(by_auth.get("ed25519 key", 0), "single-key upgrade authority"),
-                                      stat(sec, "embed a security contact")]),
+                       stats="".join([stat(by_v.get("EXPOSED NOW", 0), "exposed now (BN254)", "v:EXPOSED NOW"),
+                                      stat(by_v.get("QUANTUM-EXPOSED", 0), "quantum-exposed code", "v:QUANTUM-EXPOSED"),
+                                      stat(by_auth.get("ed25519 key", 0), "single-key upgrade authority", "auth:ed25519 key"),
+                                      stat(sec, "embed a security contact", "sec:1")]),
                        rows="\n".join(trs), sampled=esc(sample["sampled_at"]))
     open(os.path.join(base, "index.html"), "w").write(page)
     print("rows %d, skipped %d -> %s" % (n, len(skipped), base), file=sys.stderr)
@@ -168,7 +168,8 @@ PAGE = """<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=view
 main{{max-width:1100px;margin:0 auto;padding:28px 16px 60px}}.k{{font:600 13px ui-monospace,monospace;color:var(--a);letter-spacing:.08em;text-transform:uppercase}}
 h1{{font-size:clamp(24px,4.5vw,36px);margin:6px 0 8px;line-height:1.15}}p{{color:var(--m);max-width:760px}}
 .st{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:20px 0}}
-.s{{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:14px}}.s b{{display:block;font-size:30px}}.s span{{color:var(--m);font-size:13px}}
+.s{{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:14px;color:var(--t);font:inherit;text-align:left;cursor:pointer}}.s.on{{border-color:var(--a);box-shadow:0 0 0 2px #7ee0c355}}
+#fl{{color:var(--m);font-size:13.5px;margin:0 0 10px;min-height:20px}}#fl a{{cursor:pointer}}.empty td{{color:var(--m);padding:22px 10px}}.s b{{display:block;font-size:30px}}.s span{{color:var(--m);font-size:13px}}
 .w{{overflow-x:auto;border:1px solid var(--l);border-radius:12px}}table{{border-collapse:collapse;width:100%;min-width:760px}}
 th,td{{text-align:left;padding:9px 10px;border-bottom:1px solid var(--l);vertical-align:top}}th{{color:var(--m);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--p)}}
 td.num{{font-variant-numeric:tabular-nums}}a{{color:var(--a)}}code{{font-size:13px}}.n{{color:var(--m);font-size:12.5px}}
@@ -179,9 +180,16 @@ td.num{{font-variant-numeric:tabular-nums}}a{{color:var(--a)}}code{{font-size:13
 <h1>How ready are Solana's most-used programs for quantum computers and the BN254 break?</h1>
 <p>The {n} most-used programs in a sample of {blocks} finalized mainnet blocks ({tx} transactions, sampled {sampled}), scanned from their deployed bytecode. A finding shows a dependency in the bytecode, not that every path reaches it: open the report before quoting it. Method and limits: <a href=\"{repo}/readiness/{date}/README.md\">README.md</a>. Threat model: <a href=\"{repo}/docs/THREAT_MODEL.md\">THREAT_MODEL.md</a>.</p>
 <div class=st>{stats}</div>
-<div class=w><table><thead><tr><th>#</th><th>Program</th><th>Share of tx</th><th>Verdict</th><th>Findings</th><th>Upgrade authority</th></tr></thead><tbody>
+<div id=fl>Tap a number to filter the table.</div><div class=w><table><thead><tr><th>#</th><th>Program</th><th>Share of tx</th><th>Verdict</th><th>Findings</th><th>Upgrade authority</th></tr></thead><tbody>
 {rows}
-</tbody></table></div></main></body></html>
+<tr class=empty hidden><td colspan=6>No program in this table matches.</td></tr>
+</tbody></table></div></main><script>
+const bs=[...document.querySelectorAll(".s")],rs=[...document.querySelectorAll("tr[data-v]")],em=document.querySelector(".empty"),fl=document.getElementById("fl");
+function f(b){{const on=b&&!b.classList.contains("on");bs.forEach(x=>x.classList.remove("on"));let n=0;
+ if(on){{b.classList.add("on");const[k,v]=b.dataset.f.split(/:(.*)/);rs.forEach(r=>{{const m=r.dataset[k]===v;r.hidden=!m;n+=m}});
+  fl.innerHTML="Showing "+n+": "+b.querySelector("span").textContent+". <a onclick='f()'>Show all</a>";}}
+ else{{rs.forEach(r=>r.hidden=false);n=rs.length;fl.textContent="Tap a number to filter the table.";}}em.hidden=n>0;}}
+bs.forEach(b=>b.onclick=()=>f(b));</script></body></html>
 """
 
 if __name__ == "__main__":
