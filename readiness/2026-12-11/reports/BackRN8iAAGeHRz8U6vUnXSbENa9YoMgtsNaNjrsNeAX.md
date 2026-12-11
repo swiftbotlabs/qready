@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 58 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:16Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:29Z (qready 0.1.0) |
 
 ## MEDIUM: Upgrade authority is a single Ed25519 key
 

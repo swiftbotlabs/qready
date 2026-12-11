@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_get_rent_sysvar`, `sol_get_return_data`, `sol_invoke_signed_rust`, `sol_log_`, `sol_memcmp_`, `sol_memcpy_`, `sol_memset_`, `sol_try_find_program_address` |
 | syscall call sites | 114 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:14Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:27Z (qready 0.1.0) |
 
 ## INFO: Program is immutable (no upgrade authority)
 

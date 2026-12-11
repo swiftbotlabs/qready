@@ -45,10 +45,11 @@
    "findings": [
     "QR-IMMUTABLE"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 2,
@@ -63,10 +64,14 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-CURVE-OPS": 3,
+    "QR-INTROSPECTION": 1
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 3,
@@ -79,10 +84,11 @@
    "findings": [
     "QR-IMMUTABLE"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 4,
@@ -95,10 +101,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 5,
@@ -111,10 +118,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 6,
@@ -127,10 +135,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:14Z"
+   "scanned_at": "2026-12-11T10:49:27Z"
   },
   {
    "rank": 7,
@@ -143,10 +152,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 8,
@@ -161,10 +171,13 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {
+    "QR-SECP256K1-RECOVER": 1
+   },
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 9,
@@ -178,10 +191,13 @@
     "QR-UPGRADE-KEY",
     "QR-CURVE-CHECK"
    ],
+   "call_sites": {
+    "QR-CURVE-CHECK": 2
+   },
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 10,
@@ -195,10 +211,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 11,
@@ -211,10 +228,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 12,
@@ -227,10 +245,11 @@
    "findings": [
     "QR-IMMUTABLE"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 13,
@@ -244,10 +263,13 @@
     "QR-SECP256K1-RECOVER",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-SECP256K1-RECOVER": 1
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 14,
@@ -260,10 +282,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 15,
@@ -278,10 +301,13 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-CURVE-CHECK": 1
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 16,
@@ -294,10 +320,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 17,
@@ -310,10 +337,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 18,
@@ -326,10 +354,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 19,
@@ -343,10 +372,11 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 20,
@@ -359,10 +389,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 21,
@@ -375,10 +406,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 22,
@@ -391,10 +423,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 23,
@@ -408,10 +441,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:28Z"
   },
   {
    "rank": 24,
@@ -424,10 +458,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 25,
@@ -440,10 +475,11 @@
    "findings": [
     "QR-IMMUTABLE"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 26,
@@ -457,10 +493,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 27,
@@ -473,10 +510,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:15Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 28,
@@ -489,10 +527,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 29,
@@ -506,10 +545,13 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-INTROSPECTION": 2
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 30,
@@ -522,10 +564,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 31,
@@ -540,10 +583,13 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-CURVE-CHECK": 2
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 32,
@@ -556,10 +602,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 33,
@@ -573,10 +620,11 @@
     "QR-IMMUTABLE",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 34,
@@ -589,10 +637,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 35,
@@ -605,10 +654,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 36,
@@ -621,10 +671,11 @@
    "findings": [
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 37,
@@ -637,10 +688,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 38,
@@ -653,10 +705,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 39,
@@ -670,10 +723,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 40,
@@ -686,10 +740,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 41,
@@ -703,10 +758,11 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {},
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": true,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 42,
@@ -720,10 +776,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 43,
@@ -737,10 +794,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 44,
@@ -754,10 +812,11 @@
     "QR-UPGRADE-KEY",
     "QR-INTROSPECTION"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 45,
@@ -770,10 +829,11 @@
    "findings": [
     "QR-IMMUTABLE"
    ],
+   "call_sites": {},
    "authority_kind": "none",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:29Z"
   },
   {
    "rank": 46,
@@ -788,10 +848,13 @@
     "QR-INTROSPECTION",
     "QR-UPGRADE-PDA"
    ],
+   "call_sites": {
+    "QR-CURVE-OPS": 3
+   },
    "authority_kind": "program-derived address",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:30Z"
   },
   {
    "rank": 47,
@@ -804,10 +867,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:30Z"
   },
   {
    "rank": 48,
@@ -821,10 +885,11 @@
     "QR-PRECOMPILE-ED25519",
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:30Z"
   },
   {
    "rank": 49,
@@ -837,10 +902,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v3",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:30Z"
   },
   {
    "rank": 50,
@@ -853,10 +919,11 @@
    "findings": [
     "QR-UPGRADE-KEY"
    ],
+   "call_sites": {},
    "authority_kind": "ed25519 key",
    "sbpf": "v0 (legacy)",
    "security_contact": false,
-   "scanned_at": "2026-12-11T10:48:16Z"
+   "scanned_at": "2026-12-11T10:49:30Z"
   }
  ]
 }

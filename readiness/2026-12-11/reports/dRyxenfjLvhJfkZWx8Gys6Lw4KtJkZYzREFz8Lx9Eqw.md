@@ -16,7 +16,7 @@
 | syscalls imported | `sol_invoke_signed_c`, `sol_set_return_data` |
 | syscall call sites | 3 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:15Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
 
 ## MEDIUM: Upgrade authority is a single Ed25519 key
 

@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_log_` |
 | syscall call sites | 72 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:15Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:29Z (qready 0.1.0) |
 
 ## INFO: Program is immutable (no upgrade authority)
 

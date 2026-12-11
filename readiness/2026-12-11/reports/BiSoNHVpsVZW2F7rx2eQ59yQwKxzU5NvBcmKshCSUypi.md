@@ -16,7 +16,7 @@
 | syscalls imported | none |
 | syscall call sites | 61 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:15Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
 
 ## HIGH: Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover
 

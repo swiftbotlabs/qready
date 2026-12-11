@@ -40,6 +40,11 @@ REPO = "https://github.com/swiftbotlabs/qready/blob/main"
 VERDICTS = ["EXPOSED NOW", "QUANTUM-EXPOSED", "NEEDS A PLAN", "LOW EXPOSURE"]
 
 
+def fid(row, x):
+    n = row.get("call_sites", {}).get(x)
+    return x.replace("QR-", "") + (" (%d call site%s)" % (n, "" if n == 1 else "s") if n else "")
+
+
 def label(rep):
     st = rep["meta"].get("security_txt") or {}
     if st.get("name"):
@@ -78,6 +83,8 @@ def main():
         rows.append({"rank": len(rows) + 1, "usage_rank": p["rank"], "program": pid, "name": name, "name_source": src,
                      "tx_share": p["tx_share"], "verdict": rep["verdict"]["label"],
                      "findings": [f["id"] for f in rep["findings"] if f["severity"] not in ("ok",)],
+                     "call_sites": {f["id"]: sum(" call at file offset" in e for e in f["evidence"])
+                                    for f in rep["findings"] if any(" call at file offset" in e for e in f["evidence"])},
                      "authority_kind": rep["meta"]["authority_kind"], "sbpf": rep["meta"]["sbpf_version"],
                      "security_contact": bool(st.get("contacts")), "scanned_at": rep["scanned_at"]})
         print("[%d] %s %s %s" % (len(rows), pid, name or "-", rep["verdict"]["label"]), file=sys.stderr)
@@ -116,7 +123,7 @@ def main():
     for r in rows:
         md.append("| %d | [`%s…`](reports/%s.md) | %s | %.1f%% | %s | %s | %s |" % (
             r["rank"], r["program"][:8], r["program"], (r["name"] or "unlabelled").replace("|", "/"),
-            100 * r["tx_share"], r["verdict"], ", ".join(x.replace("QR-", "") for x in r["findings"]) or "none",
+            100 * r["tx_share"], r["verdict"], ", ".join(fid(r, x) for x in r["findings"]) or "none",
             r["authority_kind"]))
     md += ["", "## Method and limits", "",
            "- Usage = share of sampled transactions that invoke the program at the top level or through CPI. The slot "
@@ -124,8 +131,9 @@ def main():
            "Compute Budget, Stake, loaders, precompiles) have no deployed bytecode and are left out.",
            "- Names come from the program's own embedded security.txt, else from a short list of widely published "
            "ids (`tools/readiness_table.py`), else 'unlabelled'.",
-           "- Each verdict comes from bytecode only. A call site shows the dependency is linked in, not that every "
-           "path reaches it. Read the per-program report before quoting a finding.",
+           "- Each verdict comes from bytecode only. A call site shows the dependency is linked in, not that any "
+           "instruction reaches it; the call-site count is shown next to each code finding. Reachability is not checked "
+           "yet. Read the per-program report before quoting a finding.",
            "- 'Quantum-exposed' describes a dependency on elliptic-curve or RSA maths that a large quantum computer "
            "running Shor's algorithm would break. No such computer exists today; see [THREAT_MODEL.md](../../docs/THREAT_MODEL.md) for timelines.",
            "- Skipped (no scannable bytecode): %d programs, listed in results.json." % len(skipped)]
@@ -140,7 +148,7 @@ def main():
                    "<td class=num>%.1f%%</td><td><span class=\"v %s\">%s</span></td><td>%s</td><td>%s</td></tr>" % (
                        r["rank"], REPO, esc(date), esc(r["program"]), esc(r["program"][:10]), esc(r["name"] or "unlabelled"),
                        100 * r["tx_share"], cls, esc(r["verdict"]),
-                       " ".join("<span class=f>%s</span>" % esc(x.replace("QR-", "")) for x in r["findings"]) or "none",
+                       " ".join("<span class=f>%s</span>" % esc(fid(r, x)) for x in r["findings"]) or "none",
                        esc(r["authority_kind"])))
     stat = lambda k, t: "<div class=s><b>%d</b><span>%s</span></div>" % (k, t)
     page = PAGE.format(repo=REPO, date=esc(date), n=n, blocks=len(sample["slots"]), tx=f"{sample['transactions']:,}",

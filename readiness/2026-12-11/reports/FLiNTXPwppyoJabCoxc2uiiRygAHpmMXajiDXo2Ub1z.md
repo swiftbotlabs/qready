@@ -16,7 +16,7 @@
 | syscalls imported | `abort`, `sol_curve_validate_point`, `sol_get_sysvar`, `sol_invoke_signed_c`, `sol_log_`, `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_panic_`, `sol_sha256` |
 | syscall call sites | 60 |
 | security txt | none |
-| scanned | 2026-12-11T10:48:15Z (qready 0.1.0) |
+| scanned | 2026-12-11T10:49:28Z (qready 0.1.0) |
 
 ## INFO: Only validates Curve25519 points (no curve arithmetic)
 
