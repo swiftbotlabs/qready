@@ -46,7 +46,10 @@ address) is reported as information only: nothing a quantum computer breaks rest
 - **Who controls a program-derived upgrade authority.** A PDA might belong to a multisig, a DAO or a timelock, each
   with its own keys. qready says "program-derived address" and stops there for now.
 - **Off-chain parts.** Bridges, oracles and relayers sign off-chain. Fixing the on-chain verifier does nothing until
-  the signers move too.
+  the signers move too. Privacy systems are the same: the wallet encrypts private balances or notes and later fetches
+  the encrypted state (often from an RPC provider) to decrypt it locally, so the encryption scheme and its key exchange
+  never appear in the program's bytecode. qready marks these programs `QR-PRIVATE-STATE` and does not rate the
+  off-chain part; ask the team which scheme it is and whether a post-quantum key exchange (ML-KEM) is planned.
 - **User keys.** Every Solana address is an Ed25519 public key. That exposure is network-wide and is handled by the
   network plan above, so qready does not count it per program.
 - **Intent and economics.** qready does not know what value a program protects or how hard an attack would be. A

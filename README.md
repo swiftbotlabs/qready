@@ -41,6 +41,7 @@ deployed program depend on, and what breaks it?
 | `QR-PRECOMPILE-*` | Ed25519 / secp256k1 / secp256r1 precompile ids in code or rodata, plus the Instructions sysvar | quantum |
 | `QR-SECP256K1-RECOVER` | `sol_secp256k1_recover` | quantum |
 | `QR-CURVE-OPS` | `sol_curve_*` arithmetic, with the curve resolved from the call argument (Ristretto, Edwards, BLS12-381, secp256r1) | quantum |
+| `QR-PRIVATE-STATE` | a BN254 pairing (proof verifier) or Ristretto arithmetic: likely private state whose encryption runs off-chain, so qready cannot rate it (info, verdict unchanged) | quantum |
 | `QR-CURVE-CHECK` | only `sol_curve_validate_point` on Curve25519 (often a wallet-key vs PDA check) | not affected (info) |
 | `QR-MODEXP` | `sol_big_mod_exp` (often RSA) | quantum, low confidence |
 | `QR-UPGRADE-KEY` / `-PDA` / `QR-IMMUTABLE` | who can replace the program: a single Ed25519 key, a program-derived address (multisig/governance), or nobody | quantum |

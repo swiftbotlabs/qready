@@ -87,6 +87,21 @@ class ElfTests(unittest.TestCase):
         self.assertIn("Curve25519 Ristretto", x.title)
         self.assertIn("BLS12-381 G1", x.title)
 
+    def test_private_state_note(self):
+        # a proof verifier (BN254 pairing) or Ristretto arithmetic gets the off-chain encryption note; the verdict is unchanged
+        f = analyse_bytecode(parse(build(NOP + mov_r1(3) + b"\0" * 8 + EXIT, dyn_calls=[(16, "sol_alt_bn128_group_op")])))
+        self.assertIn("QR-PRIVATE-STATE", ids(f))
+        self.assertEqual(next(x for x in f if x.id == "QR-PRIVATE-STATE").severity, "info")
+        self.assertEqual(verdict(f)["label"], "EXPOSED NOW")
+        f = analyse_bytecode(parse(build(mov_r1(1) + static_call("sol_curve_group_op") + EXIT, e_flags=3)))
+        self.assertIn("QR-PRIVATE-STATE", ids(f))
+        self.assertEqual(verdict(f)["label"], "QUANTUM-EXPOSED")
+        # negative controls: BN254 addition alone, Edwards arithmetic alone
+        f = analyse_bytecode(parse(build(NOP + mov_r1(0) + b"\0" * 8 + EXIT, dyn_calls=[(16, "sol_alt_bn128_group_op")])))
+        self.assertNotIn("QR-PRIVATE-STATE", ids(f))
+        f = analyse_bytecode(parse(build(mov_r1(0) + static_call("sol_curve_group_op") + EXIT, e_flags=3)))
+        self.assertNotIn("QR-PRIVATE-STATE", ids(f))
+
     def test_point_check_alone_is_not_exposure(self):
         text = mov_r1(0) + static_call("sol_curve_validate_point") + EXIT
         f = analyse_bytecode(parse(build(text, e_flags=3)))

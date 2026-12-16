@@ -205,6 +205,29 @@ def analyse_bytecode(prog):
              LINKS["anza_adversary"]],
             confidence="high" if named else "medium"))
 
+    # --- private state kept off-chain (added after the Helius "Privacy on Solana" session, 2026-12-15) ---
+    # A proof verifier (BN254 pairing) or Ristretto arithmetic usually means private balances or notes: the wallet fetches
+    # the encrypted state (often from an RPC provider) and decrypts it locally, so the scheme that encrypts it never
+    # appears in this bytecode.
+    pairing = any(c.r1_imm == 3 for c in bn_ops)
+    ristretto_ops = [c for n in ("sol_curve_group_op", "sol_curve_multiscalar_mul") for c in calls(n)
+                     if c.r1_imm in CURVE_IDS and "Ristretto" in CURVE_IDS[c.r1_imm]]
+    if pairing or ristretto_ops:
+        f.append(Finding(
+            "QR-PRIVATE-STATE", "info", QUANTUM,
+            "Looks like a privacy or proof system: part of its cryptography runs off-chain",
+            (["BN254 pairing (a proof verifier) found"] if pairing else []) +
+            (["Ristretto arithmetic (ElGamal-style encrypted amounts) found"] if ristretto_ops else []),
+            "Private balances and notes are usually encrypted by the wallet and stored or served as ciphertext; the "
+            "wallet fetches that state and decrypts it locally. The scheme that encrypts it, and any key exchange "
+            "with an RPC provider, is not in this bytecode, so qready cannot rate it. A quantum computer that later "
+            "breaks that scheme reads every stored ciphertext.",
+            [("Ask the team which scheme encrypts the private state and the keys that open it, and whether a "
+              "post-quantum key exchange (ML-KEM) is planned. Rate the on-chain verifier and the off-chain encryption "
+              "separately.", None),
+             LINKS["anza_adversary"]],
+            confidence="medium"))
+
     me = calls("sol_big_mod_exp")
     if me or imported_only("sol_big_mod_exp"):
         f.append(Finding(
