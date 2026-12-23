@@ -62,10 +62,11 @@ class Rpc:
     def account(self, address):
         res = self.call("getAccountInfo", [address, {"encoding": "base64", "commitment": "confirmed"}])
         v = res.get("value") if res else None
+        slot = (res.get("context") or {}).get("slot") if res else None
         if v is None:
             return None
         return {"owner": v["owner"], "executable": v["executable"], "lamports": v["lamports"],
-                "data": base64.b64decode(v["data"][0])}
+                "data": base64.b64decode(v["data"][0]), "read_slot": slot}
 
 
 @dataclass
@@ -78,6 +79,7 @@ class Deployed:
     authority_owner: str | None
     last_deploy_slot: int | None
     programdata: str | None
+    read_slot: int | None = None   # ledger slot the bytecode read was answered at (getAccountInfo context.slot)
 
 
 def _authority_kind(rpc, authority):
@@ -111,17 +113,20 @@ def fetch_program(program_id, rpc: Rpc) -> Deployed:
         authority = b58encode(d[13:45]) if d[12] == 1 else None
         kind, a_owner = _authority_kind(rpc, authority)
         return Deployed(program_id, "upgradeable (BPFLoaderUpgradeable)", d[45:], authority, kind, a_owner, slot,
-                        pd_addr)
+                        pd_addr, read_slot=pd.get("read_slot"))
     if owner == LOADER_V4:
         slot = int.from_bytes(data[0:8], "little")
         authority = b58encode(data[8:40])
         status = int.from_bytes(data[40:48], "little")
         if status == 2:  # finalized: the field names the next version, not an authority
-            return Deployed(program_id, "loader-v4 (finalized)", data[48:], None, "none", None, slot, None)
+            return Deployed(program_id, "loader-v4 (finalized)", data[48:], None, "none", None, slot, None,
+                            read_slot=acct.get("read_slot"))
         kind, a_owner = _authority_kind(rpc, authority)
-        return Deployed(program_id, "loader-v4", data[48:], authority, kind, a_owner, slot, None)
+        return Deployed(program_id, "loader-v4", data[48:], authority, kind, a_owner, slot, None,
+                        read_slot=acct.get("read_slot"))
     if owner in (LOADER_V2, LOADER_V1):
-        return Deployed(program_id, "non-upgradeable (%s)" % owner[:10], data, None, "none", None, None, None)
+        return Deployed(program_id, "non-upgradeable (%s)" % owner[:10], data, None, "none", None, None, None,
+                        read_slot=acct.get("read_slot"))
     if owner == NATIVE_LOADER:
         raise ChainError("%s is a native (builtin) program: it has no deployed bytecode to scan" % program_id)
     raise ChainError("%s is not a program (owner %s)" % (program_id, owner))

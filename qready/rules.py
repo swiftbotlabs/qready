@@ -48,6 +48,7 @@ class Finding:
     migration: list            # list of (text, url or None)
     confidence: str = "high"   # how sure the bytecode evidence is
     category: str = "bytecode"
+    source: str = ""           # where this finding's evidence came from, and when it was read (provenance)
 
     def to_dict(self):
         d = asdict(self)
@@ -309,6 +310,42 @@ def analyse_authority(dep):
         [("Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for "
           "members).", None), LINKS["anza_pq_path"]],
         category="authority")]
+
+
+def not_confirmed(findings, kind, meta, dep=None):
+    """What this scan did NOT verify — honest limits, tied to what the report actually found.
+
+    Added after the STVN Birdeye live-build session (2026-12-23): a report you can check line by line
+    says plainly what it cannot confirm, so a reader never mistakes a dependency for proof of live use.
+    """
+    out = []
+    ids = {f.id for f in findings}
+    crypto = [f for f in findings
+              if f.category == "bytecode" and f.threat != "not affected" and f.severity != "ok"]
+    reach = meta.get("reachability") or {}
+    if crypto:
+        out.append("Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions "
+                   "reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.")
+    if any(st in ("direct", "indirect") for st in reach.values()):
+        out.append("Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the "
+                   "code, not that mainnet transactions take that path.")
+    if "QR-UPGRADE-PDA" in ids:
+        owner = (dep.authority_owner if dep else None) or "a program"
+        out.append("Who controls upgrades. The upgrade authority is a program-derived address owned by %s; qready "
+                   "does not identify the people or keys that approve upgrades through it." % owner)
+    if any("could not be resolved" in e for f in findings for e in f.evidence):
+        out.append("Unresolved ids. Some curve or operation ids could not be read statically; those call sites are "
+                   "reported without the specific curve or operation.")
+    if kind == "source":
+        out.append("Deployed match. This is a source-tree scan; qready did not check that any program deployed "
+                   "on-chain is built from this source.")
+    if kind == "file":
+        out.append("File provenance. A local .so file was scanned; qready did not verify it is the program "
+                   "deployed on-chain.")
+    if crypto or "QR-PRIVATE-STATE" in ids:
+        out.append("Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer "
+                   "set's own keys) is not in this bytecode and is not rated here.")
+    return out
 
 
 def verdict(findings):

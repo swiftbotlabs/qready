@@ -7,7 +7,7 @@ import shutil
 from . import __version__
 from .chain import Rpc, fetch_program
 from .elf import parse, security_txt
-from .rules import analyse_bytecode, analyse_authority, verdict, SEVERITY_ORDER
+from .rules import analyse_bytecode, analyse_authority, verdict, not_confirmed, SEVERITY_ORDER
 from . import reach as _reach
 from .source import scan_source, clone_github
 
@@ -20,10 +20,14 @@ def _sort(findings):
     return sorted(findings, key=lambda x: (SEVERITY_ORDER[x.severity], x.id))
 
 
-def _report(target, kind, findings, meta):
+def _report(target, kind, findings, meta, dep=None, source=""):
     findings = _sort(findings)
+    for f in findings:                       # provenance: stamp where each finding's evidence came from
+        if source and not f.source:
+            f.source = source
     return {"tool": "qready", "version": __version__, "scanned_at": _now(), "target": target, "kind": kind,
-            "meta": meta, "verdict": verdict(findings), "findings": [x.to_dict() for x in findings]}
+            "meta": meta, "verdict": verdict(findings), "not_confirmed": not_confirmed(findings, kind, meta, dep),
+            "findings": [x.to_dict() for x in findings]}
 
 
 def _reachability(elf, prog):
@@ -46,12 +50,26 @@ def _reachability(elf, prog):
 def scan_elf_bytes(elf, target, kind="file", meta=None, dep=None):
     prog = parse(elf)
     reach_map = _reachability(elf, prog)
+    sha = hashlib.sha256(elf).hexdigest()
+    fetched_at = _now()
     m = dict(meta or {})
-    m.update({"elf_bytes": prog.size, "elf_sha256": hashlib.sha256(elf).hexdigest(),
+    m.update({"elf_bytes": prog.size, "elf_sha256": sha,
               "sbpf_version": prog.sbpf_version, "syscalls_imported": sorted(prog.imports),
               "syscall_call_sites": len(prog.calls), "security_txt": security_txt(elf),
               "reachability": {hex(o): s.status for o, s in reach_map.items()}})
-    return _report(target, kind, analyse_bytecode(prog, reach_map) + analyse_authority(dep), m)
+    if kind == "program":
+        read_slot = dep.read_slot if dep else None
+        m["provenance"] = {"input": "deployed bytecode", "rpc_method": "getAccountInfo",
+                           "rpc_url": m.get("cluster_rpc"), "read_slot": read_slot,
+                           "last_deploy_slot": m.get("last_deploy_slot"),
+                           "fetched_at": fetched_at, "elf_sha256": sha}
+        source = "deployed bytecode of %s, read at slot %s via getAccountInfo (%s)" % (
+            target, read_slot if read_slot is not None else "unknown", fetched_at)
+    else:
+        m["provenance"] = {"input": "local file", "path": target, "fetched_at": fetched_at, "elf_sha256": sha}
+        source = "local .so file %s, sha256 %s… (read %s)" % (target, sha[:12], fetched_at)
+    return _report(target, kind, analyse_bytecode(prog, reach_map) + analyse_authority(dep), m,
+                   dep=dep, source=source)
 
 
 def scan_program(program_id, rpc=None):
@@ -71,7 +89,11 @@ def scan_file(path):
 
 def scan_dir(path, label=None):
     findings, stats = scan_source(path)
-    return _report(label or os.path.abspath(path), "source", findings, stats)
+    lbl = label or os.path.abspath(path)
+    fetched_at = _now()
+    stats = dict(stats)
+    stats["provenance"] = {"input": "source tree", "path": lbl, "fetched_at": fetched_at}
+    return _report(lbl, "source", findings, stats, source="source tree %s (read %s)" % (lbl, fetched_at))
 
 
 def scan_target(target, rpc=None):

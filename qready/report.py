@@ -38,10 +38,18 @@ def text(rep, color=None, width=92):
         out.append("  %s %s  %s" % (sev, f["title"], _c("2", "[%s · %s]" % (f["id"], f["threat"]), color)))
         for e in f["evidence"]:
             out.append(_c("2", "      · " + e, color))
+        if f.get("source"):
+            out.append(_c("2", "      source: " + f["source"], color))
         if f["severity"] != "ok":
             out.append(w(f["why"], "      "))
             for mg in f["migration"]:
                 out.append(w(("→ " + mg["text"]) + ((" " + mg["url"]) if mg["url"] else ""), "      "))
+        out.append("")
+    nc = rep.get("not_confirmed") or []
+    if nc:
+        out.append("  " + _c("1", "Not confirmed", color))
+        for item in nc:
+            out.append(w("· " + item, "    "))
         out.append("")
     return "\n".join(out)
 
@@ -64,13 +72,20 @@ def markdown(rep):
         L += ["## %s: %s" % (f["severity"].upper(), f["title"]), "",
               "`%s` · threat: %s · confidence: %s" % (f["id"], f["threat"], f["confidence"]), "",
               "**Evidence**", ""] + ["- `%s`" % e.replace("`", "'") for e in f["evidence"]] + [""]
+        if f.get("source"):
+            L += ["*Source: %s*" % f["source"], ""]
         if f["severity"] != "ok":
             L += ["**Why it matters.** " + f["why"], "", "**Migration path**", ""]
             for mg in f["migration"]:
                 L.append("- [%s](%s)" % (mg["text"], mg["url"]) if mg["url"] else "- " + mg["text"])
             L.append("")
+    nc = rep.get("not_confirmed") or []
+    if nc:
+        L += ["## Not confirmed", "", "What this scan did **not** verify:", ""]
+        L += ["- %s" % item for item in nc] + [""]
     L += ["---", "Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; "
-                 "it does not prove the code path is reachable. Check the evidence before acting."]
+                 "it does not prove the code path is reachable. Check the evidence and the \"Not confirmed\" list "
+                 "before acting."]
     return "\n".join(L) + "\n"
 
 
@@ -95,13 +110,18 @@ def sarif(rep):
                                                   "region": {"startLine": int(mm.group(2))}}})
         if not locs:
             locs = [{"logicalLocations": [{"name": rep["target"], "kind": "module"}]}]
-        results.append({"ruleId": f["id"], "level": SARIF_LEVEL[f["severity"]],
-                        "message": {"text": f["title"] + ". " + "; ".join(f["evidence"][:3])},
-                        "locations": locs[:10]})
+        res = {"ruleId": f["id"], "level": SARIF_LEVEL[f["severity"]],
+               "message": {"text": f["title"] + ". " + "; ".join(f["evidence"][:3])},
+               "locations": locs[:10]}
+        if f.get("source"):
+            res["properties"] = {"source": f["source"]}
+        results.append(res)
     return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
             "runs": [{"tool": {"driver": {"name": "qready", "version": rep["version"],
                                           "informationUri": "https://github.com/swiftbotlabs/qready",
                                           "rules": list(rules.values())}},
+                      "properties": {"notConfirmed": rep.get("not_confirmed") or [],
+                                     "provenance": rep["meta"].get("provenance")},
                       "results": results}]}
 
 

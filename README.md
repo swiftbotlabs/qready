@@ -109,6 +109,10 @@ is that a reviewer can now see the dependency in seconds and follow the evidence
 
 The full threat model, including what "quantum-exposed" does and does not mean, is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
+Every report is meant to be checked line by line: each finding names its **source and time** (for a program, the ledger
+slot and UTC that `getAccountInfo` was answered at, and the RPC method), and the report ends with a **"Not confirmed"**
+block listing what this scan did not verify for that program.
+
 - A call site in bytecode proves the dependency is linked in. qready now runs a static call-graph check from the
   program's entrypoint (`qready.reach`) and marks each curve/secp256k1 call site `direct`, `indirect` or `not reached`,
   and names any instruction discriminator that must match first. This proves a path exists in the code, not that live
@@ -130,6 +134,10 @@ The full threat model, including what "quantum-exposed" does and does not mean, 
   `direct`, `indirect` or `not reached`. On the 23 December table all 8 programs with such a call site reach it directly;
   Jupiter v6's `sol_secp256k1_recover` is reached only through one instruction whose 32-byte discriminator is checked
   first (it hashes with keccak256 then recovers an Ethereum-style signer), not on an ordinary swap.
+- Done 23 December 2026: provenance and a "Not confirmed" block. Every finding is stamped with where its evidence came
+  from and when (program: ledger slot + UTC + `getAccountInfo`), and each report ends with an honest, program-specific
+  list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
+- Next: transaction replay, to tell whether a reachable call site is exercised by real mainnet transactions.
 - Identify which multisig or governance program controls a PDA upgrade authority.
 - Follow the PQ Key Registry and proof-of-key-ownership rollout and add "migrated" checks.
 
