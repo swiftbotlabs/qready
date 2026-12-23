@@ -55,14 +55,30 @@ class Finding:
         return d
 
 
-def _sites(calls, limit=4):
-    out = ["%s call at file offset 0x%x (%s)" % (c.name, c.offset, c.how) for c in calls[:limit]]
+REACH_PHRASE = {
+    "direct": "reached from the program's entrypoint (a path of direct calls exists)",
+    "indirect": "reached only through an indirect call (function pointer); not proven either way",
+    "not reached": "NOT reached from the entrypoint (the call site is linked in but no path leads to it)",
+    "unknown": "reachability could not be computed for this program",
+}
+
+
+def _sites(calls, limit=4, reach=None):
+    out = []
+    for c in calls[:limit]:
+        line = "%s call at file offset 0x%x (%s)" % (c.name, c.offset, c.how)
+        if reach and c.offset in reach:
+            st = reach[c.offset]
+            line += " — %s" % REACH_PHRASE.get(st.status, st.status)
+            if st.status in ("direct", "indirect") and not st.ungated and st.gates:
+                line += "; only after an instruction match (%d guard(s))" % len(st.gates)
+        out.append(line)
     if len(calls) > limit:
         out.append("... %d more call sites" % (len(calls) - limit))
     return out
 
 
-def analyse_bytecode(prog):
+def analyse_bytecode(prog, reach=None):
     f = []
     calls = lambda n: prog.calls_to(n)
     imported_only = lambda n: n in prog.imports and not calls(n)
@@ -74,7 +90,7 @@ def analyse_bytecode(prog):
         ops = sorted({BN128_OPS.get(c.r1_imm, "op %s" % c.r1_imm) for c in bn_ops if c.r1_imm is not None})
         comp = sorted({BN128_COMPRESSION.get(c.r1_imm, "mode %s" % c.r1_imm) for c in bn_comp if c.r1_imm is not None})
         groth = "pairing" in ops
-        ev = _sites(bn_ops + bn_comp)
+        ev = _sites(bn_ops + bn_comp, reach=reach)
         if ops:
             ev.append("BN254 operations resolved from the call arguments: " + ", ".join(ops))
         if comp:
@@ -86,7 +102,7 @@ def analyse_bytecode(prog):
             "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum "
             "Foundation said BN254 'should now be treated as insecure, including against classical, non-quantum "
             "attackers', and Solana Developers asked teams relying on it to assess their exposure. A forged proof "
-            "would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer.",
+            "would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).",
             [("Move the verifier and circuit to BLS12-381 (new trusted setup; proofs grow from 256 to 384 bytes). "
               "BLS12-381 fixes the classical problem only: it is still breakable by a quantum computer.", None),
              LINKS["bn254_examples"], LINKS["simd_bls"]]))
@@ -151,10 +167,10 @@ def analyse_bytecode(prog):
         f.append(Finding(
             "QR-SECP256K1-RECOVER", "high", QUANTUM,
             "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
-            _sites(k1) or ["sol_secp256k1_recover is imported"],
+            _sites(k1, reach=reach) or ["sol_secp256k1_recover is imported"],
             "ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from "
-            "Ethereum keys, bridge guardians or oracles. The call appears in the bytecode; reachability is not "
-            "analysed, so confirm it is used.",
+            "Ethereum keys, bridge guardians or oracles. The evidence line says whether this call site is reachable "
+            "from the program's entrypoint.",
             [("The signer set must move to a post-quantum scheme off-chain as well; on Solana, verify Falcon-512 or a "
               "hash-based signature instead. Coordinate with the bridge or oracle that signs these messages.", None),
              LINKS["anza_pq_path"]],
@@ -171,7 +187,7 @@ def analyse_bytecode(prog):
         f.append(Finding(
             "QR-CURVE-CHECK", "info", "not affected",
             "Only validates Curve25519 points (no curve arithmetic)",
-            _sites(curve_calls) + ["curves resolved from the call arguments: " +
+            _sites(curve_calls, reach=reach) + ["curves resolved from the call arguments: " +
                                    ", ".join(sorted({CURVE_IDS[c.r1_imm] for c in curve_calls}))],
             "sol_curve_validate_point only tells whether 32 bytes are a valid curve point, which programs often use "
             "to tell a wallet key from a program-derived address. No signature, secret or proof rests on this call, "
@@ -181,7 +197,7 @@ def analyse_bytecode(prog):
         named = sorted({CURVE_IDS.get(c.r1_imm, "curve id %s" % c.r1_imm) for c in curve_calls
                         if c.r1_imm is not None})
         unresolved = sum(1 for c in curve_calls if c.r1_imm is None)
-        ev = _sites(curve_calls) + ["%s imported" % n for n in curve_imported]
+        ev = _sites(curve_calls, reach=reach) + ["%s imported" % n for n in curve_imported]
         if named:
             ev.append("curves resolved from the call arguments: " + ", ".join(named))
         if unresolved:

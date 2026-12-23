@@ -37,7 +37,20 @@ WELL_KNOWN = {
     "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ": "Pyth Solana Receiver",
 }
 REPO = "https://github.com/swiftbotlabs/qready/blob/main"
+NOTE_MD = ("> Usage ranking is the sampled window named above; bytecode and reachability are re-fetched and "
+           "re-scanned on the table date, so a program upgraded since then shows its current code.")
 VERDICTS = ["EXPOSED NOW", "QUANTUM-EXPOSED", "NEEDS A PLAN", "LOW EXPOSURE"]
+
+
+def _reach_summary(reach):
+    """One word for a program's flagged curve/secp256k1 call sites: direct > indirect > not reached, else '-'."""
+    vals = set(reach.values())
+    if not vals:
+        return "-"
+    for s in ("direct", "indirect", "not reached", "unknown"):
+        if s in vals:
+            return s
+    return "-"
 
 
 def fid(row, x):
@@ -85,6 +98,7 @@ def main():
                      "findings": [f["id"] for f in rep["findings"] if f["severity"] not in ("ok",)],
                      "call_sites": {f["id"]: sum(" call at file offset" in e for e in f["evidence"])
                                     for f in rep["findings"] if any(" call at file offset" in e for e in f["evidence"])},
+                     "reach": _reach_summary(rep["meta"].get("reachability") or {}),
                      "authority_kind": rep["meta"]["authority_kind"], "sbpf": rep["meta"]["sbpf_version"],
                      "security_contact": bool(st.get("contacts")), "scanned_at": rep["scanned_at"]})
         print("[%d] %s %s %s" % (len(rows), pid, name or "-", rep["verdict"]["label"]), file=sys.stderr)
@@ -95,10 +109,11 @@ def main():
     by_auth = collections.Counter(r["authority_kind"] for r in rows)
     by_sbpf = collections.Counter(r["sbpf"] for r in rows)
     sec = sum(r["security_contact"] for r in rows)
+    by_reach = collections.Counter(r["reach"] for r in rows if r["reach"] != "-")
     summary = {"sample": {k: sample[k] for k in ("method", "sampled_at", "latest_finalized_slot", "transactions")},
                "blocks": len(sample["slots"]), "programs_scanned": n, "skipped": skipped,
                "verdicts": dict(by_v), "findings": dict(by_f), "authority": dict(by_auth), "sbpf": dict(by_sbpf),
-               "with_security_contact": sec, "rows": rows}
+               "with_security_contact": sec, "reachability": dict(by_reach), "rows": rows}
     json.dump(summary, open(os.path.join(base, "results.json"), "w"), indent=1)
 
     date = os.path.basename(base)
@@ -107,6 +122,7 @@ def main():
           "The %d most-used programs in a sample of %d finalized mainnet blocks (%s transactions, sampled %s), "
           "scanned by qready %s from their deployed bytecode." % (n, len(sample["slots"]), f"{sample['transactions']:,}",
                                                                sample["sampled_at"], "0.1"), "",
+          NOTE_MD, "",
           "**Summary**", "",
           "- Exposed now (BN254): %s" % pct(by_v.get("EXPOSED NOW", 0)),
           "- Quantum-exposed code (signature checks, curve maths, secp256k1): %s" % pct(by_v.get("QUANTUM-EXPOSED", 0)),
@@ -116,24 +132,28 @@ def main():
               by_auth.get("ed25519 key", 0), by_auth.get("program-derived address", 0), by_auth.get("none", 0)),
           "- Code findings (programs): " + ", ".join("%s %d" % (k.replace("QR-", ""), v) for k, v in sorted(by_f.items())
                                                     if not k.startswith(("QR-UPGRADE", "QR-IMMUTABLE"))),
+          "- Flagged curve/secp256k1 call sites reachable from the entrypoint: %d of %d such programs direct, "
+          "%d not reached" % (by_reach.get("direct", 0), sum(by_reach.values()), by_reach.get("not reached", 0)),
           "- Embedded security.txt with a contact: %s" % pct(sec),
           "- SBPF versions: " + ", ".join("%s %d" % (k, v) for k, v in sorted(by_sbpf.items())), "",
-          "| # | Program | Name | Share of sampled tx | Verdict | Findings | Upgrade authority |",
-          "|---|---|---|---|---|---|---|"]
+          "| # | Program | Name | Share of sampled tx | Verdict | Findings | Reaches flagged call? | Upgrade authority |",
+          "|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append("| %d | [`%s…`](reports/%s.md) | %s | %.1f%% | %s | %s | %s |" % (
+        md.append("| %d | [`%s…`](reports/%s.md) | %s | %.1f%% | %s | %s | %s | %s |" % (
             r["rank"], r["program"][:8], r["program"], (r["name"] or "unlabelled").replace("|", "/"),
             100 * r["tx_share"], r["verdict"], ", ".join(fid(r, x) for x in r["findings"]) or "none",
-            r["authority_kind"]))
+            r["reach"], r["authority_kind"]))
     md += ["", "## Method and limits", "",
            "- Usage = share of sampled transactions that invoke the program at the top level or through CPI. The slot "
            "list is in `sample.json`; `tools/top_programs.py` reproduces it. Builtin programs (System, Vote, "
            "Compute Budget, Stake, loaders, precompiles) have no deployed bytecode and are left out.",
            "- Names come from the program's own embedded security.txt, else from a short list of widely published "
            "ids (`tools/readiness_table.py`), else 'unlabelled'.",
-           "- Each verdict comes from bytecode only. A call site shows the dependency is linked in, not that any "
-           "instruction reaches it; the call-site count is shown next to each code finding. Reachability is not checked "
-           "yet. Read the per-program report before quoting a finding.",
+           "- Each verdict comes from bytecode only. A call site shows the dependency is linked in; the call-site count is "
+           "shown next to each code finding. The 'Reaches flagged call?' column is a static call-graph check (qready.reach) "
+           "from the program's entrypoint: 'direct' = a path of direct calls reaches the curve/secp256k1 call, 'indirect' "
+           "= only through a function pointer, 'not reached' = linked in but no path leads to it. It proves a path exists "
+           "in the code, not that live transactions take it. Read the per-program report before quoting a finding.",
            "- 'Quantum-exposed' describes a dependency on elliptic-curve or RSA maths that a large quantum computer "
            "running Shor's algorithm would break. No such computer exists today; see [THREAT_MODEL.md](../../docs/THREAT_MODEL.md) for timelines.",
            "- Skipped (no scannable bytecode): %d programs, listed in results.json." % len(skipped)]
@@ -145,11 +165,11 @@ def main():
     for r in rows:
         cls = r["verdict"].replace(" ", "-")
         trs.append("<tr data-v=\"%s\" data-auth=\"%s\" data-sec=\"%d\"><td>%d</td><td><a href=\"%s/readiness/%s/reports/%s.md\"><code>%s…</code></a><div class=n>%s</div></td>"
-                   "<td class=num>%.1f%%</td><td><span class=\"v %s\">%s</span></td><td>%s</td><td>%s</td></tr>" % (
+                   "<td class=num>%.1f%%</td><td><span class=\"v %s\">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
                        esc(r["verdict"]), esc(r["authority_kind"]), int(r["security_contact"]), r["rank"], REPO, esc(date), esc(r["program"]), esc(r["program"][:10]), esc(r["name"] or "unlabelled"),
                        100 * r["tx_share"], cls, esc(r["verdict"]),
                        " ".join("<span class=f>%s</span>" % esc(fid(r, x)) for x in r["findings"]) or "none",
-                       esc(r["authority_kind"])))
+                       esc(r["reach"]), esc(r["authority_kind"])))
     stat = lambda k, t, f: "<button class=s data-f=\"%s\"><b>%d</b><span>%s</span></button>" % (f, k, t)
     page = PAGE.format(repo=REPO, date=esc(date), n=n, blocks=len(sample["slots"]), tx=f"{sample['transactions']:,}",
                        stats="".join([stat(by_v.get("EXPOSED NOW", 0), "exposed now (BN254)", "v:EXPOSED NOW"),
@@ -180,9 +200,9 @@ td.num{{font-variant-numeric:tabular-nums}}a{{color:var(--a)}}code{{font-size:13
 <h1>How ready are Solana's most-used programs for quantum computers and the BN254 break?</h1>
 <p>The {n} most-used programs in a sample of {blocks} finalized mainnet blocks ({tx} transactions, sampled {sampled}), scanned from their deployed bytecode. A finding shows a dependency in the bytecode, not that every path reaches it: open the report before quoting it. Method and limits: <a href=\"{repo}/readiness/{date}/README.md\">README.md</a>. Threat model: <a href=\"{repo}/docs/THREAT_MODEL.md\">THREAT_MODEL.md</a>.</p>
 <div class=st>{stats}</div>
-<div id=fl>Tap a number to filter the table.</div><div class=w><table><thead><tr><th>#</th><th>Program</th><th>Share of tx</th><th>Verdict</th><th>Findings</th><th>Upgrade authority</th></tr></thead><tbody>
+<div id=fl>Tap a number to filter the table.</div><div class=w><table><thead><tr><th>#</th><th>Program</th><th>Share of tx</th><th>Verdict</th><th>Findings</th><th>Reaches call?</th><th>Upgrade authority</th></tr></thead><tbody>
 {rows}
-<tr class=empty hidden><td colspan=6>No program in this table matches.</td></tr>
+<tr class=empty hidden><td colspan=7>No program in this table matches.</td></tr>
 </tbody></table></div></main><script>
 const bs=[...document.querySelectorAll(".s")],rs=[...document.querySelectorAll("tr[data-v]")],em=document.querySelector(".empty"),fl=document.getElementById("fl");
 function f(b){{const on=b&&!b.classList.contains("on");bs.forEach(x=>x.classList.remove("on"));let n=0;

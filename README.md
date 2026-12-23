@@ -76,6 +76,7 @@ python3 -m qready serve                                                 # local 
 Options: `-o report.md`, `-o report.json`, `-o report.sarif` (repeatable), `--json`, `--rpc <url>` or
 `$QREADY_RPC` (default: the public mainnet endpoint), `--cache <dir>`, and `--fail-on high` to exit 3 in CI.
 `qready batch ids.txt out/` scans a list of program ids into one report per program plus `index.json`.
+Reachability runs automatically; each curve/secp256k1 finding's evidence says whether the call is reached from the entrypoint.
 
 ### In CI (GitHub Actions)
 
@@ -108,8 +109,10 @@ is that a reviewer can now see the dependency in seconds and follow the evidence
 
 The full threat model, including what "quantum-exposed" does and does not mean, is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
-- A call site in bytecode proves the dependency is linked in, not that every path reaches it. qready does no
-  reachability analysis yet.
+- A call site in bytecode proves the dependency is linked in. qready now runs a static call-graph check from the
+  program's entrypoint (`qready.reach`) and marks each curve/secp256k1 call site `direct`, `indirect` or `not reached`,
+  and names any instruction discriminator that must match first. This proves a path exists in the code, not that live
+  transactions take it (that would need replaying real instructions).
 - Curve ids and BN254 operation types come from a short backward scan for the constant loaded into `r1`; when the
   value is not a nearby constant the finding says so.
 - A precompile id found without the Instructions sysvar is reported with medium confidence.
@@ -123,7 +126,10 @@ The full threat model, including what "quantum-exposed" does and does not mean, 
 
 - Done 11 December 2026: [readiness table](readiness/2026-12-11/README.md) of the 50 most-used mainnet programs, with a
   report per program. Re-run monthly with `tools/top_programs.py` and `tools/readiness_table.py`.
-- Reachability: check whether a flagged call site is reached from the program's entrypoint.
+- Done 23 December 2026: reachability. A static call graph from the entrypoint marks each curve/secp256k1 call site
+  `direct`, `indirect` or `not reached`. On the 23 December table all 8 programs with such a call site reach it directly;
+  Jupiter v6's `sol_secp256k1_recover` is reached only through one instruction whose 32-byte discriminator is checked
+  first (it hashes with keccak256 then recovers an Ethereum-style signer), not on an ordinary swap.
 - Identify which multisig or governance program controls a PDA upgrade authority.
 - Follow the PQ Key Registry and proof-of-key-ownership rollout and add "migrated" checks.
 

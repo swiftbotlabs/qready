@@ -1,0 +1,72 @@
+{
+  "tool": "qready",
+  "version": "0.1.0",
+  "scanned_at": "2026-12-23T10:31:11Z",
+  "target": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+    "authority_kind": "program-derived address",
+    "programdata": "HZcJwcJ2njPDxZtpPoKnF8v2w9QAx2rS7TdJPSRkbEhu",
+    "last_deploy_slot": 484841302,
+    "elf_bytes": 1769016,
+    "elf_sha256": "54a3415532ebe838778ff29383f6ea3f2e063cb250d39ed1981e8858210e567a",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 306,
+    "security_txt": null,
+    "reachability": {}
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "evidence": [
+        "upgrade authority: JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+      ],
+      "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+      "migration": [
+        {
+          "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+          "url": null
+        },
+        {
+          "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+          "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+        }
+      ],
+      "confidence": "high",
+      "category": "authority"
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "evidence": [
+        "sol_sha256 used"
+      ],
+      "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+      "migration": [],
+      "confidence": "high",
+      "category": "bytecode"
+    }
+  ]
+}

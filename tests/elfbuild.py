@@ -29,7 +29,7 @@ def static_call(name):
 EXIT = ins(0x95)
 
 
-def build(text: bytes, rodata: bytes = b"", dyn_calls=(), e_flags=0):
+def build(text: bytes, rodata: bytes = b"", dyn_calls=(), e_flags=0, text_addr=0x120):
     """dyn_calls: list of (text_offset, syscall_name) for v0-style relocated calls (imm = -1)."""
     text = bytearray(text)
     for off, _ in dyn_calls:
@@ -47,7 +47,7 @@ def build(text: bytes, rodata: bytes = b"", dyn_calls=(), e_flags=0):
     shstr = b"\0.text\0.rodata\0.dynsym\0.dynstr\0.rel.dyn\0.shstrtab\0"
     sh_name = {n: shstr.index(n.encode() + b"\0") for n in (".text", ".rodata", ".dynsym", ".dynstr", ".rel.dyn",
                                                              ".shstrtab")}
-    TEXT_ADDR = 0x120
+    TEXT_ADDR = text_addr
     body = bytearray(b"\0" * 64)
     def put(data, align=8):
         while len(body) % align:
@@ -81,3 +81,13 @@ def build(text: bytes, rodata: bytes = b"", dyn_calls=(), e_flags=0):
                        len(secs) - 1)
     body[0:64] = hdr
     return bytes(body)
+
+
+def call_rel(target_off, from_off):
+    """A bpf-to-bpf internal CALL (src=1), pc-relative, from `from_off` to `target_off`."""
+    imm = (target_off - from_off) // 8 - 1
+    return ins(0x85, src=1, imm=imm)
+
+
+def callx(reg):
+    return ins(0x8D, dst=reg)
