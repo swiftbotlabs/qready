@@ -8,9 +8,9 @@ recover, a cheap one did not. This measures the real-traffic question Update #4 
 chain, without replaying anything.
 
 This is only meaningful when the syscall dominates an invocation's cost (e.g. a Pyth price update,
-~28,700 CU, almost all of it one recover). For a program whose other work dwarfs a single 25,000-CU
-recover -- a Jupiter swap at 100,000-400,000 CU -- the CU of the invocation cannot isolate it, and a
-per-transaction replay (qready.replay) is the right tool instead.
+~28,800 CU, almost all of it one recover). Where the other work varies by far more than one 25,000-CU
+recover -- 12 Jupiter swaps sampled on 24 Dec 2026 ran 23,783-359,751 CU -- the CU of the invocation
+cannot isolate it, and a per-transaction replay (qready.replay) is the right tool instead.
 
 Usage: python3 tools/recover_census.py <PROGRAM_ID> [--limit N]
 """

@@ -44,8 +44,10 @@ address) is reported as information only: nothing a quantum computer breaks rest
 - **Reachability.** A call site proves the code is linked in. qready runs a static call-graph check from the
   entrypoint and marks each curve/secp256k1 call site `direct`, `indirect` or `not reached`, with the instruction
   discriminator that gates it. That is still a statement about the code, not about live traffic: a `direct` path may
-  guard the call behind an instruction that no real transaction sends. Confirming live use needs transaction replay,
-  which qready does not do. Read the evidence before quoting a finding.
+  guard the call behind an instruction that no real transaction sends. Confirming live use needs evidence from real
+  transactions: `tools/recover_census.py` measures it from on-chain compute units where one call dominates an
+  invocation's cost, and the replay harness (`qready.replay`) is bounded by the signer context it can reproduce.
+  Read the evidence before quoting a finding.
 - **Who controls a program-derived upgrade authority.** A PDA might belong to a multisig, a DAO or a timelock, each
   with its own keys. qready says "program-derived address" and stops there for now.
 - **Off-chain parts.** Bridges, oracles and relayers sign off-chain. Fixing the on-chain verifier does nothing until

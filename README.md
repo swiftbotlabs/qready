@@ -142,12 +142,17 @@ block listing what this scan did not verify for that program.
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
 - Done 25 December 2026: live-traffic measurement. A compute-unit census (`tools/recover_census.py`) reads recent real
   transactions and, because `sol_secp256k1_recover` is a fixed 25,000 CU, classifies each program invocation by cost. On
-  the Pyth receiver, 40 recent transactions / 145 invocations each spent 28,740-28,938 CU — one recover plus overhead —
-  so the flagged call runs on essentially every price update. A replay harness (`qready.replay`, `tests/test_replay.py`
-  with controls) loads a deployed program into LiteSVM and patches recover to a no-op to read the compute-unit
-  difference; where the recover runs inside a CPI whose authority is a program-signed PDA, a standalone replay stops at
-  that signer check, and the report says so rather than invent a number.
-- Next: drive a recover call in replay through its full calling-instruction context (CPI + `invoke_signed`).
+  the Pyth receiver (run of 24 December 2026, 20:37 UTC: the newest 40 transactions), 141 of 145 invocations spent at
+  least 25,000 CU: 137 ordinary price updates at 28,740-28,947 CU — one recover plus overhead — and 4 atomic price
+  updates at about 114,400 CU. The other 4 were rent reclaims at 2,453 CU, not price updates. So the flagged call ran on
+  every price update in the sample. Each run reads the newest transactions, so the counts change from run to run. A
+  replay harness (`qready.replay`, `tests/test_replay.py` with controls) loads a deployed program into LiteSVM and
+  patches recover to a no-op to read the compute-unit difference. The 137 ordinary updates ran as inner calls (CPI)
+  whose authority is a program-signed PDA, so a standalone replay of that inner instruction stops at the signer check;
+  the 4 atomic updates were top-level calls and have not been replayed yet. The report says so rather than invent a
+  number.
+- Next: replay a top-level atomic price update, and drive an inner recover call through its full calling-instruction
+  context (CPI + `invoke_signed`).
 - Identify which multisig or governance program controls a PDA upgrade authority.
 - Follow the PQ Key Registry and proof-of-key-ownership rollout and add "migrated" checks.
 

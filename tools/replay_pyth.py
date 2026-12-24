@@ -1,9 +1,11 @@
-"""Replay one real Pyth price-update instruction in LiteSVM and show secp256k1_recover actually runs.
+"""Replay one real Pyth price-update instruction in LiteSVM to test whether secp256k1_recover runs.
 
 Reconstructs a Pyth receiver inner instruction from a confirmed mainnet transaction (its data and
 accounts), loads the deployed program and the accounts' current state into LiteSVM, and replays the
 single instruction against (a) the real program and (b) a copy with the recover CALL patched to a
-no-op. The compute-unit gap is the recover cost that real traffic pays. Read-only; nothing is sent.
+no-op. A compute-unit gap of about 25,000 per call would mean the recover ran. Read-only; nothing is sent.
+Known limit: an inner PostUpdate replayed on its own stops at its write_authority signer check (a
+program-signed PDA in the real call; Anchor error 3010) before the recover, so it reports delta=0, ran=False.
 
 Usage: python3 tools/replay_pyth.py [SIGNATURE]   (default: a recent high-CU tx found automatically)
 """
