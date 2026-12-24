@@ -142,7 +142,7 @@ block listing what this scan did not verify for that program.
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
 - Done 25 December 2026: live-traffic measurement. A compute-unit census (`tools/recover_census.py`) reads recent real
   transactions and, because `sol_secp256k1_recover` is a fixed 25,000 CU, classifies each program invocation by cost. On
-  the Pyth receiver, 40 recent transactions / 163 invocations each spent 28,737-28,941 CU — one recover plus overhead —
+  the Pyth receiver, 40 recent transactions / 145 invocations each spent 28,740-28,938 CU — one recover plus overhead —
   so the flagged call runs on essentially every price update. A replay harness (`qready.replay`, `tests/test_replay.py`
   with controls) loads a deployed program into LiteSVM and patches recover to a no-op to read the compute-unit
   difference; where the recover runs inside a CPI whose authority is a program-signed PDA, a standalone replay stops at
