@@ -115,8 +115,11 @@ block listing what this scan did not verify for that program.
 
 - A call site in bytecode proves the dependency is linked in. qready now runs a static call-graph check from the
   program's entrypoint (`qready.reach`) and marks each curve/secp256k1 call site `direct`, `indirect` or `not reached`,
-  and names any instruction discriminator that must match first. This proves a path exists in the code, not that live
-  transactions take it (that would need replaying real instructions).
+  and names any instruction discriminator that must match first. This proves a path exists in the code. To tell whether
+  live transactions take it, qready reads what real transactions actually spent: `sol_secp256k1_recover` costs a fixed
+  25,000 compute units, and compute units are recorded on-chain, so `tools/recover_census.py` classifies each program
+  invocation by cost. For a call whose cost is masked by a larger instruction, `qready.replay` loads the deployed program
+  into an in-process validator, patches each recover call to a no-op, and takes the compute-unit difference.
 - Curve ids and BN254 operation types come from a short backward scan for the constant loaded into `r1`; when the
   value is not a nearby constant the finding says so.
 - A precompile id found without the Instructions sysvar is reported with medium confidence.
@@ -137,7 +140,14 @@ block listing what this scan did not verify for that program.
 - Done 23 December 2026: provenance and a "Not confirmed" block. Every finding is stamped with where its evidence came
   from and when (program: ledger slot + UTC + `getAccountInfo`), and each report ends with an honest, program-specific
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
-- Next: transaction replay, to tell whether a reachable call site is exercised by real mainnet transactions.
+- Done 25 December 2026: live-traffic measurement. A compute-unit census (`tools/recover_census.py`) reads recent real
+  transactions and, because `sol_secp256k1_recover` is a fixed 25,000 CU, classifies each program invocation by cost. On
+  the Pyth receiver, 40 recent transactions / 163 invocations each spent 28,737-28,941 CU — one recover plus overhead —
+  so the flagged call runs on essentially every price update. A replay harness (`qready.replay`, `tests/test_replay.py`
+  with controls) loads a deployed program into LiteSVM and patches recover to a no-op to read the compute-unit
+  difference; where the recover runs inside a CPI whose authority is a program-signed PDA, a standalone replay stops at
+  that signer check, and the report says so rather than invent a number.
+- Next: drive a recover call in replay through its full calling-instruction context (CPI + `invoke_signed`).
 - Identify which multisig or governance program controls a PDA upgrade authority.
 - Follow the PQ Key Registry and proof-of-key-ownership rollout and add "migrated" checks.
 
