@@ -139,8 +139,10 @@ block listing what this scan did not verify for that program.
   report per program. Re-run monthly with `tools/top_programs.py` and `tools/readiness_table.py`.
 - Done 23 December 2026: reachability. A static call graph from the entrypoint marks each curve/secp256k1 call site
   `direct`, `indirect` or `not reached`. On the 23 December table all 8 programs with such a call site reach it directly;
-  Jupiter v6's `sol_secp256k1_recover` is reached only through one instruction whose 32-byte discriminator is checked
-  first (it hashes with keccak256 then recovers an Ethereum-style signer), not on an ordinary swap.
+  Jupiter v6's `sol_secp256k1_recover` (offset `0xb5210`) is reachable directly from the entrypoint, behind an
+  instruction match (four guard conditions on the path). The sharper claim in our Race Update #3 narrative (reached
+  only through one instruction, never on an ordinary swap) went beyond the scan and is being re-checked; what the scan
+  shows, and what stands, is that the recover is reachable and gated by an instruction match.
 - Done 23 December 2026: provenance and a "Not confirmed" block. Every finding is stamped with where its evidence came
   from and when (program: ledger slot + UTC + `getAccountInfo`), and each report ends with an honest, program-specific
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
