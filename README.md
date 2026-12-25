@@ -1,5 +1,7 @@
 # qready: quantum readiness scanner for Solana programs
 
+> **Correction (25 December 2026).** An earlier version of the 25 December live-traffic result and the Race Update #4 video said Pyth's receiver runs `sol_secp256k1_recover` on essentially every price update (141 of 145 invocations). **That is wrong.** The compute-unit census assumed any invocation costing at least 25,000 CU contained a recovery. Pyth's ordinary `PostUpdate` instruction costs about 28,800 CU and contains no recovery: it only checks that the message was already verified. The signature recovery runs in a separate program, Pyth's Wormhole receiver (`VerifyEncodedVaaV1`, about 81,725 CU), and inline only in the rare `PostUpdateAtomic` (about 114,400 CU). The static finding stands: the receiver bytecode does contain a `secp256k1_recover` call site, `PostUpdateAtomic` reaches it inline, and the Wormhole receiver runs it. But "once per ordinary price update" was not shown. We found this by re-checking our own data, and Pyth's published source confirms it: in [`lib.rs`](https://github.com/pyth-network/pyth-crosschain/blob/main/target_chains/solana/programs/pyth-solana-receiver/src/lib.rs) only `post_update_atomic` verifies guardian signatures. The census tool and the section below are corrected accordingly.
+
 Paste a Solana program ID (or point it at a repo) and see every place the program depends on cryptography that a
 quantum computer, or the December 2026 BN254 result, would break, with the migration path for each.
 
@@ -118,7 +120,9 @@ block listing what this scan did not verify for that program.
   and names any instruction discriminator that must match first. This proves a path exists in the code. To tell whether
   live transactions take it, qready reads what real transactions actually spent: `sol_secp256k1_recover` costs a fixed
   25,000 compute units, and compute units are recorded on-chain, so `tools/recover_census.py` classifies each program
-  invocation by cost. For a call whose cost is masked by a larger instruction, `qready.replay` loads the deployed program
+  invocation by cost. A cost over 25,000 CU is
+  only a screen, not proof that a recover ran: an instruction can cost that much for other reasons (Pyth's `PostUpdate`
+  does). For a call whose cost is masked by a larger instruction, `qready.replay` loads the deployed program
   into an in-process validator, patches each recover call to a no-op, and takes the compute-unit difference.
 - Curve ids and BN254 operation types come from a short backward scan for the constant loaded into `r1`; when the
   value is not a nearby constant the finding says so.
@@ -140,17 +144,20 @@ block listing what this scan did not verify for that program.
 - Done 23 December 2026: provenance and a "Not confirmed" block. Every finding is stamped with where its evidence came
   from and when (program: ledger slot + UTC + `getAccountInfo`), and each report ends with an honest, program-specific
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
-- Done 25 December 2026: live-traffic measurement. A compute-unit census (`tools/recover_census.py`) reads recent real
-  transactions and, because `sol_secp256k1_recover` is a fixed 25,000 CU, classifies each program invocation by cost. On
-  the Pyth receiver (run of 24 December 2026, 20:37 UTC: the newest 40 transactions), 141 of 145 invocations spent at
-  least 25,000 CU: 137 ordinary price updates at 28,740-28,947 CU — one recover plus overhead — and 4 atomic price
-  updates at about 114,400 CU. The other 4 were rent reclaims at 2,453 CU, not price updates. So the flagged call ran on
-  every price update in the sample. Each run reads the newest transactions, so the counts change from run to run. A
-  replay harness (`qready.replay`, `tests/test_replay.py` with controls) loads a deployed program into LiteSVM and
-  patches recover to a no-op to read the compute-unit difference. The 137 ordinary updates ran as inner calls (CPI)
-  whose authority is a program-signed PDA, so a standalone replay of that inner instruction stops at the signer check;
-  the 4 atomic updates were top-level calls and have not been replayed yet. The report says so rather than invent a
-  number.
+- Done 25 December 2026: live-traffic measurement, **corrected.** A compute-unit census (`tools/recover_census.py`)
+  reads recent real transactions and reports what each program invocation cost. Our first version treated any
+  invocation of at least 25,000 CU (the fixed cost of `sol_secp256k1_recover`) as one that ran a recover, and concluded
+  the flagged call ran on essentially every Pyth price update. **That inference was wrong.** Pyth's ordinary
+  `PostUpdate` costs about 28,800 CU and contains no recovery. The recovery runs in a separate program, Pyth's Wormhole
+  receiver (`VerifyEncodedVaaV1`, about 81,725 CU), and inline only in the rare `PostUpdateAtomic` (about 114,400 CU).
+  In our sample of 145 invocations, the 137 `PostUpdate` calls ran no recover and only the 4 `PostUpdateAtomic` calls
+  did. So Pyth's price feed does depend on secp256k1 recovery and it does run on-chain, but not once per ordinary price
+  update. The evidence is Pyth's published source (only `post_update_atomic` verifies guardian signatures;
+  `post_update` checks that the message is already marked verified) and the instruction names and costs in live
+  transaction logs. The census tool no longer infers a recover from cost, and a regression test makes sure a cost like
+  `PostUpdate`'s is never reported as one. The replay harness (`qready.replay`, `tests/test_replay.py`) compares a real
+  run with one whose recover calls are patched out; our standalone replay of an inner `PostUpdate` stops at a signer
+  check, so it proves nothing about this case.
 - Next: replay a top-level atomic price update, and drive an inner recover call through its full calling-instruction
   context (CPI + `invoke_signed`).
 - Identify which multisig or governance program controls a PDA upgrade authority.

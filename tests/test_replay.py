@@ -38,7 +38,7 @@ class LiveReplayTests(unittest.TestCase):
         # The harness must load the deployed Pyth program into LiteSVM, run a real instruction on both the
         # real and the recover-patched copy, and report compute units for each. (A standalone Pyth leaf stops
         # at its CPI/PDA write-authority check before reaching recover, so we do not assert the syscall fired
-        # here; the live-traffic proof is the compute-unit census in tools/recover_census.py.)
+        # here; and a compute-unit cost alone does not prove it either, see tests/test_census.py.)
         import importlib.util
         if importlib.util.find_spec("solders") is None:
             self.skipTest("solders not installed")
