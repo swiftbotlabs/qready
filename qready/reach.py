@@ -37,6 +37,7 @@ class Site:
     path: list = field(default_factory=list)      # function start offsets, entrypoint first
     gates: list = field(default_factory=list)     # 64-bit constants compared for equality on the way (instruction tags)
     ungated: bool = True                          # a path exists that passes none of those comparisons
+    id_check: bool = False                        # every path passes the program's check of its own id
 
 
 class CodeGraph:
@@ -303,6 +304,17 @@ class CodeGraph:
                 return None                     # overwritten by something we do not track
             p -= 1
         return None
+
+
+def split_id_check(site, program_id: bytes):
+    """Take the program's check of its own id out of site.gates. Programs commonly compare their 32-byte id, as four
+    64-bit words, near the entrypoint before nearly everything else, so it says nothing about one call site."""
+    words = {int.from_bytes(program_id[i:i + 8], "little") for i in range(0, 32, 8)}
+    if words <= set(site.gates):
+        site.id_check = True
+        site.gates = [g for g in site.gates if g not in words]
+        site.ungated = not site.gates
+    return site
 
 
 def analyse(d: bytes, offsets):

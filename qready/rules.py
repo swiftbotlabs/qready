@@ -72,7 +72,10 @@ def _sites(calls, limit=4, reach=None):
             st = reach[c.offset]
             line += " — %s" % REACH_PHRASE.get(st.status, st.status)
             if st.status in ("direct", "indirect") and not st.ungated and st.gates:
-                line += "; only after an instruction match (%d guard(s))" % len(st.gates)
+                line += ("; every path passes %d fixed-value comparison(s), which this scan does not identify"
+                         % len(st.gates))
+            if st.id_check:
+                line += "; the program checks its own id on the way, which is not specific to this call"
         out.append(line)
     if len(calls) > limit:
         out.append("... %d more call sites" % (len(calls) - limit))

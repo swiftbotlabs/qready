@@ -27,6 +27,23 @@ def asm(*parts):
     return bytes(out), labels
 
 
+class IdCheckTests(unittest.TestCase):
+    """The program's check of its own id was once reported as an instruction match (Jupiter v6, December 2026)."""
+    PID = bytes(range(1, 33))
+    WORDS = [int.from_bytes(bytes(range(1, 33))[i:i + 8], "little") for i in range(0, 32, 8)]
+
+    def test_own_id_is_not_a_gate_on_the_call(self):
+        s = reach.split_id_check(reach.Site(0, "direct", [], list(self.WORDS), False), self.PID)
+        self.assertTrue(s.id_check and s.ungated)
+        self.assertEqual(s.gates, [])
+
+    def test_other_gates_and_partial_matches_are_kept(self):
+        s = reach.split_id_check(reach.Site(0, "direct", [], self.WORDS + [0xABC], False), self.PID)
+        self.assertEqual((s.gates, s.ungated, s.id_check), ([0xABC], False, True))
+        s = reach.split_id_check(reach.Site(0, "direct", [], self.WORDS[:3], False), self.PID)
+        self.assertEqual((len(s.gates), s.id_check), (3, False))
+
+
 class Reach(unittest.TestCase):
     def analyse(self, text):
         d = build(text, e_flags=V3)

@@ -4,6 +4,8 @@ The 50 most-used programs in a sample of 60 finalized mainnet blocks (17,461 tra
 
 > Usage ranking is the 11 December sample (`sample.json`); bytecode and reachability were re-fetched and re-scanned on this date, so a program upgraded since then shows its current code.
 
+> **Correction (25 December 2026).** Three reports in this table (Jupiter v6 `JUP6LkbZ…`, `DF1ow4ts…`, `BiSoNHVp…`) say a call is reached "only after an instruction match (4 guard(s))". Those four guards are the program's check of its own id, not an instruction match. The "direct" results are unchanged.
+
 **Summary**
 
 - Exposed now (BN254): 0 of 50

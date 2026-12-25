@@ -9,6 +9,7 @@ from .chain import Rpc, fetch_program
 from .elf import parse, security_txt
 from .rules import analyse_bytecode, analyse_authority, verdict, not_confirmed, SEVERITY_ORDER
 from . import reach as _reach
+from .util import parse_pubkey
 from .source import scan_source, clone_github
 
 
@@ -50,6 +51,14 @@ def _reachability(elf, prog):
 def scan_elf_bytes(elf, target, kind="file", meta=None, dep=None):
     prog = parse(elf)
     reach_map = _reachability(elf, prog)
+    if kind == "program":
+        try:
+            pid = parse_pubkey(target)
+        except ValueError:
+            pid = None
+        if pid:
+            for s in reach_map.values():
+                _reach.split_id_check(s, pid)
     sha = hashlib.sha256(elf).hexdigest()
     fetched_at = _now()
     m = dict(meta or {})

@@ -117,7 +117,7 @@ block listing what this scan did not verify for that program.
 
 - A call site in bytecode proves the dependency is linked in. qready now runs a static call-graph check from the
   program's entrypoint (`qready.reach`) and marks each curve/secp256k1 call site `direct`, `indirect` or `not reached`,
-  and names any instruction discriminator that must match first. This proves a path exists in the code. To tell whether
+  and says when every path passes a fixed-value comparison first, without claiming what that value is. This proves a path exists in the code. To tell whether
   live transactions take it, qready reads what real transactions actually spent: `sol_secp256k1_recover` costs a fixed
   25,000 compute units, and compute units are recorded on-chain, so `tools/recover_census.py` classifies each program
   invocation by cost. A cost over 25,000 CU is
@@ -139,10 +139,11 @@ block listing what this scan did not verify for that program.
   report per program. Re-run monthly with `tools/top_programs.py` and `tools/readiness_table.py`.
 - Done 23 December 2026: reachability. A static call graph from the entrypoint marks each curve/secp256k1 call site
   `direct`, `indirect` or `not reached`. On the 23 December table all 8 programs with such a call site reach it directly;
-  Jupiter v6's `sol_secp256k1_recover` (offset `0xb5210`) is reachable directly from the entrypoint, behind an
-  instruction match (four guard conditions on the path). The sharper claim in our Race Update #3 narrative (reached
-  only through one instruction, never on an ordinary swap) went beyond the scan and is being re-checked; what the scan
-  shows, and what stands, is that the recover is reachable and gated by an instruction match.
+  Jupiter v6's `sol_secp256k1_recover` (offset `0xb5210`) is one of them. **Corrected 25 December 2026:** our Race
+  Update #3 said that call is reached only through one instruction and never on an ordinary swap. That is withdrawn. The
+  "instruction match" qready reported there is the program's check of its own id near the entrypoint, which nearly all of
+  its code sits behind. The scan does not show which instructions lead to the call. qready now labels that check for
+  what it is (`tests/test_reach.py`).
 - Done 23 December 2026: provenance and a "Not confirmed" block. Every finding is stamped with where its evidence came
   from and when (program: ledger slot + UTC + `getAccountInfo`), and each report ends with an honest, program-specific
   list of what the scan did not verify (live use, who approves upgrades behind a PDA, off-chain cryptography, and so on).
