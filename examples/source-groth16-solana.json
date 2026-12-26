@@ -1,0 +1,257 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T14:57:36Z",
+  "target": "https://github.com/Lightprotocol/groth16-solana",
+  "kind": "source",
+  "meta": {
+    "files_scanned": 25,
+    "cargo_locks": 2,
+    "provenance": {
+      "input": "source tree",
+      "path": "https://github.com/Lightprotocol/groth16-solana",
+      "fetched_at": "2026-12-26T14:57:36Z"
+    }
+  },
+  "verdict": {
+    "label": "TREAT AS INSECURE (BN254)",
+    "text": "Our reading: BN254 should be treated as insecure now, before any quantum computer (Ethereum Foundation, 2026-12-06).",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 3,
+      "medium": 0,
+      "low": 0,
+      "info": 5,
+      "ok": 0
+    }
+  },
+  "not_confirmed": [
+    "Deployed match. This is a source-tree scan; qready did not check that any program deployed on-chain is built from this source."
+  ],
+  "findings": [
+    {
+      "id": "SRC-BN254",
+      "severity": "high",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "BN254 arithmetic (ark-bn254)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "BN254 arithmetic (ark-bn254)",
+        "evidence": [
+          "Cargo.toml:29  [dependencies] ark-bn254"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "high",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "BN254 syscalls (solana-bn254)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "BN254 syscalls (solana-bn254)",
+        "evidence": [
+          "Cargo.toml:39  [target dependencies] solana-bn254"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "high",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "BN254 / Groth16 call in code",
+      "confidence": "medium",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "BN254 / Groth16 call in code",
+        "evidence": [
+          "src/syscalls.rs:6  use pinocchio::syscalls::{sol_alt_bn128_compression, sol_alt_bn128_group_op};",
+          "src/syscalls.rs:17  sol_alt_bn128_group_op(",
+          "src/syscalls.rs:33  sol_alt_bn128_group_op(",
+          "src/syscalls.rs:49  sol_alt_bn128_group_op(",
+          "src/syscalls.rs:65  sol_alt_bn128_compression(",
+          "src/syscalls.rs:81  sol_alt_bn128_compression(",
+          "... more locations"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "info",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "BN254 arithmetic (ark-bn254) (dev-dependency)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "BN254 arithmetic (ark-bn254) (dev-dependency)",
+        "evidence": [
+          "Cargo.toml:51  [dev-dependencies] ark-bn254"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "info",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "snarkjs (Groth16/PLONK, usually on BN254)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "snarkjs (Groth16/PLONK, usually on BN254)",
+        "evidence": [
+          "tests/rust-vk/package.json:18  devDependencies snarkjs"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "info",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "Groth16 verifier on BN254 (groth16-solana) (tests/examples only)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "Groth16 verifier on BN254 (groth16-solana) (tests/examples only)",
+        "evidence": [
+          "tests/rust-vk/Cargo.toml:8  [dependencies] groth16-solana",
+          "tests/program/Cargo.toml:48  [dependencies] groth16-solana",
+          "tests/gnark-ffi/Cargo.toml:24  [dependencies] groth16-solana"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "info",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "Groth16 verifier on BN254 (groth16-solana) (dev-dependency)",
+      "confidence": "high",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "Groth16 verifier on BN254 (groth16-solana) (dev-dependency)",
+        "evidence": [
+          "tests/rust-vk/Cargo.toml:26  [dev-dependencies] groth16-solana",
+          "tests/program/Cargo.toml:66  [dev-dependencies] groth16-solana"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SRC-BN254",
+      "severity": "info",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "BN254 / Groth16 call in code (tests/examples only)",
+      "confidence": "medium",
+      "category": "source",
+      "source": "source tree https://github.com/Lightprotocol/groth16-solana (read 2026-12-26T14:57:36Z)",
+      "dependency": {
+        "what": "BN254 / Groth16 call in code (tests/examples only)",
+        "evidence": [
+          "tests/rust-vk/src/lib.rs:3  use groth16_solana::groth16::Groth16Verifier;",
+          "tests/rust-vk/src/lib.rs:176  Groth16Verifier::new(&proof_a, &proof_b, &proof_c, &public_inputs, &VERIFYINGKEY)",
+          "tests/program/tests/bench_cu.rs:47  covers plain Groth16 (`Groth16Verifier::new`) and BSB22 single-commitment proofs \\",
+          "tests/program/tests/bench_cu.rs:48  (`Groth16Verifier::new_with_commitment`, gnark lookup circuits), each verified \\",
+          "tests/program/tests/bench_cu.rs:52  proof parsing plus Groth16Verifier construction plus `verify()`.\"",
+          "tests/program/src/lib.rs:29  use groth16_solana::groth16::{Groth16Verifier, Groth16Verifyingkey};",
+          "... more locations"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          }
+        ]
+      }
+    }
+  ]
+}
