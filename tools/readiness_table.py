@@ -39,6 +39,10 @@ WELL_KNOWN = {
 REPO = "https://github.com/swiftbotlabs/qready/blob/main"
 NOTE_MD = ("> Usage ranking is the sampled window named above; bytecode and reachability are re-fetched and "
            "re-scanned on the table date, so a program upgraded since then shows its current code.")
+RUNTIME_NOTE = ("> Runtime usage is \"not observed\" for every row in this table. This is a static read of the "
+                "deployed bytecode, which cannot show whether or when a dependency actually runs; only a "
+                "live-traffic census or transaction replay could. Static reachability (the \"Reaches flagged "
+                "call?\" column) is a call-graph fact, not runtime usage.")
 VERDICTS = ["TREAT AS INSECURE (BN254)", "QUANTUM-EXPOSED", "NEEDS A PLAN", "LOW EXPOSURE"]
 
 
@@ -96,8 +100,9 @@ def main():
         rows.append({"rank": len(rows) + 1, "usage_rank": p["rank"], "program": pid, "name": name, "name_source": src,
                      "tx_share": p["tx_share"], "verdict": rep["verdict"]["label"],
                      "findings": [f["id"] for f in rep["findings"] if f["severity"] not in ("ok",)],
-                     "call_sites": {f["id"]: sum(" call at file offset" in e for e in f["evidence"])
-                                    for f in rep["findings"] if any(" call at file offset" in e for e in f["evidence"])},
+                     "call_sites": {f["id"]: sum(" call at file offset" in e for e in f["dependency"]["evidence"])
+                                    for f in rep["findings"]
+                                    if any(" call at file offset" in e for e in f["dependency"]["evidence"])},
                      "reach": _reach_summary(rep["meta"].get("reachability") or {}),
                      "authority_kind": rep["meta"]["authority_kind"], "sbpf": rep["meta"]["sbpf_version"],
                      "security_contact": bool(st.get("contacts")), "scanned_at": rep["scanned_at"]})
@@ -123,6 +128,7 @@ def main():
           "scanned by qready %s from their deployed bytecode." % (n, len(sample["slots"]), f"{sample['transactions']:,}",
                                                                sample["sampled_at"], "0.1"), "",
           NOTE_MD, "",
+          RUNTIME_NOTE, "",
           "**Summary**", "",
           "- Treat as insecure (BN254): %s" % pct(by_v.get("TREAT AS INSECURE (BN254)", 0)),
           "- Quantum-exposed code (signature checks, curve maths, secp256k1): %s" % pct(by_v.get("QUANTUM-EXPOSED", 0)),

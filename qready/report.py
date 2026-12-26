@@ -32,17 +32,26 @@ def text(rep, color=None, width=92):
     v = rep["verdict"]
     out.append("")
     out.append("  " + _c(VERDICT_COLOR[v["label"]], " %s " % v["label"], color) + "  " + v["text"])
+    out.append(w("Each finding is split three ways: the cryptographic dependency in the code, whether it was "
+                 "observed to run (default: not observed), and the security risk (exploitability not assessed).",
+                 "  "))
     out.append("")
     for f in rep["findings"]:
         sev = _c(SEV_COLOR[f["severity"]], f["severity"].upper().ljust(8), color)
         out.append("  %s %s  %s" % (sev, f["title"], _c("2", "[%s · %s]" % (f["id"], f["threat"]), color)))
-        for e in f["evidence"]:
+        dep, risk = f["dependency"], f["security_risk"]
+        out.append(_c("1", "      Dependency — what the code contains:", color))
+        for e in dep["evidence"]:
             out.append(_c("2", "      · " + e, color))
         if f.get("source"):
             out.append(_c("2", "      source: " + f["source"], color))
         if f["severity"] != "ok":
-            out.append(w(f["why"], "      "))
-            for mg in f["migration"]:
+            out.append(_c("1", "      Runtime usage:", color))
+            out.append(w(f["runtime_usage"], "      "))
+            out.append(_c("1", "      Security risk:", color))
+            out.append(w(risk["why"], "      "))
+            out.append(w("Exploitability: not assessed (we did not test whether this can be exploited).", "      "))
+            for mg in risk["migration"]:
                 out.append(w(("→ " + mg["text"]) + ((" " + mg["url"]) if mg["url"] else ""), "      "))
         out.append("")
     nc = rep.get("not_confirmed") or []
@@ -58,6 +67,8 @@ def markdown(rep):
     m, v = rep["meta"], rep["verdict"]
     L = ["# Quantum readiness report: `%s`" % rep["target"], "",
          "**Verdict: %s.** %s" % (v["label"], v["text"]), "",
+         "Each finding is split three ways: the cryptographic dependency in the code, whether it was observed to "
+         "run (default: not observed), and the security risk (exploitability not assessed).", "",
          "| | |", "|---|---|"]
     for k, val in m.items():
         if isinstance(val, dict):
@@ -69,14 +80,19 @@ def markdown(rep):
     if not rep["findings"]:
         L.append("No findings.")
     for f in rep["findings"]:
+        dep, risk = f["dependency"], f["security_risk"]
         L += ["## %s: %s" % (f["severity"].upper(), f["title"]), "",
               "`%s` · threat: %s · confidence: %s" % (f["id"], f["threat"], f["confidence"]), "",
-              "**Evidence**", ""] + ["- `%s`" % e.replace("`", "'") for e in f["evidence"]] + [""]
+              "**Dependency — what the code contains**", ""] + \
+             ["- `%s`" % e.replace("`", "'") for e in dep["evidence"]] + [""]
         if f.get("source"):
             L += ["*Source: %s*" % f["source"], ""]
         if f["severity"] != "ok":
-            L += ["**Why it matters.** " + f["why"], "", "**Migration path**", ""]
-            for mg in f["migration"]:
+            L += ["**Runtime usage.** " + f["runtime_usage"], "",
+                  "**Security risk.** " + risk["why"], "",
+                  "Exploitability: not assessed (we did not test whether this can be exploited).", "",
+                  "**Migration path**", ""]
+            for mg in risk["migration"]:
                 L.append("- [%s](%s)" % (mg["text"], mg["url"]) if mg["url"] else "- " + mg["text"])
             L.append("")
     nc = rep.get("not_confirmed") or []
@@ -97,24 +113,27 @@ def sarif(rep):
     for f in rep["findings"]:
         if f["severity"] == "ok":
             continue
+        dep, risk = f["dependency"], f["security_risk"]
         rules.setdefault(f["id"], {"id": f["id"], "shortDescription": {"text": f["title"]},
-                                   "fullDescription": {"text": f["why"]},
+                                   "fullDescription": {"text": risk["why"]},
                                    "help": {"text": "\n".join(m["text"] + (" " + m["url"] if m["url"] else "")
-                                                              for m in f["migration"])},
+                                                              for m in risk["migration"])},
                                    "properties": {"threat": f["threat"]}})
         locs = []
-        for e in f["evidence"]:
+        for e in dep["evidence"]:
             mm = re.match(r"^(\S+?):(\d+)\s", e)
             if mm and f["category"] == "source":
                 locs.append({"physicalLocation": {"artifactLocation": {"uri": mm.group(1)},
                                                   "region": {"startLine": int(mm.group(2))}}})
         if not locs:
             locs = [{"logicalLocations": [{"name": rep["target"], "kind": "module"}]}]
-        res = {"ruleId": f["id"], "level": SARIF_LEVEL[f["severity"]],
-               "message": {"text": f["title"] + ". " + "; ".join(f["evidence"][:3])},
-               "locations": locs[:10]}
+        props = {"dependency_evidence": dep["evidence"], "runtime_usage": f["runtime_usage"],
+                 "security_risk": risk["why"], "exploitability": "not assessed"}
         if f.get("source"):
-            res["properties"] = {"source": f["source"]}
+            props["source"] = f["source"]
+        res = {"ruleId": f["id"], "level": SARIF_LEVEL[f["severity"]],
+               "message": {"text": f["title"] + ". " + "; ".join(dep["evidence"][:3])},
+               "locations": locs[:10], "properties": props}
         results.append(res)
     return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
             "runs": [{"tool": {"driver": {"name": "qready", "version": rep["version"],

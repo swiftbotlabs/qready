@@ -170,8 +170,8 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(got["SRC-WINTERNITZ-0.1"]["severity"], "critical")
         self.assertIn("SRC-BN254", got)
         self.assertEqual(got["SRC-SECP256K1"]["severity"], "info")  # dev-dependency only
-        self.assertEqual(len(got["SRC-PRECOMPILE"]["evidence"]), 1)  # the comment line is skipped
-        self.assertTrue(got["SRC-PRECOMPILE"]["evidence"][0].startswith("programs/vault/src/lib.rs:3"))
+        self.assertEqual(len(got["SRC-PRECOMPILE"]["dependency"]["evidence"]), 1)  # the comment line is skipped
+        self.assertTrue(got["SRC-PRECOMPILE"]["dependency"]["evidence"][0].startswith("programs/vault/src/lib.rs:3"))
         self.assertEqual(rep["verdict"]["label"], "TREAT AS INSECURE (BN254)")
         s = sarif(rep)
         locs = [r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] for r in s["runs"][0]["results"]
@@ -179,16 +179,76 @@ class SourceTests(unittest.TestCase):
         self.assertIn("Cargo.lock", locs)
 
 
+RUNTIME_DEFAULT = ("Not observed by this scan (a static read of the bytecode does not show whether or when "
+                   "the code runs).")
+EF_QUOTE = "should now be treated as insecure, including against classical, non-quantum attackers"
+
+
+class ThreeWaySplitTests(unittest.TestCase):
+    """The per-finding model is dependency -> runtime usage -> security risk, always in that order."""
+
+    def finding(self):
+        text_ = NOP + mov_r1(3) + b"\0" * 8 + EXIT
+        rep = scan_elf_bytes(build(text_, dyn_calls=[(16, "sol_alt_bn128_group_op")]), "fixture.so")
+        return rep, next(f for f in rep["findings"] if f["id"] == "QR-BN254")
+
+    def test_split_keys_and_order(self):
+        _, f = self.finding()
+        # top-level keys, then the three split blocks in order
+        self.assertEqual(list(f.keys()),
+                         ["id", "severity", "threat", "title", "confidence", "category", "source",
+                          "dependency", "runtime_usage", "security_risk"])
+        self.assertEqual(set(f["dependency"].keys()), {"what", "evidence"})
+        self.assertEqual(f["dependency"]["what"], f["title"])
+        self.assertTrue(f["dependency"]["evidence"])
+
+    def test_runtime_default_is_exact(self):
+        _, f = self.finding()
+        self.assertEqual(f["runtime_usage"], RUNTIME_DEFAULT)
+
+    def test_security_risk_shape(self):
+        _, f = self.finding()
+        self.assertEqual(set(f["security_risk"].keys()), {"why", "exploitability", "migration"})
+        self.assertEqual(f["security_risk"]["exploitability"], "not assessed")
+        self.assertTrue(all(set(m) == {"text", "url"} for m in f["security_risk"]["migration"]))
+
+    def test_bn254_ef_quote_is_verbatim(self):
+        _, f = self.finding()
+        self.assertIn(EF_QUOTE, f["security_risk"]["why"])
+
+    def test_no_exposed_now_phrase_anywhere(self):
+        rep, _ = self.finding()
+        blob = json.dumps(rep) + text(rep, color=False) + markdown(rep) + json.dumps(sarif(rep))
+        self.assertNotIn("exposed now", blob.lower())
+
+
 class ReportTests(unittest.TestCase):
     def test_renderers(self):
         text_ = NOP + mov_r1(3) + b"\0" * 8 + EXIT
         rep = scan_elf_bytes(build(text_, dyn_calls=[(16, "sol_alt_bn128_group_op")]), "fixture.so")
-        self.assertIn("TREAT AS INSECURE (BN254)", text(rep, color=False))
+        txt = text(rep, color=False)
+        self.assertIn("TREAT AS INSECURE (BN254)", txt)
+        # the three labelled blocks and the split sentence are rendered
+        self.assertIn("Dependency", txt)
+        self.assertIn("Runtime usage:", txt)
+        self.assertIn("Security risk:", txt)
+        self.assertIn("Not observed by this scan", txt)  # exact one-line form is asserted on the JSON above
+        self.assertIn("Exploitability: not assessed", txt)
+        self.assertIn("split three ways", txt)
         md = markdown(rep)
         self.assertIn("## HIGH: Uses the BN254", md)
         self.assertIn("bn254-to-bls12-381", md)
+        self.assertIn("**Dependency", md)
+        self.assertIn("**Runtime usage.**", md)
+        self.assertIn("**Security risk.**", md)
+        self.assertIn("split three ways", md)
         json.dumps(sarif(rep))
-        self.assertEqual(sarif(rep)["runs"][0]["results"][0]["level"], "error")
+        res = sarif(rep)["runs"][0]["results"][0]
+        self.assertEqual(res["level"], "error")
+        self.assertEqual(res["properties"]["exploitability"], "not assessed")
+        self.assertEqual(res["properties"]["runtime_usage"], RUNTIME_DEFAULT)
+        self.assertTrue(res["properties"]["dependency_evidence"])
+        self.assertIn("security_risk", res["properties"])
 
 
 @unittest.skipUnless(os.environ.get("QREADY_LIVE"), "set QREADY_LIVE=1 to run against Solana mainnet")

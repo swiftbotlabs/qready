@@ -1,5 +1,5 @@
 """Turn bytecode facts into findings: what breaks, why, how sure we are, and the migration path."""
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 
 from .util import parse_pubkey
 
@@ -49,11 +49,31 @@ class Finding:
     confidence: str = "high"   # how sure the bytecode evidence is
     category: str = "bytecode"
     source: str = ""           # where this finding's evidence came from, and when it was read (provenance)
+    # Runtime usage is a separate axis from the dependency: a static read of the bytecode cannot show whether or
+    # when the code runs, so the default stays this exact sentence. Only a live-traffic census or replay could
+    # populate it; a plain scan has none. NEVER infer runtime from static reachability.
+    runtime: str = ("Not observed by this scan (a static read of the bytecode does not show whether or when "
+                    "the code runs).")
 
     def to_dict(self):
-        d = asdict(self)
-        d["migration"] = [{"text": t, "url": u} for t, u in self.migration]
-        return d
+        # Serialise each finding as the three-way split, always in this order: the cryptographic dependency the
+        # code contains, whether it was observed to run, and the security risk that follows.
+        return {
+            "id": self.id,
+            "severity": self.severity,
+            "threat": self.threat,
+            "title": self.title,
+            "confidence": self.confidence,
+            "category": self.category,
+            "source": self.source,
+            "dependency": {"what": self.title, "evidence": self.evidence},
+            "runtime_usage": self.runtime,
+            "security_risk": {
+                "why": self.why,
+                "exploitability": "not assessed",
+                "migration": [{"text": t, "url": u} for t, u in self.migration],
+            },
+        }
 
 
 REACH_PHRASE = {
