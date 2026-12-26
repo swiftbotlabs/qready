@@ -130,6 +130,12 @@ Scans of a few well-known mainnet programs, 11 December 2026 (full reports in [`
 These are statements about bytecode, not audits. The teams behind these programs know their cryptography; the point
 is that a reviewer can now see the dependency in seconds and follow the evidence.
 
+**Measured accuracy.** We compared qready's crypto detectors with the public source of 26 programs, chosen and labelled
+before the scans of this measurement. On the 22 programs that qready had not seen before, it found all 11
+source-confirmed uses, with 0 misses and 0 false alarms. The other four only confirm negatives. It is a small set, not
+a large benchmark. Method, labels with `file:line` evidence and every excluded case:
+[docs/accuracy.md](docs/accuracy.md).
+
 ## Limits (read before acting on a report)
 
 The full threat model, including what "quantum-exposed" does and does not mean, is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
