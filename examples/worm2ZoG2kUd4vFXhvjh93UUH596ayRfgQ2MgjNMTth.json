@@ -1,7 +1,7 @@
 {
   "tool": "qready",
-  "version": "0.1.0",
-  "scanned_at": "2026-12-26T14:44:24Z",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T14:55:17Z",
   "target": "worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth",
   "kind": "program",
   "meta": {
@@ -31,9 +31,9 @@
       "input": "deployed bytecode",
       "rpc_method": "getAccountInfo",
       "rpc_url": "https://api.mainnet-beta.solana.com",
-      "read_slot": 486234835,
+      "read_slot": 486237857,
       "last_deploy_slot": 425583168,
-      "fetched_at": "2026-12-26T14:44:24Z",
+      "fetched_at": "2026-12-26T14:55:17Z",
       "elf_sha256": "a9ce97f30d37f905ee55c7e72d3777c9fc6c5108a501d9e790526a9ffb3a5af1"
     }
   },
@@ -63,7 +63,7 @@
       "title": "Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486234835 via getAccountInfo (2026-12-26T14:44:24Z)",
+      "source": "deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486237857 via getAccountInfo (2026-12-26T14:55:17Z)",
       "dependency": {
         "what": "Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile",
         "evidence": [
@@ -71,7 +71,7 @@
           "Instructions sysvar id found as raw bytes at file offset 0x4cf18 (instruction introspection)"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "This program reads the transaction's instructions to accept a signature checked by the secp256k1 (Ethereum-style) signature precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.",
         "exploitability": "not assessed",
@@ -98,14 +98,14 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486234835 via getAccountInfo (2026-12-26T14:44:24Z)",
+      "source": "deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486237857 via getAccountInfo (2026-12-26T14:55:17Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
           "upgrade authority: 2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5 (no account stored at this address: a signing-only PDA), not on the Ed25519 curve"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
         "exploitability": "not assessed",

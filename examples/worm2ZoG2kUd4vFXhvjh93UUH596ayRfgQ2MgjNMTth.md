@@ -19,8 +19,8 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 | syscall call sites | 380 |
 | security txt | none |
 | reachability | none |
-| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486234835; last_deploy_slot: 425583168; fetched_at: 2026-12-26T14:44:24Z; elf_sha256: a9ce97f30d37f905ee55c7e72d3777c9fc6c5108a501d9e790526a9ffb3a5af1 |
-| scanned | 2026-12-26T14:44:24Z (qready 0.1.0) |
+| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486237857; last_deploy_slot: 425583168; fetched_at: 2026-12-26T14:55:17Z; elf_sha256: a9ce97f30d37f905ee55c7e72d3777c9fc6c5108a501d9e790526a9ffb3a5af1 |
+| scanned | 2026-12-26T14:55:17Z (qready 0.2.0) |
 
 ## HIGH: Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile
 
@@ -31,9 +31,9 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 - `secp256k1 program id KeccakSecp256k11111111111111111111111111111 found as four 64-bit constants in code`
 - `Instructions sysvar id found as raw bytes at file offset 0x4cf18 (instruction introspection)`
 
-*Source: deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486234835 via getAccountInfo (2026-12-26T14:44:24Z)*
+*Source: deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486237857 via getAccountInfo (2026-12-26T14:55:17Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** This program reads the transaction's instructions to accept a signature checked by the secp256k1 (Ethereum-style) signature precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.
 
@@ -53,9 +53,9 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 
 - `upgrade authority: 2rCAC1VKz5YP1jZTHcVfWDhHMs2iEruUaATdeZe5Fjk5 (no account stored at this address: a signing-only PDA), not on the Ed25519 curve`
 
-*Source: deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486234835 via getAccountInfo (2026-12-26T14:44:24Z)*
+*Source: deployed bytecode of worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth, read at slot 486237857 via getAccountInfo (2026-12-26T14:55:17Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.
 
@@ -75,4 +75,4 @@ What this scan did **not** verify:
 - Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here.
 
 ---
-Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.
+Read-only scan of deployed bytecode. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.

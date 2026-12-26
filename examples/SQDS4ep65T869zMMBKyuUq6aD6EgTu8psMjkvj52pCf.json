@@ -1,7 +1,7 @@
 {
   "tool": "qready",
-  "version": "0.1.0",
-  "scanned_at": "2026-12-26T14:44:04Z",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T14:54:59Z",
   "target": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
   "kind": "program",
   "meta": {
@@ -44,9 +44,9 @@
       "input": "deployed bytecode",
       "rpc_method": "getAccountInfo",
       "rpc_url": "https://api.mainnet-beta.solana.com",
-      "read_slot": 486234740,
+      "read_slot": 486237776,
       "last_deploy_slot": 302582236,
-      "fetched_at": "2026-12-26T14:44:04Z",
+      "fetched_at": "2026-12-26T14:54:59Z",
       "elf_sha256": "dec8d3e0fae58c7c8f2416e5f67c25e673f047afd6dd2bba4a47e0b29a01d34c"
     }
   },
@@ -72,7 +72,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf, read at slot 486234740 via getAccountInfo (2026-12-26T14:44:04Z)",
+      "source": "deployed bytecode of SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf, read at slot 486237776 via getAccountInfo (2026-12-26T14:54:59Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [
@@ -80,7 +80,7 @@
           "upgrade authority: none"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
         "exploitability": "not assessed",
@@ -99,14 +99,14 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf, read at slot 486234740 via getAccountInfo (2026-12-26T14:44:04Z)",
+      "source": "deployed bytecode of SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf, read at slot 486237776 via getAccountInfo (2026-12-26T14:54:59Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [
           "sol_sha256 used"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
         "exploitability": "not assessed",

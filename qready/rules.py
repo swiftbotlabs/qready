@@ -49,11 +49,11 @@ class Finding:
     confidence: str = "high"   # how sure the bytecode evidence is
     category: str = "bytecode"
     source: str = ""           # where this finding's evidence came from, and when it was read (provenance)
-    # Runtime usage is a separate axis from the dependency: a static read of the bytecode cannot show whether or
-    # when the code runs, so the default stays this exact sentence. Only a live-traffic census or replay could
-    # populate it; a plain scan has none. NEVER infer runtime from static reachability.
-    runtime: str = ("Not observed by this scan (a static read of the bytecode does not show whether or when "
-                    "the code runs).")
+    # Runtime usage is a separate axis from the dependency: a static read cannot show whether or when the code
+    # runs, so the default stays this exact sentence. The wording is neutral because a plain scan reads either
+    # deployed bytecode or a source tree. Only a live-traffic census or replay could populate it; a plain scan has
+    # none. NEVER infer runtime from static reachability.
+    runtime: str = ("Not observed by this scan (a static read does not show whether or when the code runs).")
 
     def to_dict(self):
         # Serialise each finding as the three-way split, always in this order: the cryptographic dependency the

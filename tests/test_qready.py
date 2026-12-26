@@ -179,8 +179,7 @@ class SourceTests(unittest.TestCase):
         self.assertIn("Cargo.lock", locs)
 
 
-RUNTIME_DEFAULT = ("Not observed by this scan (a static read of the bytecode does not show whether or when "
-                   "the code runs).")
+RUNTIME_DEFAULT = "Not observed by this scan (a static read does not show whether or when the code runs)."
 EF_QUOTE = "should now be treated as insecure, including against classical, non-quantum attackers"
 
 
@@ -249,6 +248,50 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(res["properties"]["runtime_usage"], RUNTIME_DEFAULT)
         self.assertTrue(res["properties"]["dependency_evidence"])
         self.assertIn("security_risk", res["properties"])
+
+
+class KindAwareWordingTests(unittest.TestCase):
+    """A source-tree scan's rendered output must say 'source', never 'bytecode'; a program (bytecode) scan may
+    say 'bytecode'. The runtime line is neutral in both kinds and no longer mentions 'bytecode'."""
+
+    def program_rep(self):
+        text_ = NOP + mov_r1(3) + b"\0" * 8 + EXIT          # a BN254 pairing: at least one crypto finding
+        elf = build(text_, dyn_calls=[(16, "sol_alt_bn128_group_op")])
+        return scan_elf_bytes(elf, "FixtureProgram1111111111111111111111111111", "program",
+                              {"loader": "upgradeable", "upgrade_authority": None})
+
+    def source_rep(self):
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, "programs/vault/src"))
+        with open(os.path.join(d, "programs/vault/Cargo.toml"), "w") as f:
+            f.write('[package]\nname="vault"\nversion="0.1.0"\n\n[dependencies]\ngroth16-solana = "0.0.3"\n')
+        with open(os.path.join(d, "programs/vault/src/lib.rs"), "w") as f:
+            f.write("use solana_program::sysvar::instructions::load_instruction_at_checked;\n"
+                    "fn check(ix: &Instruction) -> bool { ix.program_id == ed25519_program::ID }\n")
+        return scan_dir(d)
+
+    def test_source_output_says_source_not_bytecode(self):
+        rep = self.source_rep()
+        self.assertEqual(rep["kind"], "source")
+        self.assertTrue(rep["findings"])          # 0 findings would make the word checks vacuous
+        for render in (markdown(rep), text(rep, color=False)):
+            self.assertIn("source", render.lower())
+            self.assertNotIn("bytecode", render.lower())
+
+    def test_program_output_may_say_bytecode(self):
+        rep = self.program_rep()
+        self.assertEqual(rep["kind"], "program")
+        self.assertTrue(rep["findings"])
+        # the program (bytecode) scan's footer names bytecode; this is allowed, unlike the source scan
+        self.assertIn("bytecode", markdown(rep).lower())
+
+    def test_runtime_line_has_no_bytecode(self):
+        for rep in (self.program_rep(), self.source_rep()):
+            observed = [f["runtime_usage"] for f in rep["findings"] if f["severity"] != "ok"]
+            self.assertTrue(observed)             # every non-ok finding carries a runtime line
+            for line in observed:
+                self.assertEqual(line, RUNTIME_DEFAULT)
+                self.assertNotIn("bytecode", line.lower())
 
 
 @unittest.skipUnless(os.environ.get("QREADY_LIVE"), "set QREADY_LIVE=1 to run against Solana mainnet")

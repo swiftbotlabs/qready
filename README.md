@@ -8,7 +8,7 @@ quantum computer, or the December 2026 BN254 result, would break, with the migra
 ```
 $ qready scan worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth
 
-qready 0.1.0  ·  worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth
+qready 0.2.0  ·  worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth
   loader: upgradeable (BPFLoaderUpgradeable) · SBPF v0 (legacy) · 973,360 bytes · upgrade authority: 2rCAC1VK…
 
    QUANTUM-EXPOSED   Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.
@@ -61,6 +61,29 @@ blst, snarkjs, ...), code patterns (`alt_bn128_*`, `ed25519_program::ID`, `load_
 
 Every finding carries its evidence (call offsets, constants, file and line), a plain-English reason, and the
 migration path with links to the primary source.
+
+## The three-way split
+
+Every finding is reported in three parts, always in this order, so a dependency is never mistaken for proof that
+something runs or that it can be exploited:
+
+1. **Dependency** — what the program's code contains or calls, with the evidence (call offsets, constants, file and
+   line).
+2. **Runtime usage** — whether we actually saw it run. The default is **"not observed"**, because a static read
+   cannot show whether or when the code runs. It is never inferred from static reachability: "reached from the
+   entrypoint" means a path exists in the code, not that live transactions take it.
+3. **Security risk** — what follows if the dependency matters, with the source for the claim. Exploitability is
+   marked **"not assessed"**: qready does not test whether a finding can actually be exploited.
+
+For example, the BN254 finding reads:
+
+- **Dependency:** the program calls the BN254 (alt_bn128) syscalls — a Groth16-style proof verifier.
+- **Runtime usage:** not observed by this scan.
+- **Security risk:** on 6 December 2026 the Ethereum Foundation said BN254 "should now be treated as insecure,
+  including against classical, non-quantum attackers"; exploitability not assessed.
+
+What the scan **can't** show: whether the code actually runs on real mainnet transactions, and whether anything it
+finds is exploitable.
 
 ## Install and run
 

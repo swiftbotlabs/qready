@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qready"
-version = "0.1.0"
+version = "0.2.0"
 description = "Quantum and BN254 readiness scanner for Solana programs: program ID or repo in, findings and migration paths out."
 readme = "README.md"
 license = "MIT"

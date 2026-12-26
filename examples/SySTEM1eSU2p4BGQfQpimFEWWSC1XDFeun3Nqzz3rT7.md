@@ -19,8 +19,8 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 | syscall call sites | 226 |
 | security txt | name: light_system_program; project_url: lightprotocol.com; contacts: email:security@lightprotocol.com; policy: https://github.com/Lightprotocol/light-protocol/blob/main/SECURITY.md; source_code: https://github.com/Lightprotocol/light-protocol |
 | reachability | 0x70db8: direct; 0x70eb8: direct; 0x71180: direct; 0x71638: direct; 0x71780: direct; 0x71a60: direct; 0x71ee8: direct; 0x72038: direct; 0x72258: direct; 0x72368: direct; 0x725b8: direct; 0x72b30: direct; 0x72c30: direct; 0x72ef8: direct; 0x734b0: direct; 0x735b0: direct; 0x73878: direct; 0x73e30: direct; 0x73f30: direct; 0x741f8: direct; 0x747b0: direct; 0x748b0: direct; 0x74b78: direct; 0x75130: direct; 0x75230: direct; 0x754f8: direct; 0x78c80: direct; 0x78d10: direct; 0x823c0: direct; 0x82608: direct; 0x829a8: direct; 0x82d28: direct; 0x83518: direct |
-| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486234789; last_deploy_slot: 482833996; fetched_at: 2026-12-26T14:44:14Z; elf_sha256: 1b9ebc5a93ffea16912ce876b4fc657cdd160dc503043ce21195373286c9ed29 |
-| scanned | 2026-12-26T14:44:14Z (qready 0.1.0) |
+| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486237844; last_deploy_slot: 482833996; fetched_at: 2026-12-26T14:55:14Z; elf_sha256: 1b9ebc5a93ffea16912ce876b4fc657cdd160dc503043ce21195373286c9ed29 |
+| scanned | 2026-12-26T14:55:14Z (qready 0.2.0) |
 
 ## HIGH: Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)
 
@@ -36,9 +36,9 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 - `BN254 operations resolved from the call arguments: G1 add, G1 mul, pairing`
 - `point compression modes: G1 decompress, G2 decompress`
 
-*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)*
+*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).
 
@@ -63,9 +63,9 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 - `... 1 more call sites`
 - `Poseidon parameter set(s): 0 = BN254 x^5`
 
-*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)*
+*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** The Poseidon hash itself is not what was broken, but Solana's sol_poseidon only supports the BN254 field. Values it produces (Merkle roots, commitments) only fit BN254 circuits, so they must be recomputed when the proofs move to BLS12-381.
 
@@ -84,9 +84,9 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 
 - `BN254 pairing (a proof verifier) found`
 
-*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)*
+*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** Private balances and notes are usually encrypted by the wallet and stored or served as ciphertext; the wallet fetches that state and decrypts it locally. The scheme that encrypts it, and any key exchange with an RPC provider, is not in this bytecode, so qready cannot rate it. A quantum computer that later breaks that scheme reads every stored ciphertext.
 
@@ -105,9 +105,9 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 
 - `upgrade authority: 7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve`
 
-*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)*
+*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.
 
@@ -127,7 +127,7 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 - `sol_keccak256 used`
 - `sol_sha256 used`
 
-*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)*
+*Source: deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)*
 
 ## Not confirmed
 
@@ -139,4 +139,4 @@ What this scan did **not** verify:
 - Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here.
 
 ---
-Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.
+Read-only scan of deployed bytecode. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.

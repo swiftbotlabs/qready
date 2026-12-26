@@ -1,7 +1,7 @@
 {
   "tool": "qready",
-  "version": "0.1.0",
-  "scanned_at": "2026-12-26T14:44:18Z",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T14:55:15Z",
   "target": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "kind": "program",
   "meta": {
@@ -51,9 +51,9 @@
       "input": "deployed bytecode",
       "rpc_method": "getAccountInfo",
       "rpc_url": "https://api.mainnet-beta.solana.com",
-      "read_slot": 486234802,
+      "read_slot": 486237850,
       "last_deploy_slot": 460497271,
-      "fetched_at": "2026-12-26T14:44:18Z",
+      "fetched_at": "2026-12-26T14:55:15Z",
       "elf_sha256": "15a2e615a42e20f31714bbaaee43002ae6f1cda2e8d7118243117ab3c1342e2d"
     }
   },
@@ -84,7 +84,7 @@
       "title": "Elliptic-curve arithmetic on Curve25519 Ristretto",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486234802 via getAccountInfo (2026-12-26T14:44:18Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486237850 via getAccountInfo (2026-12-26T14:55:15Z)",
       "dependency": {
         "what": "Elliptic-curve arithmetic on Curve25519 Ristretto",
         "evidence": [
@@ -94,7 +94,7 @@
           "curves resolved from the call arguments: Curve25519 Ristretto"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Elliptic-curve group operations rest on the discrete-log problem, which Shor's algorithm solves. Whatever these operations protect fails against a large quantum computer. On Curve25519/Ristretto this is typically ElGamal encryption or Pedersen commitments with sigma or range proofs (for example confidential balances): ciphertexts stored on-chain today could be decrypted later ('harvest now, decrypt later'), and proofs could be forged.",
         "exploitability": "not assessed",
@@ -117,7 +117,7 @@
       "title": "Reads other instructions in the transaction (instruction introspection)",
       "confidence": "low",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486234802 via getAccountInfo (2026-12-26T14:44:18Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486237850 via getAccountInfo (2026-12-26T14:55:15Z)",
       "dependency": {
         "what": "Reads other instructions in the transaction (instruction introspection)",
         "evidence": [
@@ -125,7 +125,7 @@
           "sol_get_processed_sibling_instruction call at file offset 0x66ea8 (relocation)"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Introspection is how Solana programs usually check a signature-verify precompile or a native proof program in the same transaction. No precompile id was found in the bytecode, so this may be harmless (for example flash-loan or CPI guards). Review what it checks.",
         "exploitability": "not assessed",
@@ -144,14 +144,14 @@
       "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
       "confidence": "medium",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486234802 via getAccountInfo (2026-12-26T14:44:18Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486237850 via getAccountInfo (2026-12-26T14:55:15Z)",
       "dependency": {
         "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
         "evidence": [
           "Ristretto arithmetic (ElGamal-style encrypted amounts) found"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Private balances and notes are usually encrypted by the wallet and stored or served as ciphertext; the wallet fetches that state and decrypts it locally. The scheme that encrypts it, and any key exchange with an RPC provider, is not in this bytecode, so qready cannot rate it. A quantum computer that later breaks that scheme reads every stored ciphertext.",
         "exploitability": "not assessed",
@@ -174,14 +174,14 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486234802 via getAccountInfo (2026-12-26T14:44:18Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486237850 via getAccountInfo (2026-12-26T14:55:15Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
           "upgrade authority: AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
         "exploitability": "not assessed",

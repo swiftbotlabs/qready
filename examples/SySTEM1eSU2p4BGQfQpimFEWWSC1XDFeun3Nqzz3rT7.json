@@ -1,7 +1,7 @@
 {
   "tool": "qready",
-  "version": "0.1.0",
-  "scanned_at": "2026-12-26T14:44:14Z",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T14:55:14Z",
   "target": "SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7",
   "kind": "program",
   "meta": {
@@ -62,9 +62,9 @@
       "input": "deployed bytecode",
       "rpc_method": "getAccountInfo",
       "rpc_url": "https://api.mainnet-beta.solana.com",
-      "read_slot": 486234789,
+      "read_slot": 486237844,
       "last_deploy_slot": 482833996,
-      "fetched_at": "2026-12-26T14:44:14Z",
+      "fetched_at": "2026-12-26T14:55:14Z",
       "elf_sha256": "1b9ebc5a93ffea16912ce876b4fc657cdd160dc503043ce21195373286c9ed29"
     }
   },
@@ -95,7 +95,7 @@
       "title": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)",
       "dependency": {
         "what": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
         "evidence": [
@@ -108,7 +108,7 @@
           "point compression modes: G1 decompress, G2 decompress"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).",
         "exploitability": "not assessed",
@@ -135,7 +135,7 @@
       "title": "Hashes with Poseidon over the BN254 field",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)",
       "dependency": {
         "what": "Hashes with Poseidon over the BN254 field",
         "evidence": [
@@ -147,7 +147,7 @@
           "Poseidon parameter set(s): 0 = BN254 x^5"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "The Poseidon hash itself is not what was broken, but Solana's sol_poseidon only supports the BN254 field. Values it produces (Merkle roots, commitments) only fit BN254 circuits, so they must be recomputed when the proofs move to BLS12-381.",
         "exploitability": "not assessed",
@@ -170,14 +170,14 @@
       "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
       "confidence": "medium",
       "category": "bytecode",
-      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)",
       "dependency": {
         "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
         "evidence": [
           "BN254 pairing (a proof verifier) found"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Private balances and notes are usually encrypted by the wallet and stored or served as ciphertext; the wallet fetches that state and decrypts it locally. The scheme that encrypts it, and any key exchange with an RPC provider, is not in this bytecode, so qready cannot rate it. A quantum computer that later breaks that scheme reads every stored ciphertext.",
         "exploitability": "not assessed",
@@ -200,14 +200,14 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
           "upgrade authority: 7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
         "exploitability": "not assessed",
@@ -230,7 +230,7 @@
       "title": "Hash syscalls: sol_keccak256, sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486234789 via getAccountInfo (2026-12-26T14:44:14Z)",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 486237844 via getAccountInfo (2026-12-26T14:55:14Z)",
       "dependency": {
         "what": "Hash syscalls: sol_keccak256, sol_sha256",
         "evidence": [
@@ -238,7 +238,7 @@
           "sol_sha256 used"
         ]
       },
-      "runtime_usage": "Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).",
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
       "security_risk": {
         "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
         "exploitability": "not assessed",

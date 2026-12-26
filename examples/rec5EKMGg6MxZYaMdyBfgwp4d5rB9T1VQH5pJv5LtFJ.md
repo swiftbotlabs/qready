@@ -19,8 +19,8 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 | syscall call sites | 385 |
 | security txt | none |
 | reachability | 0x56a28: direct |
-| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486234819; last_deploy_slot: 327047637; fetched_at: 2026-12-26T14:44:21Z; elf_sha256: 0d6bf9142c2eb1fdb8ead48054491369bed3a8d6846c5887e362844155599ab2 |
-| scanned | 2026-12-26T14:44:21Z (qready 0.1.0) |
+| provenance | input: deployed bytecode; rpc_method: getAccountInfo; rpc_url: https://api.mainnet-beta.solana.com; read_slot: 486237854; last_deploy_slot: 327047637; fetched_at: 2026-12-26T14:55:16Z; elf_sha256: 0d6bf9142c2eb1fdb8ead48054491369bed3a8d6846c5887e362844155599ab2 |
+| scanned | 2026-12-26T14:55:16Z (qready 0.2.0) |
 
 ## HIGH: Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover
 
@@ -30,9 +30,9 @@ Each finding is split three ways: the cryptographic dependency in the code, whet
 
 - `sol_secp256k1_recover call at file offset 0x56a28 (relocation) — reached from the program's entrypoint (a path of direct calls exists)`
 
-*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486234819 via getAccountInfo (2026-12-26T14:44:21Z)*
+*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486237854 via getAccountInfo (2026-12-26T14:55:16Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from Ethereum keys, bridge guardians or oracles. The evidence line says whether this call site is reachable from the program's entrypoint.
 
@@ -51,9 +51,9 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 
 - `upgrade authority: 6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve`
 
-*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486234819 via getAccountInfo (2026-12-26T14:44:21Z)*
+*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486237854 via getAccountInfo (2026-12-26T14:55:16Z)*
 
-**Runtime usage.** Not observed by this scan (a static read of the bytecode does not show whether or when the code runs).
+**Runtime usage.** Not observed by this scan (a static read does not show whether or when the code runs).
 
 **Security risk.** A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.
 
@@ -73,7 +73,7 @@ Exploitability: not assessed (we did not test whether this can be exploited).
 - `sol_keccak256 used`
 - `sol_sha256 used`
 
-*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486234819 via getAccountInfo (2026-12-26T14:44:21Z)*
+*Source: deployed bytecode of rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ, read at slot 486237854 via getAccountInfo (2026-12-26T14:55:16Z)*
 
 ## Not confirmed
 
@@ -85,4 +85,4 @@ What this scan did **not** verify:
 - Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here.
 
 ---
-Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.
+Read-only scan of deployed bytecode. A call site in the bytecode shows a dependency; it does not prove the code path is reachable. Check the evidence and the "Not confirmed" list before acting.

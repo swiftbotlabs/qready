@@ -99,9 +99,11 @@ def markdown(rep):
     if nc:
         L += ["## Not confirmed", "", "What this scan did **not** verify:", ""]
         L += ["- %s" % item for item in nc] + [""]
-    L += ["---", "Read-only scan of deployed bytecode and/or source. A call site in the bytecode shows a dependency; "
+    noun = "source" if rep["kind"] == "source" else "bytecode"
+    scanned = "a source tree" if rep["kind"] == "source" else "deployed bytecode"
+    L += ["---", "Read-only scan of %s. A call site in the %s shows a dependency; "
                  "it does not prove the code path is reachable. Check the evidence and the \"Not confirmed\" list "
-                 "before acting."]
+                 "before acting." % (scanned, noun)]
     return "\n".join(L) + "\n"
 
 
