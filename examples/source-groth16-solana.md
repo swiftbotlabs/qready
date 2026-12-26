@@ -1,6 +1,6 @@
 # Quantum readiness report: `https://github.com/Lightprotocol/groth16-solana`
 
-**Verdict: EXPOSED NOW.** Depends on cryptography that is treated as insecure today, before any quantum computer.
+**Verdict: TREAT AS INSECURE (BN254).** Our reading: BN254 should be treated as insecure now, before any quantum computer (Ethereum Foundation, 2026-12-06).
 
 | | |
 |---|---|
@@ -10,13 +10,13 @@
 
 ## HIGH: BN254 arithmetic (ark-bn254)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
 - `Cargo.toml:29  [dependencies] ark-bn254`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -24,13 +24,13 @@
 
 ## HIGH: BN254 syscalls (solana-bn254)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
 - `Cargo.toml:39  [target dependencies] solana-bn254`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -38,7 +38,7 @@
 
 ## HIGH: BN254 / Groth16 call in code
 
-`SRC-BN254` · threat: classical, now · confidence: medium
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: medium
 
 **Evidence**
 
@@ -50,7 +50,7 @@
 - `src/syscalls.rs:81  sol_alt_bn128_compression(`
 - `... more locations`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -58,13 +58,13 @@
 
 ## INFO: BN254 arithmetic (ark-bn254) (dev-dependency)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
 - `Cargo.toml:51  [dev-dependencies] ark-bn254`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -72,13 +72,13 @@
 
 ## INFO: snarkjs (Groth16/PLONK, usually on BN254)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
 - `tests/rust-vk/package.json:18  devDependencies snarkjs`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -86,7 +86,7 @@
 
 ## INFO: Groth16 verifier on BN254 (groth16-solana) (tests/examples only)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
@@ -94,7 +94,7 @@
 - `tests/program/Cargo.toml:48  [dependencies] groth16-solana`
 - `tests/gnark-ffi/Cargo.toml:24  [dependencies] groth16-solana`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -102,14 +102,14 @@
 
 ## INFO: Groth16 verifier on BN254 (groth16-solana) (dev-dependency)
 
-`SRC-BN254` · threat: classical, now · confidence: high
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
 - `tests/rust-vk/Cargo.toml:26  [dev-dependencies] groth16-solana`
 - `tests/program/Cargo.toml:66  [dev-dependencies] groth16-solana`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 
@@ -117,7 +117,7 @@
 
 ## INFO: BN254 / Groth16 call in code (tests/examples only)
 
-`SRC-BN254` · threat: classical, now · confidence: medium
+`SRC-BN254` · threat: classical (EF: treat as insecure now) · confidence: medium
 
 **Evidence**
 
@@ -129,7 +129,7 @@
 - `tests/program/src/lib.rs:29  use groth16_solana::groth16::{Groth16Verifier, Groth16Verifyingkey};`
 - `... more locations`
 
-**Why it matters.** BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, 2026-12-06). Proofs this code checks or produces could be forged.
+**Why it matters.** On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). Our reading: if BN254 were broken, proofs this code checks or produces could be forged.
 
 **Migration path**
 

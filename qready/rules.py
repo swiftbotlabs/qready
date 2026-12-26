@@ -4,9 +4,9 @@ from dataclasses import dataclass, field, asdict
 from .util import parse_pubkey
 
 # Threat classes
-CLASSICAL = "classical, now"     # BN254: treated as insecure against ordinary computers (Ethereum Foundation, 2026-12-06)
+CLASSICAL = "classical (EF: treat as insecure now)"   # BN254: the Ethereum Foundation (2026-12-06) said it should now be treated as insecure, including against classical, non-quantum attackers
 QUANTUM = "quantum, future"      # Shor's algorithm breaks elliptic-curve and RSA cryptography
-FORGERY = "classical, now (forgery)"
+FORGERY = "classical (EF: treat as insecure now) (forgery)"
 
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4, "ok": 5}
 
@@ -87,7 +87,7 @@ def analyse_bytecode(prog, reach=None):
     calls = lambda n: prog.calls_to(n)
     imported_only = lambda n: n in prog.imports and not calls(n)
 
-    # --- BN254 (classical, now) ---
+    # --- BN254 (classical: EF said treat as insecure now, 2026-12-06) ---
     bn_ops = calls("sol_alt_bn128_group_op")
     bn_comp = calls("sol_alt_bn128_compression")
     if bn_ops or bn_comp or imported_only("sol_alt_bn128_group_op") or imported_only("sol_alt_bn128_compression"):
@@ -104,9 +104,11 @@ def analyse_bytecode(prog, reach=None):
             "Uses the BN254 (alt_bn128) curve" + (", including pairings (a Groth16-style proof verifier)" if groth else ""),
             ev,
             "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum "
-            "Foundation said BN254 'should now be treated as insecure, including against classical, non-quantum "
-            "attackers', and Solana Developers asked teams relying on it to assess their exposure. A forged proof "
-            "would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).",
+            "Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum "
+            "attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in "
+            "the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and "
+            "BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from "
+            "the entrypoint (see the evidence).",
             [("Move the verifier and circuit to BLS12-381 (new trusted setup; proofs grow from 256 to 384 bytes). "
               "BLS12-381 fixes the classical problem only: it is still breakable by a quantum computer.", None),
              LINKS["bn254_examples"], LINKS["simd_bls"]]))
@@ -357,8 +359,9 @@ def verdict(findings):
     quantum = [x for x in findings if x.threat == QUANTUM and x.severity in ("critical", "high", "medium")]
     code_quantum = [x for x in quantum if x.category != "authority"]
     if classical:
-        label = "EXPOSED NOW"
-        text = "Depends on cryptography that is treated as insecure today, before any quantum computer."
+        label = "TREAT AS INSECURE (BN254)"
+        text = ("Our reading: BN254 should be treated as insecure now, before any quantum computer "
+                "(Ethereum Foundation, 2026-12-06).")
     elif code_quantum:
         label = "QUANTUM-EXPOSED"
         text = ("Its code relies on elliptic-curve cryptography a quantum computer would break; "

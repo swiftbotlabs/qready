@@ -43,8 +43,9 @@ NPM = {
     "elliptic": ("SRC-SECP256K1", "medium", QUANTUM, "elliptic-curve signing (elliptic)"),
 }
 WHY = {
-    "SRC-BN254": "BN254 is now treated as insecure even against classical attackers (Ethereum Foundation, "
-                 "2026-12-06). Proofs this code checks or produces could be forged.",
+    "SRC-BN254": "On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, "
+                 "including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). "
+                 "Our reading: if BN254 were broken, proofs this code checks or produces could be forged.",
     "SRC-POSEIDON": "Poseidon over the BN254 field only fits BN254 circuits; stored hashes must be recomputed "
                     "when proofs move to BLS12-381.",
     "SRC-SECP256K1": "ECDSA over secp256k1 is broken by Shor's algorithm on a large quantum computer.",

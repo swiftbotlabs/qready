@@ -39,7 +39,7 @@ WELL_KNOWN = {
 REPO = "https://github.com/swiftbotlabs/qready/blob/main"
 NOTE_MD = ("> Usage ranking is the sampled window named above; bytecode and reachability are re-fetched and "
            "re-scanned on the table date, so a program upgraded since then shows its current code.")
-VERDICTS = ["EXPOSED NOW", "QUANTUM-EXPOSED", "NEEDS A PLAN", "LOW EXPOSURE"]
+VERDICTS = ["TREAT AS INSECURE (BN254)", "QUANTUM-EXPOSED", "NEEDS A PLAN", "LOW EXPOSURE"]
 
 
 def _reach_summary(reach):
@@ -124,7 +124,7 @@ def main():
                                                                sample["sampled_at"], "0.1"), "",
           NOTE_MD, "",
           "**Summary**", "",
-          "- Exposed now (BN254): %s" % pct(by_v.get("EXPOSED NOW", 0)),
+          "- Treat as insecure (BN254): %s" % pct(by_v.get("TREAT AS INSECURE (BN254)", 0)),
           "- Quantum-exposed code (signature checks, curve maths, secp256k1): %s" % pct(by_v.get("QUANTUM-EXPOSED", 0)),
           "- Only the upgrade key is quantum-breakable: %s" % pct(by_v.get("NEEDS A PLAN", 0)),
           "- Low exposure: %s" % pct(by_v.get("LOW EXPOSURE", 0)),
@@ -172,7 +172,7 @@ def main():
                        esc(r["reach"]), esc(r["authority_kind"])))
     stat = lambda k, t, f: "<button class=s data-f=\"%s\"><b>%d</b><span>%s</span></button>" % (f, k, t)
     page = PAGE.format(repo=REPO, date=esc(date), n=n, blocks=len(sample["slots"]), tx=f"{sample['transactions']:,}",
-                       stats="".join([stat(by_v.get("EXPOSED NOW", 0), "exposed now (BN254)", "v:EXPOSED NOW"),
+                       stats="".join([stat(by_v.get("TREAT AS INSECURE (BN254)", 0), "treat as insecure (BN254)", "v:TREAT AS INSECURE (BN254)"),
                                       stat(by_v.get("QUANTUM-EXPOSED", 0), "quantum-exposed code", "v:QUANTUM-EXPOSED"),
                                       stat(by_auth.get("ed25519 key", 0), "single-key upgrade authority", "auth:ed25519 key"),
                                       stat(sec, "embed a security contact", "sec:1")]),

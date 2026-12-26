@@ -8,7 +8,7 @@ The 50 most-used programs in a sample of 60 finalized mainnet blocks (17,461 tra
 
 **Summary**
 
-- Exposed now (BN254): 0 of 50
+- Treat as insecure (BN254): 0 of 50
 - Quantum-exposed code (signature checks, curve maths, secp256k1): 5 of 50
 - Only the upgrade key is quantum-breakable: 23 of 50
 - Low exposure: 22 of 50

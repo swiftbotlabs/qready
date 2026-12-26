@@ -34,8 +34,8 @@
     "syscall_call_sites": 199
   },
   "verdict": {
-    "label": "EXPOSED NOW",
-    "text": "Depends on cryptography that is treated as insecure today, before any quantum computer.",
+    "label": "TREAT AS INSECURE (BN254)",
+    "text": "Our reading: BN254 should be treated as insecure now, before any quantum computer (Ethereum Foundation, 2026-12-06).",
     "worst": 1,
     "counts": {
       "critical": 0,
@@ -50,7 +50,7 @@
     {
       "id": "QR-BN254",
       "severity": "high",
-      "threat": "classical, now",
+      "threat": "classical (EF: treat as insecure now)",
       "title": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
       "evidence": [
         "sol_alt_bn128_group_op call at file offset 0x73fe0 (relocation)",
@@ -61,7 +61,7 @@
         "BN254 operations resolved from the call arguments: G1 add, G1 mul, pairing",
         "point compression modes: G1 decompress, G2 decompress"
       ],
-      "why": "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation said BN254 'should now be treated as insecure, including against classical, non-quantum attackers', and Solana Developers asked teams relying on it to assess their exposure. A forged proof would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer.",
+      "why": "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).",
       "migration": [
         {
           "text": "Move the verifier and circuit to BLS12-381 (new trusted setup; proofs grow from 256 to 384 bytes). BLS12-381 fixes the classical problem only: it is still breakable by a quantum computer.",
@@ -82,7 +82,7 @@
     {
       "id": "QR-POSEIDON-BN254",
       "severity": "medium",
-      "threat": "classical, now",
+      "threat": "classical (EF: treat as insecure now)",
       "title": "Hashes with Poseidon over the BN254 field",
       "evidence": [
         "sol_poseidon call at file offset 0x802f0 (relocation)",

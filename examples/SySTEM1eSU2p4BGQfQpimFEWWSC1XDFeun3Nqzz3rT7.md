@@ -1,6 +1,6 @@
 # Quantum readiness report: `SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7`
 
-**Verdict: EXPOSED NOW.** Depends on cryptography that is treated as insecure today, before any quantum computer.
+**Verdict: TREAT AS INSECURE (BN254).** Our reading: BN254 should be treated as insecure now, before any quantum computer (Ethereum Foundation, 2026-12-06).
 
 | | |
 |---|---|
@@ -19,7 +19,7 @@
 
 ## HIGH: Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)
 
-`QR-BN254` · threat: classical, now · confidence: high
+`QR-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 
@@ -31,7 +31,7 @@
 - `BN254 operations resolved from the call arguments: G1 add, G1 mul, pairing`
 - `point compression modes: G1 decompress, G2 decompress`
 
-**Why it matters.** BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation said BN254 'should now be treated as insecure, including against classical, non-quantum attackers', and Solana Developers asked teams relying on it to assess their exposure. A forged proof would let an attacker pass whatever this verifier protects. BN254 is also broken by a quantum computer.
+**Why it matters.** BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).
 
 **Migration path**
 
@@ -41,7 +41,7 @@
 
 ## MEDIUM: Hashes with Poseidon over the BN254 field
 
-`QR-POSEIDON-BN254` · threat: classical, now · confidence: high
+`QR-POSEIDON-BN254` · threat: classical (EF: treat as insecure now) · confidence: high
 
 **Evidence**
 

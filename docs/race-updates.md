@@ -2,7 +2,7 @@
 
 Project: qready, a quantum readiness scanner for Solana programs, built by Swift Bot Labs. Code: https://github.com/swiftbotlabs/qready (MIT).
 
-Why we built it: on 3 Dec the Solana Foundation published its post-quantum plan, and Anza wrote that "programs that check signatures themselves, such as bridges, will need their own upgrade path". Three days later the Ethereum Foundation said BN254, the curve behind most ZK verifiers on Solana, should be treated as insecure today. We looked for a tool that tells a team which of these a deployed program depends on and found none: security scanners check bug classes, not cryptography. So qready reads a program's bytecode from mainnet and lists each dependency with evidence and a migration path.
+Why we built it: on 3 Dec the Solana Foundation published its post-quantum plan, and Anza wrote that "programs that check signatures themselves, such as bridges, will need their own upgrade path". Three days later the Ethereum Foundation wrote that BN254, the curve behind most ZK verifiers on Solana, "should now be treated as insecure, including against classical, non-quantum attackers" (6 Dec 2026). We looked for a tool that tells a team which of these a deployed program depends on and found none: security scanners check bug classes, not cryptography. So qready reads a program's bytecode from mainnet and lists each dependency with evidence and a migration path.
 
 Race updates:
 1. 2026-12-11 Race Update #1 (1:50, English subtitles): https://x.com/swiftbotlab/status/2131336306370482631

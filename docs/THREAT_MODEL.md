@@ -2,12 +2,12 @@
 
 qready reports two different kinds of risk. They have different timelines, so they are kept apart.
 
-## 1. Classical, now: BN254
+## 1. Treat as insecure now: BN254
 
 On 6 December 2026 the Ethereum Foundation said BN254 "should now be treated as insecure, including against classical,
 non-quantum attackers". On Solana, BN254 is reached through the `sol_alt_bn128_*` syscalls (Groth16 verifiers, BN254
 signatures) and `sol_poseidon` (Poseidon hashing over the BN254 field). A program that relies on these for soundness
-should be assessed now, with ordinary computers in mind. qready labels these programs **EXPOSED NOW**.
+should be assessed now, with ordinary computers in mind. qready labels these programs **TREAT AS INSECURE (BN254)**.
 
 What we do not know yet: the cost of an attack in practice, and whether a given program's use of BN254 is the part an
 attacker would target. The Solana Foundation has published migration examples (BLS12-381, Groth16 re-setup, Poseidon
@@ -67,7 +67,7 @@ address) is reported as information only: nothing a quantum computer breaks rest
 
 | Verdict | Meaning | Suggested next step |
 |---|---|---|
-| EXPOSED NOW | Uses BN254 today | Assess now; follow the BLS12-381 migration examples |
+| TREAT AS INSECURE (BN254) | Uses BN254 | Our reading: treat as insecure now; follow the BLS12-381 migration examples |
 | QUANTUM-EXPOSED | Program-level signature checks or curve maths | Plan a second, post-quantum check the program can switch to; coordinate with off-chain signers |
 | NEEDS A PLAN | Only the upgrade key is a single Ed25519 key | Move upgrades to a multisig that can adopt post-quantum signing, or plan to freeze the program |
 | LOW EXPOSURE | Nothing found in the bytecode | Re-scan after upgrades; check off-chain dependencies yourself |

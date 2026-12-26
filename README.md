@@ -38,8 +38,8 @@ deployed program depend on, and what breaks it?
 
 | Finding | What qready looks for | Threat |
 |---|---|---|
-| `QR-BN254` | `sol_alt_bn128_group_op` / `_compression` calls; pairing ops mark a Groth16-style verifier | classical, now |
-| `QR-POSEIDON-BN254` | `sol_poseidon` (BN254 field only) | classical, now (state must be recomputed) |
+| `QR-BN254` | `sol_alt_bn128_group_op` / `_compression` calls; pairing ops mark a Groth16-style verifier | classical (EF: treat as insecure now) |
+| `QR-POSEIDON-BN254` | `sol_poseidon` (BN254 field only) | classical (EF: treat as insecure now); state must be recomputed |
 | `QR-PRECOMPILE-*` | Ed25519 / secp256k1 / secp256r1 precompile ids in code or rodata, plus the Instructions sysvar | quantum |
 | `QR-SECP256K1-RECOVER` | `sol_secp256k1_recover` | quantum |
 | `QR-CURVE-OPS` | `sol_curve_*` arithmetic, with the curve resolved from the call argument (Ristretto, Edwards, BLS12-381, secp256r1) | quantum |
@@ -98,7 +98,7 @@ Scans of a few well-known mainnet programs, 11 December 2026 (full reports in [`
 
 | Program | Verdict | Main finding |
 |---|---|---|
-| Light Protocol system `SySTEM1e…` | EXPOSED NOW | BN254 pairing verifier (add, mul, pairing) + Poseidon over BN254 |
+| Light Protocol system `SySTEM1e…` | TREAT AS INSECURE (BN254) | BN254 pairing verifier (add, mul, pairing) + Poseidon over BN254 |
 | Wormhole core bridge `worm2ZoG…` | QUANTUM-EXPOSED | checks guardian signatures through the secp256k1 precompile |
 | Pyth receiver `rec5EKMG…` | QUANTUM-EXPOSED | `sol_secp256k1_recover` call |
 | Token-2022 `TokenzQd…` | QUANTUM-EXPOSED | Ristretto group operations (confidential transfers) |

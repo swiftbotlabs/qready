@@ -57,7 +57,7 @@ class ElfTests(unittest.TestCase):
         f = analyse_bytecode(prog)
         self.assertIn("QR-BN254", ids(f))
         self.assertIn("pairing", next(x for x in f if x.id == "QR-BN254").title)
-        self.assertEqual(verdict(f)["label"], "EXPOSED NOW")
+        self.assertEqual(verdict(f)["label"], "TREAT AS INSECURE (BN254)")
 
     def test_static_syscall_v3_secp256k1(self):
         elf = build(NOP + static_call("sol_secp256k1_recover") + EXIT, e_flags=3)
@@ -92,7 +92,7 @@ class ElfTests(unittest.TestCase):
         f = analyse_bytecode(parse(build(NOP + mov_r1(3) + b"\0" * 8 + EXIT, dyn_calls=[(16, "sol_alt_bn128_group_op")])))
         self.assertIn("QR-PRIVATE-STATE", ids(f))
         self.assertEqual(next(x for x in f if x.id == "QR-PRIVATE-STATE").severity, "info")
-        self.assertEqual(verdict(f)["label"], "EXPOSED NOW")
+        self.assertEqual(verdict(f)["label"], "TREAT AS INSECURE (BN254)")
         f = analyse_bytecode(parse(build(mov_r1(1) + static_call("sol_curve_group_op") + EXIT, e_flags=3)))
         self.assertIn("QR-PRIVATE-STATE", ids(f))
         self.assertEqual(verdict(f)["label"], "QUANTUM-EXPOSED")
@@ -172,7 +172,7 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(got["SRC-SECP256K1"]["severity"], "info")  # dev-dependency only
         self.assertEqual(len(got["SRC-PRECOMPILE"]["evidence"]), 1)  # the comment line is skipped
         self.assertTrue(got["SRC-PRECOMPILE"]["evidence"][0].startswith("programs/vault/src/lib.rs:3"))
-        self.assertEqual(rep["verdict"]["label"], "EXPOSED NOW")
+        self.assertEqual(rep["verdict"]["label"], "TREAT AS INSECURE (BN254)")
         s = sarif(rep)
         locs = [r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"] for r in s["runs"][0]["results"]
                 if "physicalLocation" in r["locations"][0]]
@@ -183,7 +183,7 @@ class ReportTests(unittest.TestCase):
     def test_renderers(self):
         text_ = NOP + mov_r1(3) + b"\0" * 8 + EXIT
         rep = scan_elf_bytes(build(text_, dyn_calls=[(16, "sol_alt_bn128_group_op")]), "fixture.so")
-        self.assertIn("EXPOSED NOW", text(rep, color=False))
+        self.assertIn("TREAT AS INSECURE (BN254)", text(rep, color=False))
         md = markdown(rep)
         self.assertIn("## HIGH: Uses the BN254", md)
         self.assertIn("bn254-to-bls12-381", md)

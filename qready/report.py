@@ -6,7 +6,7 @@ import sys
 import textwrap
 
 SEV_COLOR = {"critical": "1;37;41", "high": "1;31", "medium": "1;33", "low": "36", "info": "2", "ok": "32"}
-VERDICT_COLOR = {"EXPOSED NOW": "1;37;41", "QUANTUM-EXPOSED": "1;31", "NEEDS A PLAN": "1;33",
+VERDICT_COLOR = {"TREAT AS INSECURE (BN254)": "1;37;41", "QUANTUM-EXPOSED": "1;31", "NEEDS A PLAN": "1;33",
                  "LOW EXPOSURE": "1;32"}
 
 
