@@ -1,0 +1,147 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:31:59Z",
+  "target": "atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "GsmAiJu25Q5W3P75VFExhwGvPwQJQwRs7vgtVReYn1ui",
+    "last_deploy_slot": 424325841,
+    "elf_bytes": 500000,
+    "elf_sha256": "d3bef91460796f27ad11b2199e2b8e9c36fce63542143222e2730fccb577f0b4",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_create_program_address",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 447,
+    "security_txt": null,
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264270,
+      "last_deploy_slot": 424325841,
+      "fetched_at": "2026-12-26T16:31:59Z",
+      "elf_sha256": "d3bef91460796f27ad11b2199e2b8e9c36fce63542143222e2730fccb577f0b4"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-PRECOMPILE-ED25519",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
+        "evidence": [
+          "Ed25519 program id Ed25519SigVerify111111111111111111111111111 found as raw bytes at file offset 0x61400",
+          "Instructions sysvar id found as raw bytes at file offset 0x613e0 (instruction introspection)"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "This program reads the transaction's instructions to accept a signature checked by the Ed25519 signature-verify precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Plan a second, post-quantum signature check this program can switch to: Falcon-512 verification on Solana (Anza prototype), or a hash-based scheme (Winternitz 0.2+, cheaper with the Keccak-p1600 syscall). Keep the signer set's key rotation upgradeable.",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          },
+          {
+            "text": "SIMD-0579: Keccak-p1600 syscall (cheaper hash-based signatures)",
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

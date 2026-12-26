@@ -1,0 +1,180 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:31:58Z",
+  "target": "offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf",
+    "authority_kind": "program-derived address",
+    "programdata": "CQXcbRShpZz2eLqLLr5ShBc4Cw9VdQRSchFTcF7JBv3y",
+    "last_deploy_slot": 424444714,
+    "elf_bytes": 1572864,
+    "elf_sha256": "8f7a596846e557e8a354d616d32667216799bb081e06e63d7821b8b942f10999",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_get_return_data",
+      "sol_invoke_signed_rust",
+      "sol_keccak256",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memmove_",
+      "sol_memset_",
+      "sol_secp256k1_recover",
+      "sol_set_return_data",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 769,
+    "security_txt": null,
+    "reachability": {
+      "0xa0fd8": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264256,
+      "last_deploy_slot": 424444714,
+      "fetched_at": "2026-12-26T16:31:58Z",
+      "elf_sha256": "8f7a596846e557e8a354d616d32667216799bb081e06e63d7821b8b942f10999"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 2,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-SECP256K1-RECOVER",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm, read at slot 486264256 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "dependency": {
+        "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+        "evidence": [
+          "sol_secp256k1_recover call at file offset 0xa0fd8 (relocation) \u2014 reached from the program's entrypoint (a path of direct calls exists)"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from Ethereum keys, bridge guardians or oracles. The evidence line says whether this call site is reachable from the program's entrypoint.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "The signer set must move to a post-quantum scheme off-chain as well; on Solana, verify Falcon-512 or a hash-based signature instead. Coordinate with the bridge or oracle that signs these messages.",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-INTROSPECTION",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Reads other instructions in the transaction (instruction introspection)",
+      "confidence": "low",
+      "category": "bytecode",
+      "source": "deployed bytecode of offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm, read at slot 486264256 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "dependency": {
+        "what": "Reads other instructions in the transaction (instruction introspection)",
+        "evidence": [
+          "Instructions sysvar id found as raw bytes at file offset 0xbf530"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Introspection is how Solana programs usually check a signature-verify precompile or a native proof program in the same transaction. No precompile id was found in the bytecode, so this may be harmless (for example flash-loan or CPI guards). Review what it checks.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Review which instructions are inspected; if a signature or proof program is checked, list its scheme in your migration plan.",
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm, read at slot 486264256 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: GoFoFfEDgALWRTw5dSY3VZQSwbFpvBEhDv1sFAWzYpbf (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256, sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm, read at slot 486264256 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_keccak256, sol_sha256",
+        "evidence": [
+          "sol_keccak256 used",
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:02Z",
+  "target": "SVSPxpvHdN29nkVg9rPapPNDddN5DipNLRUFhyjFThE",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+    "authority_kind": "program-derived address",
+    "programdata": "CnA41uYcs8X64x4PAhoPooN1yo1vabvbb64eJe9H8SZJ",
+    "last_deploy_slot": 462954258,
+    "elf_bytes": 254256,
+    "elf_sha256": "61e54dbb8071125877c44a3287c82477fbfa6c64a6df069ce2919e91f563fe28",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_get_rent_sysvar",
+      "sol_get_return_data",
+      "sol_get_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_panic_",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 78,
+    "security_txt": {
+      "name": "SPL Single-Validator Stake Pool",
+      "project_url": "https://www.solana-program.com/docs/single-pool",
+      "contacts": "link:https://github.com/solana-program/single-pool/security/advisories/new,email:security@anza.xyz,discord:https://discord.gg/solana",
+      "policy": "https://github.com/solana-program/single-pool/blob/main/SECURITY.md",
+      "preferred_languages": "en",
+      "source_code": "https://github.com/solana-program/single-pool/tree/main/program",
+      "source_release": "program@v6.0.1",
+      "auditors": "https://www.solana-program.com/docs/single-pool#security-audits"
+    },
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264328,
+      "last_deploy_slot": 462954258,
+      "fetched_at": "2026-12-26T16:32:02Z",
+      "elf_sha256": "61e54dbb8071125877c44a3287c82477fbfa6c64a6df069ce2919e91f563fe28"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "not_confirmed": [
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it."
+  ],
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of SVSPxpvHdN29nkVg9rPapPNDddN5DipNLRUFhyjFThE, read at slot 486264328 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    }
+  ]
+}

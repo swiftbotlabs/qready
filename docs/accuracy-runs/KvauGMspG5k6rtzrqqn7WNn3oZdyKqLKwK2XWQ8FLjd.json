@@ -1,0 +1,148 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:01Z",
+  "target": "KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
+    "authority_kind": "program-derived address",
+    "programdata": "GeZ7nkkcbJ6VVV1XVFbmFnLCY3F1LPBGk6cufDZvrbGn",
+    "last_deploy_slot": 461660004,
+    "elf_bytes": 10485715,
+    "elf_sha256": "d5ed71c233c5886a469ca729c427b67a6ff9a1d4f6c60e384ba2eb68347757c4",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 1222,
+    "security_txt": {
+      "name": "Kamino Lending Vault",
+      "project_url": "https://kamino.finance/",
+      "contacts": "email:security@kamino.finance",
+      "policy": "https://github.com/Kamino-Finance/audits/blob/master/docs/SECURITY.md",
+      "preferred_languages": "en",
+      "auditors": "OtterSec, Offside Labs, Certora, Sec3"
+    },
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264298,
+      "last_deploy_slot": 461660004,
+      "fetched_at": "2026-12-26T16:32:01Z",
+      "elf_sha256": "d5ed71c233c5886a469ca729c427b67a6ff9a1d4f6c60e384ba2eb68347757c4"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 2,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-INTROSPECTION",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Reads other instructions in the transaction (instruction introspection)",
+      "confidence": "low",
+      "category": "bytecode",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "dependency": {
+        "what": "Reads other instructions in the transaction (instruction introspection)",
+        "evidence": [
+          "Instructions sysvar id found as raw bytes at file offset 0xfb4f0"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Introspection is how Solana programs usually check a signature-verify precompile or a native proof program in the same transaction. No precompile id was found in the bytecode, so this may be harmless (for example flash-loan or CPI guards). Review what it checks.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Review which instructions are inspected; if a signature or proof program is checked, list its scheme in your migration plan.",
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

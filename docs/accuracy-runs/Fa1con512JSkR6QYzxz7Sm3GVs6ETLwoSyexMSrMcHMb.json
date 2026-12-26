@@ -1,0 +1,79 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:02Z",
+  "target": "Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "EPbSKYg6mqSbN9Q64fG2pdny8TJBuJRk86Zk9FuPeCWk",
+    "authority_kind": "program-derived address",
+    "programdata": "AAZASQ9V9jQkNpH7gxpr4n9nr1NZ9PNBekkCx5rrZ9JV",
+    "last_deploy_slot": 485405172,
+    "elf_bytes": 103848,
+    "elf_sha256": "8976241066e8474415c7547b0d0761735b5ab5a6f4642127f3da416ddcc7e684",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 2,
+    "security_txt": null,
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264351,
+      "last_deploy_slot": 485405172,
+      "fetched_at": "2026-12-26T16:32:02Z",
+      "elf_sha256": "8976241066e8474415c7547b0d0761735b5ab5a6f4642127f3da416ddcc7e684"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "not_confirmed": [
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it."
+  ],
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb, read at slot 486264351 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: EPbSKYg6mqSbN9Q64fG2pdny8TJBuJRk86Zk9FuPeCWk (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    }
+  ]
+}

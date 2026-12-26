@@ -1,0 +1,117 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:02Z",
+  "target": "iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "7j2FgCQqJKs89k8w8dFdXrkeu8TT1EPJwkz5zuRUj1uo",
+    "last_deploy_slot": 420510431,
+    "elf_bytes": 1538016,
+    "elf_sha256": "20e890cefe5d1e3a6a0bd2a9fded3d405c511e13a5d1af3d4b59d78438f70230",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_get_return_data",
+      "sol_invoke_signed_c",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memmove_",
+      "sol_memset_",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 201,
+    "security_txt": {
+      "name": "Orca Whirlpool program",
+      "project_url": "https://orca.so",
+      "contacts": "discord:https://discord.orca.so/,twitter:https://twitter.com/orca_so",
+      "policy": "https://immunefi.com/bounty/orca/",
+      "source_code": "https://github.com/orca-so/whirlpools"
+    },
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264322,
+      "last_deploy_slot": 420510431,
+      "fetched_at": "2026-12-26T16:32:02Z",
+      "elf_sha256": "20e890cefe5d1e3a6a0bd2a9fded3d405c511e13a5d1af3d4b59d78438f70230"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [],
+  "findings": [
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

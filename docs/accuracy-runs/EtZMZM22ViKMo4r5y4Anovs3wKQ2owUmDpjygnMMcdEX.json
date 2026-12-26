@@ -1,0 +1,81 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:02Z",
+  "target": "EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "DczG1ZQpuX4f4gjsX2rFbUzywkADJa8pSn4ZubTe6EJn",
+    "last_deploy_slot": 332193784,
+    "elf_bytes": 40344,
+    "elf_sha256": "8236cfe59f9ba74f13d20a7f124371e0a51484c2b84882e51892696f7293c290",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 15,
+    "security_txt": null,
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264348,
+      "last_deploy_slot": 332193784,
+      "fetched_at": "2026-12-26T16:32:02Z",
+      "elf_sha256": "8236cfe59f9ba74f13d20a7f124371e0a51484c2b84882e51892696f7293c290"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 0
+    }
+  },
+  "not_confirmed": [],
+  "findings": [
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX, read at slot 486264348 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:31:59Z",
+  "target": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "Dsjad1Bs9aoE6nH6sg8kdNX22XMvnGiKcRJeeeTGW7zJ",
+    "authority_kind": "program-derived address",
+    "programdata": "Ew1j4p6jU82qmLFLJe2SVp5ZKoNokMP6J1Bf5LaZ6GyE",
+    "last_deploy_slot": 479342698,
+    "elf_bytes": 479896,
+    "elf_sha256": "9ac4b88f76ce30e088ec2dfb3f2fcc449a7c88a730186a07640f471c838368ce",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 113,
+    "security_txt": {
+      "name": "MagicBlock Delegation Program",
+      "project_url": "https://magicblock.xyz",
+      "contacts": "email:dev@magicblock.gg,twitter:@magicblock",
+      "policy": "https://github.com/magicblock-labs/delegation-program/blob/master/LICENSE.md",
+      "preferred_languages": "en",
+      "source_code": "https://github.com/magicblock-labs/delegation-program"
+    },
+    "reachability": {
+      "0x12e78": "direct",
+      "0x2cd58": "direct",
+      "0x31350": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264278,
+      "last_deploy_slot": 479342698,
+      "fetched_at": "2026-12-26T16:31:59Z",
+      "elf_sha256": "9ac4b88f76ce30e088ec2dfb3f2fcc449a7c88a730186a07640f471c838368ce"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 2,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it."
+  ],
+  "findings": [
+    {
+      "id": "QR-CURVE-CHECK",
+      "severity": "info",
+      "threat": "not affected",
+      "title": "Only validates Curve25519 points (no curve arithmetic)",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh, read at slot 486264278 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Only validates Curve25519 points (no curve arithmetic)",
+        "evidence": [
+          "sol_curve_validate_point call at file offset 0x12e78 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "sol_curve_validate_point call at file offset 0x2cd58 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "sol_curve_validate_point call at file offset 0x31350 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "curves resolved from the call arguments: Curve25519 Edwards"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "sol_curve_validate_point only tells whether 32 bytes are a valid curve point, which programs often use to tell a wallet key from a program-derived address. No signature, secret or proof rests on this call, so a quantum computer gains nothing from it.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    },
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh, read at slot 486264278 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: Dsjad1Bs9aoE6nH6sg8kdNX22XMvnGiKcRJeeeTGW7zJ (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh, read at slot 486264278 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

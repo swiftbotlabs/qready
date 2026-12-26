@@ -1,0 +1,270 @@
+{
+  "set_size": 26,
+  "tally": {
+    "BN254": {
+      "hit": 1,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 25
+    },
+    "Poseidon": {
+      "hit": 1,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 25
+    },
+    "secp256k1-precompile": {
+      "hit": 1,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 25
+    },
+    "secp256k1-recover": {
+      "hit": 4,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 22
+    },
+    "Ed25519-precompile": {
+      "hit": 2,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 24
+    },
+    "curve-ops": {
+      "hit": 2,
+      "miss": 0,
+      "false_alarm": 0,
+      "true_neg": 23
+    }
+  },
+  "grand_total": {
+    "hit": 11,
+    "miss": 0,
+    "false_alarm": 0
+  },
+  "misses": [],
+  "false_alarms": [],
+  "unresolved": [],
+  "per_program": {
+    "9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD": {
+      "fired": [
+        "QR-BN254",
+        "QR-POSEIDON-BN254",
+        "QR-PRIVATE-STATE",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "TREAT AS INSECURE (BN254)",
+      "curve_id": null
+    },
+    "XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm": {
+      "fired": [
+        "QR-PRECOMPILE-SECP256K1",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz": {
+      "fired": [
+        "QR-SECP256K1-RECOVER",
+        "QR-UPGRADE-KEY",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm": {
+      "fired": [
+        "QR-SECP256K1-RECOVER",
+        "QR-INTROSPECTION",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs": {
+      "fired": [
+        "QR-SECP256K1-RECOVER",
+        "QR-UPGRADE-KEY",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at": {
+      "fired": [
+        "QR-SECP256K1-RECOVER",
+        "QR-IMMUTABLE",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC": {
+      "fired": [
+        "QR-PRECOMPILE-ED25519",
+        "QR-IMMUTABLE",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe": {
+      "fired": [
+        "QR-PRECOMPILE-ED25519",
+        "QR-UPGRADE-KEY",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": null
+    },
+    "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh": {
+      "fired": [
+        "QR-CURVE-CHECK",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": "QR-CURVE-CHECK"
+    },
+    "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz": {
+      "fired": [
+        "QR-CURVE-OPS",
+        "QR-PRIVATE-STATE",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": "QR-CURVE-OPS"
+    },
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA": {
+      "fired": [
+        "QR-IMMUTABLE"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb": {
+      "fired": [
+        "QR-CURVE-OPS",
+        "QR-INTROSPECTION",
+        "QR-PRIVATE-STATE",
+        "QR-UPGRADE-PDA"
+      ],
+      "verdict": "QUANTUM-EXPOSED",
+      "curve_id": "QR-CURVE-OPS"
+    },
+    "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf": {
+      "fired": [
+        "QR-IMMUTABLE",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD": {
+      "fired": [
+        "QR-INTROSPECTION",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd": {
+      "fired": [
+        "QR-INTROSPECTION",
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY": {
+      "fired": [
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo": {
+      "fired": [
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "HNarfxC3kYMMhFkxUFeYb8wHVdPzY5t9pupqW5fL2meM": {
+      "fired": [
+        "QR-UPGRADE-PDA",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN": {
+      "fired": [
+        "QR-IMMUTABLE",
+        "QR-HASHES"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "SVSPxpvHdN29nkVg9rPapPNDddN5DipNLRUFhyjFThE": {
+      "fired": [
+        "QR-UPGRADE-PDA"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "Config1111111111111111111111111111111111111": {
+      "fired": [
+        "QR-IMMUTABLE"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "Feature111111111111111111111111111111111111": {
+      "fired": [
+        "QR-IMMUTABLE"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "AddressLookupTab1e1111111111111111111111111": {
+      "fired": [
+        "QR-IMMUTABLE"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ": {
+      "fired": [
+        "QR-INTROSPECTION",
+        "QR-UPGRADE-PDA"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX": {
+      "fired": [
+        "QR-IMMUTABLE"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    },
+    "Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb": {
+      "fired": [
+        "QR-UPGRADE-PDA"
+      ],
+      "verdict": "LOW EXPOSURE",
+      "curve_id": null
+    }
+  }
+}

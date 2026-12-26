@@ -1,0 +1,142 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:31:59Z",
+  "target": "EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "8hpLFKZpCBAmQsJqnLNeJsECxAhfvymxaiHoc81DL44p",
+    "last_deploy_slot": 332196630,
+    "elf_bytes": 97320,
+    "elf_sha256": "6b1e2db28fd49e2111ff2af33dd24d9580b454e2771007754f6e29decb798226",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_create_program_address",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_keccak256",
+      "sol_log_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_secp256k1_recover"
+    ],
+    "syscall_call_sites": 46,
+    "security_txt": null,
+    "reachability": {
+      "0x75c0": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264267,
+      "last_deploy_slot": 332196630,
+      "fetched_at": "2026-12-26T16:31:59Z",
+      "elf_sha256": "6b1e2db28fd49e2111ff2af33dd24d9580b454e2771007754f6e29decb798226"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-SECP256K1-RECOVER",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+        "evidence": [
+          "sol_secp256k1_recover call at file offset 0x75c0 (relocation) \u2014 reached from the program's entrypoint (a path of direct calls exists)"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from Ethereum keys, bridge guardians or oracles. The evidence line says whether this call site is reachable from the program's entrypoint.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "The signer set must move to a post-quantum scheme off-chain as well; on Solana, verify Falcon-512 or a hash-based signature instead. Coordinate with the bridge or oracle that signs these messages.",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_keccak256",
+        "evidence": [
+          "sol_keccak256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

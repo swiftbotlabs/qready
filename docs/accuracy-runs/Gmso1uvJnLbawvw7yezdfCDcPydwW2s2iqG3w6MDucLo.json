@@ -1,0 +1,108 @@
+{
+  "tool": "qready",
+  "version": "0.2.0",
+  "scanned_at": "2026-12-26T16:32:01Z",
+  "target": "Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "6qp7veALWas5rxXJRQXUEbffRtDyhB8koxenBpS51SrA",
+    "authority_kind": "program-derived address",
+    "programdata": "CSp2sB68THdrJP6N7Au4Y5u89VJ1E1ebaqZ2soHhQvav",
+    "last_deploy_slot": 485307311,
+    "elf_bytes": 4087288,
+    "elf_sha256": "e8ce6b0647fb2459056b2ddb0dc12a4d4ed719eb45029f97170b0d6b752788e3",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 373,
+    "security_txt": {
+      "name": "GMX-Solana Store Program",
+      "project_url": "https://gmxsol.io",
+      "contacts": "email:security@gmxsol.io,email:admin@zenith.security,link:https://discord.gg/gmxsol",
+      "policy": "https://github.com/gmsol-labs/gmx-solana/blob/main/SECURITY.md",
+      "preferred_languages": "en",
+      "source_code": "https://github.com/gmsol-labs/gmx-solana",
+      "auditors": "Zenith,Sherlock"
+    },
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 486264312,
+      "last_deploy_slot": 485307311,
+      "fetched_at": "2026-12-26T16:32:01Z",
+      "elf_sha256": "e8ce6b0647fb2459056b2ddb0dc12a4d4ed719eb45029f97170b0d6b752788e3"
+    }
+  },
+  "verdict": {
+    "label": "LOW EXPOSURE",
+    "text": "No quantum-breakable cryptography found in the bytecode.",
+    "worst": 4,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it."
+  ],
+  "findings": [
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo, read at slot 486264312 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: 6qp7veALWas5rxXJRQXUEbffRtDyhB8koxenBpS51SrA (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      }
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo, read at slot 486264312 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      }
+    }
+  ]
+}

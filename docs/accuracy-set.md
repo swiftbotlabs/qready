@@ -1,5 +1,8 @@
 # qready accuracy — FROZEN program set (committed BEFORE any scan; 2026-12-26)
 
+> Correction, added with the results: `token` and `klend` were seen before as well (scanned on 11 December, and on the
+> sample list). Four of the 26 are seen-before, not two. The list below is unchanged. See `accuracy.md`.
+
 Chosen by the written rule, from the 48 build-matched programs, using the source-based ground truth in
 `accuracy-ground-truth.md`. **Frozen before scanning** so nothing is cherry-picked by qready's output. Scan each
 program's deployed bytecode and compare to the labels below; tally counts per detector; publish every miss and
