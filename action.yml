@@ -40,7 +40,15 @@ runs:
       run: pip install "$GITHUB_ACTION_PATH"
     - name: Run qready
       shell: bash
+      # Inputs go through the environment, never into the script text, so a hostile value stays a plain argument.
+      env:
+        QREADY_IN_TARGET: ${{ inputs.target }}
+        QREADY_IN_OUTPUT: ${{ inputs.output }}
+        QREADY_IN_FAIL_ON: ${{ inputs.fail-on }}
+        QREADY_IN_RPC: ${{ inputs.rpc }}
       run: |
-        args=(scan "${{ inputs.target }}" -o "${{ inputs.output }}" --fail-on "${{ inputs.fail-on }}")
-        if [ -n "${{ inputs.rpc }}" ]; then args+=(--rpc "${{ inputs.rpc }}"); fi
+        args=(scan "$QREADY_IN_TARGET" -o "$QREADY_IN_OUTPUT")
+        # "none" is a word of this action only: the command itself never fails the build without --fail-on.
+        if [ "$QREADY_IN_FAIL_ON" != "none" ]; then args+=(--fail-on "$QREADY_IN_FAIL_ON"); fi
+        if [ -n "$QREADY_IN_RPC" ]; then args+=(--rpc "$QREADY_IN_RPC"); fi
         qready "${args[@]}"
