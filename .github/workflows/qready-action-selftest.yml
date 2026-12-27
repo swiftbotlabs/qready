@@ -1,0 +1,19 @@
+name: qready-action-selftest
+on:
+  push:
+    paths: ["action.yml", "qready/**", ".github/workflows/qready-action-selftest.yml"]
+  workflow_dispatch:
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run qready on its own source (proves the action loads and runs)
+        uses: ./
+        with:
+          target: "."
+          fail-on: "none"
+          output: "qready.sarif"
+      - name: Show SARIF head
+        shell: bash
+        run: head -c 400 qready.sarif

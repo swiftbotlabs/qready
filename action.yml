@@ -1,0 +1,46 @@
+name: "qready"
+description: "Scan a Solana program or repository for quantum-breakable and BN254 cryptography dependencies; write SARIF and fail the build on risky findings."
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  target:
+    description: "What to scan: a program ID, a local .so, a source directory, or a public repo URL."
+    required: false
+    default: "."
+  fail-on:
+    description: "Lowest severity that fails the build: critical, high, medium, low, or none."
+    required: false
+    default: "high"
+  output:
+    description: "Report path. The extension picks the format: .sarif, .json or .md."
+    required: false
+    default: "qready.sarif"
+  rpc:
+    description: "Solana RPC URL (optional; defaults to the public mainnet endpoint)."
+    required: false
+    default: ""
+  python-version:
+    description: "Python to set up for the scan."
+    required: false
+    default: "3.12"
+outputs:
+  report:
+    description: "Path to the report file that was written."
+    value: ${{ inputs.output }}
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install qready
+      shell: bash
+      run: pip install "$GITHUB_ACTION_PATH"
+    - name: Run qready
+      shell: bash
+      run: |
+        args=(scan "${{ inputs.target }}" -o "${{ inputs.output }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.rpc }}" ]; then args+=(--rpc "${{ inputs.rpc }}"); fi
+        qready "${args[@]}"

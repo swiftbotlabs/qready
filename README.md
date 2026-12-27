@@ -105,6 +105,21 @@ Reachability runs automatically; each curve/secp256k1 finding's evidence says wh
 
 ### In CI (GitHub Actions)
 
+Use the packaged action:
+
+```yaml
+- uses: swiftbotlabs/qready@v0.2.0
+  with:
+    target: .            # a program id, a .so, a repo path, or a URL
+    fail-on: high        # critical | high | medium | low | none
+    output: qready.sarif
+- uses: github/codeql-action/upload-sarif@v3
+  if: always()
+  with: { sarif_file: qready.sarif }
+```
+
+Or run the steps yourself:
+
 ```yaml
 - uses: actions/setup-python@v5
   with: { python-version: "3.12" }
