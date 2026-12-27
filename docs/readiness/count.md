@@ -8,7 +8,7 @@ dollar figure. Anyone can rebuild the exact set from the dated snapshot and the 
 ## Headline
 
 **41 of the 100 most-used Solana programs can be upgraded with a single Ed25519 key — a signature a large quantum
-computer could forge, letting the holder replace the program's code.** Nothing can be done today; this is the end-2027
+computer could forge, letting the holder replace the program's code.** Nobody can do this today; this is the end-2027
 risk Solana's post-quantum plan is for.
 
 ## How a program's code can be changed (every program in one group; they add to 100)
@@ -25,13 +25,17 @@ So only **4** of the 91 readable programs are out of reach of the upgrade-key ri
 
 ## Breakable cryptography in a program's own code (a separate axis)
 
-**8** of the readable programs verify a signature or run a curve operation a quantum computer would break in their own
-logic — secp256k1 recovery (3), curve/Ristretto operations (2), and Ed25519 / secp256r1 / secp256k1
-precompiles. Of these 8, two are also in the single-key group and six in the multisig group. A further 11 programs only
-**validate** a curve point (a lighter signal) and are not in the 8 above.
+**7** of the readable programs verify a signature or run a curve operation a quantum computer would break in their own
+logic — secp256k1 recovery (3), curve/Ristretto operations (2), and the Ed25519 (1) and secp256r1 (1) signature
+precompiles. Of these 7, two are also in the single-key group and five in the multisig group. A further 11 programs only
+**validate** a curve point (a lighter signal) and are not in the 7 above.
 
-Counting a program once if it is in **either sharp category** — single-key upgrade or own-code crypto — **47** of the 91
-readable qualify (41 + 8 − 2 overlap). The 46 multisig programs rest on Ed25519 keys too, so the number touched by the
+One more program carried three precompile ids, but inside a program-id **allow-list table**, not as a signature check:
+qready reports that as "listed, use not confirmed" and does not count it. It was a false alarm we found and fixed — see
+the note in [`accuracy.md`](accuracy.md).
+
+Counting a program once if it is in **either sharp category** — single-key upgrade or own-code crypto — **46** of the 91
+readable qualify (41 + 7 − 2 overlap). The 46 multisig programs rest on Ed25519 keys too, so the number touched by the
 upgrade-key risk in some form is 87; only the 4 immutable are out of reach.
 
 ## No BN254 in this set
@@ -59,6 +63,6 @@ category, would surface BN254.
   against it. ProgramWatch's live API samples a rolling 24-hour window and cannot be re-queried for a past date, so
   reproduce from the committed snapshot, not the live endpoint.
 
-Each program's page (exact evidence, what it does not mean, and how to tell us a finding is wrong) is checked by hand
-against the bytecode before it is published. Pages for flagged programs stay unlisted until that program's team has had
-at least seven days' notice.
+Each program's page names its evidence and how to tell us a finding is wrong. Where a page says a finding was checked by
+hand against the bytecode, that was done for that page. Earlier automatic reports on about 20 of these programs have been
+public since December; for the rest, a flagged program's team is given notice before its page is published.
