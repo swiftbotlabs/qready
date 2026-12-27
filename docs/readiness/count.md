@@ -32,7 +32,7 @@ precompiles. Of these 7, two are also in the single-key group and five in the mu
 
 One more program carried three precompile ids, but inside a program-id **allow-list table**, not as a signature check:
 qready reports that as "listed, use not confirmed" and does not count it. It was a false alarm we found and fixed — see
-the note in [`accuracy.md`](accuracy.md).
+the note in [`accuracy.md`](../accuracy.md).
 
 Counting a program once if it is in **either sharp category** — single-key upgrade or own-code crypto — **46** of the 91
 readable qualify (41 + 7 − 2 overlap). The 46 multisig programs rest on Ed25519 keys too, so the number touched by the
@@ -43,7 +43,7 @@ upgrade-key risk in some form is 87; only the 4 immutable are out of reach.
 BN254 — the curve the Ethereum Foundation flagged as insecure **today** — powers zero-knowledge verifiers (private
 transfers, proofs, compression). Those are high-value but **low-invocation**, so none appears in a ranking by 24-hour
 invocation count. qready does flag them on a direct scan: Light Protocol's system program reads "treat as insecure (BN254)" — its
-report is in this repo's [`examples/`](../../examples) and in [`accuracy.md`](accuracy.md). An invocation ranking surfaces the **upgrade-key** exposure; a ranking by value secured, or by ZK/compression
+report is in this repo's [`examples/`](../../examples) and in [`accuracy.md`](../accuracy.md). An invocation ranking surfaces the **upgrade-key** exposure; a ranking by value secured, or by ZK/compression
 category, would surface BN254.
 
 ## Limits — read before using the number
@@ -63,6 +63,7 @@ category, would surface BN254.
   against it. ProgramWatch's live API samples a rolling 24-hour window and cannot be re-queried for a past date, so
   reproduce from the committed snapshot, not the live endpoint.
 
-Each program's page names its evidence and how to tell us a finding is wrong. Where a page says a finding was checked by
-hand against the bytecode, that was done for that page. Earlier automatic reports on about 20 of these programs have been
-public since December; for the rest, a flagged program's team is given notice before its page is published.
+Only the total, the method and the list of 100 are published here; per-program pages are held and follow after a
+flagged program's team has had notice (where a page later says a finding was hand-checked against the bytecode, that
+was done for that page). Earlier automatic reports on **39 of the 100** programs, 20 of them flagged, have been public
+in the older `readiness/2026-12-11` and `readiness/2026-12-23` folders since December.

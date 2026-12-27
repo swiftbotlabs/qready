@@ -31,8 +31,9 @@ PRECOMPILES = {
 
 # Well-known program ids used as anchors to recognise a program-id lookup table (an allow-list) in read-only
 # data. A precompile id sitting in a LARGE table of these is a data entry, not a signature check. The threshold
-# is deliberately high so it catches only a clear lookup table (Polaris: 11) and never a real verifier that
-# merely has a few ids nearby (atomiq: 5 known ids, a real Ed25519 check).
+# is deliberately high so it catches only a clear lookup table (Polaris: 10 known neighbors per id) and never a real verifier
+# that merely has a few ids nearby (atomiq: 4 known neighbors, a real Ed25519 check). Counts known ids at 32-byte-
+# aligned offsets within a +/-40-slot window (not necessarily a single contiguous run).
 _KNOWN_IDS = [parse_pubkey(x) for x in (
     "11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111",
     "AddressLookupTab1e1111111111111111111111111", "BPFLoaderUpgradeab1e11111111111111111111111",

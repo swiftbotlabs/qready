@@ -23,7 +23,7 @@ mainnet programs** and found one false alarm of a kind the set did not contain: 
 signature-precompile program ids in its bytecode — but as entries of a 24-entry program-id **allow-list table**, not as
 a signature check. qready reported "verifies signatures"; it should not have.
 
-We fixed the rule: a precompile id inside a **large** program-id lookup table (8 or more known ids in an aligned run)
+We fixed the rule: a precompile id inside a **large** program-id lookup table (8 or more known program ids at 32-byte-aligned offsets nearby)
 is now reported as **"listed, use not confirmed"**, not as a signature check, with a test built from the Polaris case.
 **We changed the rule after this measurement and re-ran this frozen set: the result is unchanged — 11 hits, 0 misses,
 0 false alarms.** The real precompile checks in the set (ondo, atomiq, redpacket) were kept; the guard only suppresses a
