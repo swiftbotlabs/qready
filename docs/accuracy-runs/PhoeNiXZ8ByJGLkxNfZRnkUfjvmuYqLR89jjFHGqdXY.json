@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-27T12:28:46Z",
+  "scanned_at": "2026-12-27T14:39:04Z",
   "target": "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY",
   "kind": "program",
   "meta": {
@@ -46,7 +46,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264305,
       "last_deploy_slot": 231433470,
-      "fetched_at": "2026-12-27T12:28:46Z",
+      "fetched_at": "2026-12-27T14:39:04Z",
       "elf_sha256": "e3d76e5f479989823847fd77b4f96a9c8ce4255dafefcacf920a99643e15420f"
     }
   },
@@ -74,7 +74,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY, read at slot 486264305 via getAccountInfo (2026-12-27T12:28:46Z)",
+      "source": "deployed bytecode of PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY, read at slot 486264305 via getAccountInfo (2026-12-27T14:39:04Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
@@ -104,7 +104,7 @@
       "title": "Hash syscalls: sol_keccak256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY, read at slot 486264305 via getAccountInfo (2026-12-27T12:28:46Z)",
+      "source": "deployed bytecode of PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY, read at slot 486264305 via getAccountInfo (2026-12-27T14:39:04Z)",
       "dependency": {
         "what": "Hash syscalls: sol_keccak256",
         "evidence": [

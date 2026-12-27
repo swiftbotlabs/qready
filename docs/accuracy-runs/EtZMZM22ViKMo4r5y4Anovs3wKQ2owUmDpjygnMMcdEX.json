@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-27T12:28:48Z",
+  "scanned_at": "2026-12-27T14:39:05Z",
   "target": "EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX",
   "kind": "program",
   "meta": {
@@ -31,7 +31,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264348,
       "last_deploy_slot": 332193784,
-      "fetched_at": "2026-12-27T12:28:48Z",
+      "fetched_at": "2026-12-27T14:39:05Z",
       "elf_sha256": "8236cfe59f9ba74f13d20a7f124371e0a51484c2b84882e51892696f7293c290"
     }
   },
@@ -57,7 +57,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX, read at slot 486264348 via getAccountInfo (2026-12-27T12:28:48Z)",
+      "source": "deployed bytecode of EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX, read at slot 486264348 via getAccountInfo (2026-12-27T14:39:05Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [

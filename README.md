@@ -147,7 +147,7 @@ is that a reviewer can now see the dependency in seconds and follow the evidence
 
 **Measured accuracy.** We compared qready's crypto detectors with the public source of 26 programs, chosen and labelled
 before the scans of this measurement. On the 22 programs that qready had not seen before, it found all 11
-source-confirmed uses, with 0 misses and 0 false alarms. The other four only confirm negatives. It is a small set, not
+source-confirmed uses, with 0 misses and 0 false alarms. A later scan of 100 live mainnet programs did turn up one false alarm — a signature-precompile program id that was only an entry in an allow-list, not a real check — which we found ourselves and fixed with a guard and a test. The other four only confirm negatives. It is a small set, not
 a large benchmark. Method, labels with `file:line` evidence and every excluded case:
 [docs/accuracy.md](docs/accuracy.md).
 

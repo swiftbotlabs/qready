@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-27T12:28:48Z",
+  "scanned_at": "2026-12-27T14:39:05Z",
   "target": "HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ",
   "kind": "program",
   "meta": {
@@ -24,7 +24,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264342,
       "last_deploy_slot": 485044736,
-      "fetched_at": "2026-12-27T12:28:48Z",
+      "fetched_at": "2026-12-27T14:39:05Z",
       "elf_sha256": "abb1548ff4876e4a72231329b416a162046d23d547ded6160151147c426a79e0"
     }
   },
@@ -54,7 +54,7 @@
       "title": "Reads other instructions in the transaction (instruction introspection)",
       "confidence": "low",
       "category": "bytecode",
-      "source": "deployed bytecode of HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ, read at slot 486264342 via getAccountInfo (2026-12-27T12:28:48Z)",
+      "source": "deployed bytecode of HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ, read at slot 486264342 via getAccountInfo (2026-12-27T14:39:05Z)",
       "dependency": {
         "what": "Reads other instructions in the transaction (instruction introspection)",
         "evidence": [
@@ -80,7 +80,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ, read at slot 486264342 via getAccountInfo (2026-12-27T12:28:48Z)",
+      "source": "deployed bytecode of HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ, read at slot 486264342 via getAccountInfo (2026-12-27T14:39:05Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [

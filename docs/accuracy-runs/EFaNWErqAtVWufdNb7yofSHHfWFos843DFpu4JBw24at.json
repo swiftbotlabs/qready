@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-27T12:28:44Z",
+  "scanned_at": "2026-12-27T14:39:02Z",
   "target": "EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at",
   "kind": "program",
   "meta": {
@@ -37,7 +37,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264267,
       "last_deploy_slot": 332196630,
-      "fetched_at": "2026-12-27T12:28:44Z",
+      "fetched_at": "2026-12-27T14:39:02Z",
       "elf_sha256": "6b1e2db28fd49e2111ff2af33dd24d9580b454e2771007754f6e29decb798226"
     }
   },
@@ -67,7 +67,7 @@
       "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T12:28:44Z)",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
         "evidence": [
@@ -97,7 +97,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T12:28:44Z)",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [
@@ -124,7 +124,7 @@
       "title": "Hash syscalls: sol_keccak256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T12:28:44Z)",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 486264267 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Hash syscalls: sol_keccak256",
         "evidence": [
