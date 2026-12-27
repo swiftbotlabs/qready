@@ -28,6 +28,32 @@ PRECOMPILES = {
     "KeccakSecp256k11111111111111111111111111111": ("secp256k1", "the secp256k1 (Ethereum-style) signature precompile"),
     "Secp256r1SigVerify1111111111111111111111111": ("secp256r1", "the secp256r1 / P-256 (passkey) signature precompile"),
 }
+
+# Well-known program ids used as anchors to recognise a program-id lookup table (an allow-list) in read-only
+# data. A precompile id sitting in a LARGE table of these is a data entry, not a signature check. The threshold
+# is deliberately high so it catches only a clear lookup table (Polaris: 10 known neighbors per id) and never a real verifier
+# that merely has a few ids nearby (atomiq: 4 known neighbors, a real Ed25519 check). Counts known ids at 32-byte-
+# aligned offsets within a +/-40-slot window (not necessarily a single contiguous run).
+_KNOWN_IDS = [parse_pubkey(x) for x in (
+    "11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111",
+    "AddressLookupTab1e1111111111111111111111111", "BPFLoaderUpgradeab1e11111111111111111111111",
+    "Stake11111111111111111111111111111111111111", "Vote111111111111111111111111111111111111111",
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL", "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+    "Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo",
+    "Ed25519SigVerify111111111111111111111111111", "KeccakSecp256k11111111111111111111111111111",
+    "Secp256r1SigVerify1111111111111111111111111", "Sysvar1nstructions1111111111111111111111111",
+)]
+_KNOWN_SET = set(bytes(k) for k in _KNOWN_IDS)
+_IDTABLE_MIN = 8   # how many known ids, 32-byte-aligned near the entry, mark a lookup table
+
+def _in_large_id_table(raw, off, self_key):
+    n = 0
+    for k in range(-40, 41):
+        o = off + k * 32
+        if k != 0 and 0 <= o <= len(raw) - 32 and raw[o:o + 32] != self_key and raw[o:o + 32] in _KNOWN_SET:
+            n += 1
+    return n >= _IDTABLE_MIN
 INSTRUCTIONS_SYSVAR = "Sysvar1nstructions1111111111111111111111111"
 
 CURVE_IDS = {0: "Curve25519 Edwards", 1: "Curve25519 Ristretto", 4: "BLS12-381", 0x84: "BLS12-381",
@@ -154,8 +180,23 @@ def analyse_bytecode(prog, reach=None):
     has_ix_sysvar = prog.contains_key(parse_pubkey(INSTRUCTIONS_SYSVAR))
     sibling = calls("sol_get_processed_sibling_instruction")
     for pid, (scheme, label) in PRECOMPILES.items():
-        where = prog.contains_key(parse_pubkey(pid))
+        key = parse_pubkey(pid)
+        where = prog.contains_key(key)
         if not where:
+            continue
+        if where.startswith("raw bytes at file offset") and _in_large_id_table(prog.raw, int(where.rsplit("0x", 1)[1], 16), key):
+            # the id is one entry of a large program-id lookup table (an allow-list), not a signature check.
+            f.append(Finding(
+                "QR-IDLIST-" + scheme.upper(), "info", QUANTUM,
+                "The %s precompile id is present, but inside a program-id allow-list table, not as a signature check" % scheme,
+                ["%s program id %s found as %s, among a run of other well-known program ids" % (scheme, pid, where)],
+                "Finding a precompile's program id in a lookup table of program ids is not evidence that this program "
+                "verifies a signature with it, so qready does not count it as a confirmed signature dependency. But a "
+                "static read cannot rule the use out either: a program with a long allow-list could ALSO verify a "
+                "signature with this precompile. Treat this as LISTED, USE NOT CONFIRMED \u2014 not as clean. Confirm in "
+                "the code. (Found via the Polaris case, where three precompile ids sat in a 24-entry allow-list.)",
+                [("If this program does verify %s signatures, tell us and we will correct the page." % scheme, None)],
+                confidence="low"))
             continue
         ev = ["%s program id %s found as %s" % (scheme, pid, where)]
         if has_ix_sysvar:
@@ -391,6 +432,10 @@ def verdict(findings):
         text = "No breakable cryptography found in the code, but a quantum-breakable key controls upgrades."
     else:
         label = "LOW EXPOSURE"
-        text = "No quantum-breakable cryptography found in the bytecode."
+        if any(x.id.startswith("QR-IDLIST") for x in findings):
+            text = ("No confirmed quantum-breakable cryptography in the bytecode, but a signature-precompile id is "
+                    "present inside a program-id allow-list \u2014 listed, use not confirmed (see the finding below).")
+        else:
+            text = "No quantum-breakable cryptography found in the bytecode."
     return {"label": label, "text": text, "worst": worst,
             "counts": {s: sum(1 for x in findings if x.severity == s) for s in SEVERITY_ORDER}}

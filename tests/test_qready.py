@@ -76,6 +76,32 @@ class ElfTests(unittest.TestCase):
         self.assertEqual(x.confidence, "high")
         self.assertTrue(any("four 64-bit constants" in e for e in x.evidence))
 
+    def test_precompile_id_in_allow_list_is_not_a_sig_check(self):
+        # The Polaris false alarm: the Ed25519 precompile id is one entry of a program-id allow-list, not a
+        # signature check. qready must report it as a list entry (QR-IDLIST), not claim a sig verify.
+        # a large program-id lookup table (>= 8 known ids), the Ed25519 precompile id one entry of it
+        table = b"".join(parse_pubkey(x) for x in (
+            "11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111",
+            "AddressLookupTab1e1111111111111111111111111", "BPFLoaderUpgradeab1e11111111111111111111111",
+            "Ed25519SigVerify111111111111111111111111111",  # the precompile id, mid-table
+            "Stake11111111111111111111111111111111111111", "Vote111111111111111111111111111111111111111",
+            "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+            "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL", "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"))
+        f = analyse_bytecode(parse(build(EXIT, rodata=table + IX_SYSVAR)))
+        self.assertIn("QR-IDLIST-ED25519", ids(f))
+        self.assertNotIn("QR-PRECOMPILE-ED25519", ids(f))
+
+    def test_small_raw_list_still_fires_precompile(self):
+        # a SHORT raw list (4 other known ids, below the 8 threshold) is NOT a lookup table: the real
+        # precompile check must still fire. (The frozen accuracy set's atomiq is the live control.)
+        table = b"".join(parse_pubkey(x) for x in (
+            "11111111111111111111111111111111", "ComputeBudget111111111111111111111111111111",
+            "Ed25519SigVerify111111111111111111111111111",
+            "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"))
+        f = analyse_bytecode(parse(build(EXIT, rodata=table + IX_SYSVAR)))
+        self.assertIn("QR-PRECOMPILE-ED25519", ids(f))
+        self.assertNotIn("QR-IDLIST-ED25519", ids(f))
+
     def test_introspection_without_precompile_is_info(self):
         f = analyse_bytecode(parse(build(EXIT, rodata=IX_SYSVAR)))
         self.assertEqual({x.id: x.severity for x in f}, {"QR-INTROSPECTION": "info"})
