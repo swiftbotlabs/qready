@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:58Z",
+  "scanned_at": "2026-12-27T12:28:43Z",
   "target": "gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz",
   "kind": "program",
   "meta": {
@@ -42,7 +42,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264250,
       "last_deploy_slot": 414500148,
-      "fetched_at": "2026-12-26T16:31:58Z",
+      "fetched_at": "2026-12-27T12:28:43Z",
       "elf_sha256": "4e15f4c3683c0ba1c2b34a1ebb4831c19663457e29c2784c10df27d7d2aa3141"
     }
   },
@@ -72,7 +72,7 @@
       "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
         "evidence": [
@@ -102,7 +102,7 @@
       "title": "Upgrade authority is a single Ed25519 key",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Upgrade authority is a single Ed25519 key",
         "evidence": [
@@ -133,7 +133,7 @@
       "title": "Hash syscalls: sol_keccak256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz, read at slot 486264250 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Hash syscalls: sol_keccak256",
         "evidence": [

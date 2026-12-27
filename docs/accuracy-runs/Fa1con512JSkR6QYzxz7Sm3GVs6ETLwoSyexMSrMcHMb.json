@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:02Z",
+  "scanned_at": "2026-12-27T12:28:48Z",
   "target": "Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb",
   "kind": "program",
   "meta": {
@@ -24,7 +24,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264351,
       "last_deploy_slot": 485405172,
-      "fetched_at": "2026-12-26T16:32:02Z",
+      "fetched_at": "2026-12-27T12:28:48Z",
       "elf_sha256": "8976241066e8474415c7547b0d0761735b5ab5a6f4642127f3da416ddcc7e684"
     }
   },
@@ -52,7 +52,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb, read at slot 486264351 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "source": "deployed bytecode of Fa1con512JSkR6QYzxz7Sm3GVs6ETLwoSyexMSrMcHMb, read at slot 486264351 via getAccountInfo (2026-12-27T12:28:48Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [

@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:59Z",
+  "scanned_at": "2026-12-27T12:28:43Z",
   "target": "CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs",
   "kind": "program",
   "meta": {
@@ -39,7 +39,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264262,
       "last_deploy_slot": 421211920,
-      "fetched_at": "2026-12-26T16:31:59Z",
+      "fetched_at": "2026-12-27T12:28:43Z",
       "elf_sha256": "5b38110b2ed6c80cc31b54778faf91f95afd05df2d9ca0aac58aceb292d2fa11"
     }
   },
@@ -69,7 +69,7 @@
       "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
         "evidence": [
@@ -99,7 +99,7 @@
       "title": "Upgrade authority is a single Ed25519 key",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Upgrade authority is a single Ed25519 key",
         "evidence": [
@@ -130,7 +130,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs, read at slot 486264262 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

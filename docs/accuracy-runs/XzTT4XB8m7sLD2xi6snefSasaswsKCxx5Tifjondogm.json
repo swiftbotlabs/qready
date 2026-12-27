@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:58Z",
+  "scanned_at": "2026-12-27T12:28:43Z",
   "target": "XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm",
   "kind": "program",
   "meta": {
@@ -31,7 +31,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264246,
       "last_deploy_slot": 481617645,
-      "fetched_at": "2026-12-26T16:31:58Z",
+      "fetched_at": "2026-12-27T12:28:43Z",
       "elf_sha256": "d6225acc6a7ebe5eab5b0c444565e85d122be65ea53185bc01a2147149a8050d"
     }
   },
@@ -61,7 +61,7 @@
       "title": "Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Verifies secp256k1 signatures itself through the secp256k1 (Ethereum-style) signature precompile",
         "evidence": [
@@ -96,7 +96,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
@@ -126,7 +126,7 @@
       "title": "Hash syscalls: sol_keccak256, sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm, read at slot 486264246 via getAccountInfo (2026-12-27T12:28:43Z)",
       "dependency": {
         "what": "Hash syscalls: sol_keccak256, sol_sha256",
         "evidence": [

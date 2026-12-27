@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:58Z",
+  "scanned_at": "2026-12-27T12:28:42Z",
   "target": "9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD",
   "kind": "program",
   "meta": {
@@ -44,7 +44,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486263263,
       "last_deploy_slot": 427378345,
-      "fetched_at": "2026-12-26T16:31:58Z",
+      "fetched_at": "2026-12-27T12:28:42Z",
       "elf_sha256": "0ddf9b025742178bfc8d2e34aa4eab1bcfb6cef3f8d9602a074fc0523305ac9b"
     }
   },
@@ -75,7 +75,7 @@
       "title": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-27T12:28:42Z)",
       "dependency": {
         "what": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
         "evidence": [
@@ -112,7 +112,7 @@
       "title": "Hashes with Poseidon over the BN254 field",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-27T12:28:42Z)",
       "dependency": {
         "what": "Hashes with Poseidon over the BN254 field",
         "evidence": [
@@ -143,7 +143,7 @@
       "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
       "confidence": "medium",
       "category": "bytecode",
-      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-27T12:28:42Z)",
       "dependency": {
         "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
         "evidence": [
@@ -173,7 +173,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-27T12:28:42Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
@@ -203,7 +203,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-26T16:31:58Z)",
+      "source": "deployed bytecode of 9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD, read at slot 486263263 via getAccountInfo (2026-12-27T12:28:42Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

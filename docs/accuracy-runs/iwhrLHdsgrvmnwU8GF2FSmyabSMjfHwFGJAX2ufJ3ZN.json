@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:02Z",
+  "scanned_at": "2026-12-27T12:28:47Z",
   "target": "iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN",
   "kind": "program",
   "meta": {
@@ -46,7 +46,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264322,
       "last_deploy_slot": 420510431,
-      "fetched_at": "2026-12-26T16:32:02Z",
+      "fetched_at": "2026-12-27T12:28:47Z",
       "elf_sha256": "20e890cefe5d1e3a6a0bd2a9fded3d405c511e13a5d1af3d4b59d78438f70230"
     }
   },
@@ -72,7 +72,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-27T12:28:47Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [
@@ -99,7 +99,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "source": "deployed bytecode of iwhrLHdsgrvmnwU8GF2FSmyabSMjfHwFGJAX2ufJ3ZN, read at slot 486264322 via getAccountInfo (2026-12-27T12:28:47Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

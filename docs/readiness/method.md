@@ -34,5 +34,4 @@ assessed.
 - The headline number is a count, not a percentage, and carries no dollar figure.
 - secp256r1 is reported as "present / not present," not as a measured detector accuracy (that is in `accuracy.md`).
 
-The per-program results and the totals are in this folder once the scan has run. Pages for programs that are flagged
 The per-program results and the totals are in this folder once the scan has run. Earlier automatic reports on about 20 of these programs have been public since December; for the rest, a program that is flagged is given its team notice before its page is published.
