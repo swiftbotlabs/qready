@@ -14,8 +14,10 @@ looking at the results.
 
 ## Selection rule
 Scan **every** program in that snapshot — all 100, in rank order — and publish a result for each. Nothing is added or
-dropped by hand. This file and the snapshot are committed before the scan commit, so the git history shows the set was
-fixed first.
+dropped by hand. This file and the snapshot are committed before the scan results; because those commits are not public yet, the
+guarantee to rely on is **reproducibility** — anyone can rebuild the exact set from the dated snapshot and this rule and
+re-run the scan. The ranking is one 24-hour window of sampled invocations (including CPIs and bots), so programs that
+secure much value but are called rarely are not in the set.
 
 ## What a scan reads
 qready fetches each program's **deployed bytecode read-only** over RPC (`getAccountInfo` / the program's ProgramData
