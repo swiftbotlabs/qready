@@ -1,5 +1,12 @@
 # qready detector accuracy — measurement plan (pre-registered; draft until the list is committed)
 
+> **Working notes, kept as committed.** This plan was committed at `56d3e1c` **before any program in
+> [`accuracy.md`](accuracy.md) was scanned**, in the same commit as the frozen set (`accuracy-set.md`) and the
+> source-based labels (`accuracy-ground-truth.md`) — neither of which changed after scanning. The pre-scan candidate
+> guesses below (see "The 48 — detector-coverage assessment") are left here unedited, so the plan reads as it was filed
+> rather than tidied to match the outcome. Where a pre-scan guess here differs from what reading the source found, the
+> measured label in `accuracy.md` governs.
+
 Purpose: a credible accuracy number Kay would accept. The seven-program run (docs/accuracy.md) is only a
 **pilot** used to find bugs, NOT the published number. Its weaknesses, which this plan fixes: too few programs;
 several were used while qready was built; and ground truth from a program's *design* is not the same as its

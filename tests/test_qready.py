@@ -59,6 +59,32 @@ class ElfTests(unittest.TestCase):
         self.assertIn("pairing", next(x for x in f if x.id == "QR-BN254").title)
         self.assertEqual(verdict(f)["label"], "TREAT AS INSECURE (BN254)")
 
+    def test_bn254_advice_names_the_post_quantum_route(self):
+        # BLS12-381 is a pairing curve too — Shor breaks it. A quantum-readiness tool must not present it as THE cure:
+        # the BN254 advice has to name the post-quantum route (a hash-based proof system / STARK) alongside the
+        # classical BLS12-381 fix. (Caught in review of the STVN demo, Dec 2026.)
+        text = NOP + mov_r1(3) + b"\0" * 8 + EXIT
+        prog = parse(build(text, dyn_calls=[(16, "sol_alt_bn128_group_op")]))
+        bn = next(x for x in analyse_bytecode(prog) if x.id == "QR-BN254")
+        adv = " ".join(t for t, _ in bn.migration)
+        self.assertIn("BLS12-381", adv)                       # the classical fix is still named
+        self.assertIn("STARK", adv)                           # and the post-quantum route
+        self.assertIn("post-quantum", adv.lower())
+        self.assertIn("hash-based", adv.lower())
+
+    def test_no_finding_offers_bls12_381_as_the_quantum_cure(self):
+        # Invariant across the advice: wherever BLS12-381 is recommended (BN254, Poseidon), the same advice must also
+        # name a post-quantum route, so no reader takes a pairing-curve migration as the fix for quantum risk.
+        text = NOP + mov_r1(3) + b"\0" * 8 + EXIT
+        PQ = ("post-quantum", "hash-based", "stark", "falcon", "keccak", "sha-256")
+        for dyn in (["sol_alt_bn128_group_op"], ["sol_poseidon"]):
+            prog = parse(build(text, dyn_calls=[(16, d) for d in dyn]))
+            for fi in analyse_bytecode(prog):
+                adv = " ".join(t for t, _ in fi.migration).lower()
+                if "bls12-381" in adv:
+                    self.assertTrue(any(p in adv for p in PQ),
+                                    "%s recommends BLS12-381 with no post-quantum route: %r" % (fi.id, adv))
+
     def test_static_syscall_v3_secp256k1(self):
         elf = build(NOP + static_call("sol_secp256k1_recover") + EXIT, e_flags=3)
         prog = parse(elf)

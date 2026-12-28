@@ -156,8 +156,12 @@ def analyse_bytecode(prog, reach=None):
             "BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from "
             "the entrypoint (see the evidence).",
             [("Move the verifier and circuit to BLS12-381 (new trusted setup; proofs grow from 256 to 384 bytes). "
-              "BLS12-381 fixes the classical problem only: it is still breakable by a quantum computer.", None),
-             LINKS["bn254_examples"], LINKS["simd_bls"]]))
+              "This is the near-term CLASSICAL fix the EF's warning calls for — and only that: BLS12-381 is still "
+              "broken by a large quantum computer.", None),
+             ("For post-quantum security no pairing curve helps: BN254 and BLS12-381 alike fall to Shor. A quantum-safe "
+              "verifier needs a hash-based proof system (for example a STARK), whose security rests on the hash and not "
+              "on an elliptic curve. Plan BLS12-381 now for the classical risk and the hash-based move for the quantum one.", None),
+             LINKS["bn254_examples"], LINKS["anza_pq_path"], LINKS["simd_bls"]]))
 
     pos = calls("sol_poseidon")
     if pos or imported_only("sol_poseidon"):
@@ -172,9 +176,11 @@ def analyse_bytecode(prog, reach=None):
             "The Poseidon hash itself is not what was broken, but Solana's sol_poseidon only supports the BN254 field. "
             "Values it produces (Merkle roots, commitments) only fit BN254 circuits, so they must be recomputed when "
             "the proofs move to BLS12-381.",
-            [("If the hash feeds a ZK proof: hash inside the new BLS12-381 circuit and recompute stored roots. "
-              "If it is used on-chain with no proof: switch to SHA-256 or Keccak (about 117 CU for two inputs).", None),
-             LINKS["bn254_examples"]]))
+            [("If the hash feeds a ZK proof: hash inside the new BLS12-381 circuit and recompute stored roots — but "
+              "BLS12-381 is only the classical fix (see the BN254 finding); a post-quantum verifier would be hash-based "
+              "(for example a STARK). If it is used on-chain with no proof: switch to SHA-256 or Keccak (about 117 CU "
+              "for two inputs), which are already hash-based and post-quantum.", None),
+             LINKS["bn254_examples"], LINKS["anza_pq_path"]]))
 
     # --- programs that verify signatures themselves (quantum) ---
     has_ix_sysvar = prog.contains_key(parse_pubkey(INSTRUCTIONS_SYSVAR))
