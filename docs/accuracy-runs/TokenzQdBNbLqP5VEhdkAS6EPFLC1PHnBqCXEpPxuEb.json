@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:00Z",
+  "scanned_at": "2026-12-27T14:39:03Z",
   "target": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
   "kind": "program",
   "meta": {
@@ -53,7 +53,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486240107,
       "last_deploy_slot": 460497271,
-      "fetched_at": "2026-12-26T16:32:00Z",
+      "fetched_at": "2026-12-27T14:39:03Z",
       "elf_sha256": "15a2e615a42e20f31714bbaaee43002ae6f1cda2e8d7118243117ab3c1342e2d"
     }
   },
@@ -84,7 +84,7 @@
       "title": "Elliptic-curve arithmetic on Curve25519 Ristretto",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Elliptic-curve arithmetic on Curve25519 Ristretto",
         "evidence": [
@@ -117,7 +117,7 @@
       "title": "Reads other instructions in the transaction (instruction introspection)",
       "confidence": "low",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Reads other instructions in the transaction (instruction introspection)",
         "evidence": [
@@ -144,7 +144,7 @@
       "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
       "confidence": "medium",
       "category": "bytecode",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
         "evidence": [
@@ -174,7 +174,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb, read at slot 486240107 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [

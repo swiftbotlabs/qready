@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:00Z",
+  "scanned_at": "2026-12-27T14:39:03Z",
   "target": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz",
   "kind": "program",
   "meta": {
@@ -37,7 +37,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264285,
       "last_deploy_slot": 480658676,
-      "fetched_at": "2026-12-26T16:32:00Z",
+      "fetched_at": "2026-12-27T14:39:03Z",
       "elf_sha256": "6a0408b5d5f25955b799f53bbff3af70caa53c3f4807095ee292144a5e4017ad"
     }
   },
@@ -68,7 +68,7 @@
       "title": "Elliptic-curve arithmetic on Curve25519 Edwards, Curve25519 Ristretto",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Elliptic-curve arithmetic on Curve25519 Edwards, Curve25519 Ristretto",
         "evidence": [
@@ -102,7 +102,7 @@
       "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
       "confidence": "medium",
       "category": "bytecode",
-      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
         "evidence": [
@@ -132,7 +132,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
@@ -162,7 +162,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-26T16:32:00Z)",
+      "source": "deployed bytecode of Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz, read at slot 486264285 via getAccountInfo (2026-12-27T14:39:03Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:02Z",
+  "scanned_at": "2026-12-27T14:39:05Z",
   "target": "Config1111111111111111111111111111111111111",
   "kind": "program",
   "meta": {
@@ -30,7 +30,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264332,
       "last_deploy_slot": 325296000,
-      "fetched_at": "2026-12-26T16:32:02Z",
+      "fetched_at": "2026-12-27T14:39:05Z",
       "elf_sha256": "06dd0ed33dda54b37fbbb9df5e08d28a71aa817dbc57d7b0a57e348d2f4e34fa"
     }
   },
@@ -56,7 +56,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of Config1111111111111111111111111111111111111, read at slot 486264332 via getAccountInfo (2026-12-26T16:32:02Z)",
+      "source": "deployed bytecode of Config1111111111111111111111111111111111111, read at slot 486264332 via getAccountInfo (2026-12-27T14:39:05Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [

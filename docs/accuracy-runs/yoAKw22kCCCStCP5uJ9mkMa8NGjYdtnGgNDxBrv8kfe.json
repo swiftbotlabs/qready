@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:59Z",
+  "scanned_at": "2026-12-27T14:39:02Z",
   "target": "yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe",
   "kind": "program",
   "meta": {
@@ -36,7 +36,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264274,
       "last_deploy_slot": 315987153,
-      "fetched_at": "2026-12-26T16:31:59Z",
+      "fetched_at": "2026-12-27T14:39:02Z",
       "elf_sha256": "e27eac7e002203be3cfd6273b1daf836b5b5ff6802b0162c8913acf819fed04d"
     }
   },
@@ -65,7 +65,7 @@
       "title": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
         "evidence": [
@@ -100,7 +100,7 @@
       "title": "Upgrade authority is a single Ed25519 key",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Upgrade authority is a single Ed25519 key",
         "evidence": [
@@ -131,7 +131,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe, read at slot 486264274 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

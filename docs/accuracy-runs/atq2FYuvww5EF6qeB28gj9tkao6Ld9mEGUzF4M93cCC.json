@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:31:59Z",
+  "scanned_at": "2026-12-27T14:39:02Z",
   "target": "atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC",
   "kind": "program",
   "meta": {
@@ -38,7 +38,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264270,
       "last_deploy_slot": 424325841,
-      "fetched_at": "2026-12-26T16:31:59Z",
+      "fetched_at": "2026-12-27T14:39:02Z",
       "elf_sha256": "d3bef91460796f27ad11b2199e2b8e9c36fce63542143222e2730fccb577f0b4"
     }
   },
@@ -67,7 +67,7 @@
       "title": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
         "evidence": [
@@ -102,7 +102,7 @@
       "title": "Program is immutable (no upgrade authority)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Program is immutable (no upgrade authority)",
         "evidence": [
@@ -129,7 +129,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-26T16:31:59Z)",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 486264270 via getAccountInfo (2026-12-27T14:39:02Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [

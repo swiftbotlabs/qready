@@ -1,7 +1,7 @@
 {
   "tool": "qready",
   "version": "0.2.0",
-  "scanned_at": "2026-12-26T16:32:01Z",
+  "scanned_at": "2026-12-27T14:39:04Z",
   "target": "KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd",
   "kind": "program",
   "meta": {
@@ -44,7 +44,7 @@
       "rpc_url": "https://api.mainnet-beta.solana.com",
       "read_slot": 486264298,
       "last_deploy_slot": 461660004,
-      "fetched_at": "2026-12-26T16:32:01Z",
+      "fetched_at": "2026-12-27T14:39:04Z",
       "elf_sha256": "d5ed71c233c5886a469ca729c427b67a6ff9a1d4f6c60e384ba2eb68347757c4"
     }
   },
@@ -74,7 +74,7 @@
       "title": "Reads other instructions in the transaction (instruction introspection)",
       "confidence": "low",
       "category": "bytecode",
-      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-27T14:39:04Z)",
       "dependency": {
         "what": "Reads other instructions in the transaction (instruction introspection)",
         "evidence": [
@@ -100,7 +100,7 @@
       "title": "Upgrade authority is a program-derived address (multisig or governance)",
       "confidence": "high",
       "category": "authority",
-      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-27T14:39:04Z)",
       "dependency": {
         "what": "Upgrade authority is a program-derived address (multisig or governance)",
         "evidence": [
@@ -130,7 +130,7 @@
       "title": "Hash syscalls: sol_sha256",
       "confidence": "high",
       "category": "bytecode",
-      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-26T16:32:01Z)",
+      "source": "deployed bytecode of KvauGMspG5k6rtzrqqn7WNn3oZdyKqLKwK2XWQ8FLjd, read at slot 486264298 via getAccountInfo (2026-12-27T14:39:04Z)",
       "dependency": {
         "what": "Hash syscalls: sol_sha256",
         "evidence": [
