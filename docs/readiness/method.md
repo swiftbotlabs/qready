@@ -34,4 +34,4 @@ assessed.
 - The headline number is a count, not a percentage, and carries no dollar figure.
 - secp256r1 is reported as "present / not present," not as a measured detector accuracy (that is in `accuracy.md`).
 
-The totals are in `count.md`; per-program pages are held and follow after a flagged program's team has had notice. Earlier automatic reports on **39 of the 100** programs, 20 of them flagged, have been public in the older `readiness/2026-12-11` and `readiness/2026-12-23` folders since December (so "before this scan" is not true for those 39; the point that stands is that the set comes from the ranking, not from results).
+The totals are in `count.md`; per-program pages are held and follow after a flagged program's team has had notice. Earlier automatic reports on **39 of the 100** programs, 20 of them flagged, have been public in the older `readiness/2026-12-11` and `readiness/2026-12-23` folders since December (so we had already scanned those 39 when the set was frozen; what matters is that the set comes from the ranking, not from results).

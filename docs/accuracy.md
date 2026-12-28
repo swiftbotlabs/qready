@@ -5,7 +5,9 @@
 (secp256r1-precompile) could not be measured because no program in the set uses it.
 
 In full: qready's crypto detectors were compared against a **frozen** set of 26
-mainnet programs (10 crypto-positive, 16 negative controls). The set and its labels
+mainnet programs (10 crypto-positive, 16 negative controls), chosen by a written rule
+from a pool of **48 programs whose public source was confirmed to match their deployed
+mainnet build** (see [`accuracy-plan.md`](accuracy-plan.md)). The set and its labels
 were committed at `56d3e1c` before the scans of this measurement, so nothing was
 picked by looking at these results; both commits were published together, so an
 outside reader has only our commit dates for that order. Four of the 26 programs had
@@ -72,9 +74,12 @@ mainnet bytecode read-only (e.g. token-2022 at slot 486240107,
 | Ed25519-precompile | `QR-PRECOMPILE-ED25519` |
 | curve-ops (Curve25519/Ristretto `sol_curve_*`) | `QR-CURVE-OPS`, **or** `QR-CURVE-CHECK` (validate-only also counts) |
 
-**Not measured: secp256r1-precompile** (`QR-PRECOMPILE-SECP256R1`). There is no
-source-confirmed positive for it among the 48 build-matched programs, so it
-cannot be accuracy-measured on this set. That is a coverage gap of the set, not
+**Not measured: secp256r1-precompile** (`QR-PRECOMPILE-SECP256R1`). The build-matched
+pool above — the 48 programs whose public source was confirmed to match their deployed
+mainnet build, from which the 26-set was drawn (selection rule in
+[`accuracy-plan.md`](accuracy-plan.md); only a build-matched program can carry a
+source-based label) — contains no source-confirmed secp256r1-precompile positive, so this
+detector cannot be accuracy-measured on this set. That is a coverage gap of the set, not
 a statement about the detector.
 
 secp256k1 has **two** detectors: the precompile (`QR-PRECOMPILE-SECP256K1`,
@@ -147,9 +152,16 @@ call given the source label could not decide.
 
 **On the 22 programs that are new to qready: 11 hits, 0 misses, 0 false alarms.**
 The four above only confirm negatives and are the weakest evidence in the table.
-Correction: the frozen list marks only token-2022 and squads-v4 as seen before;
-we noticed the other two while checking this page and left the list as it was
-committed.
+
+How the "seen" marks came to be four, not two: the frozen `accuracy-set.md`, as committed
+at `56d3e1c`, flagged **two** as seen before — token-2022 and squads-v4. While writing up
+the results we realised **token** and **klend** had also been scanned before this
+measurement (token on 11 December; klend on the sample list `examples/ids.txt` since 11
+December), so we exclude those two as well — a note saying so was added to
+`accuracy-set.md` with the results, and the frozen id list itself was left unchanged (the
+ground-truth labels did not change after scanning either). Excluding four rather than two
+only shrinks our own headline, and it changes nothing: all 11 positives are among the 22
+new programs, and all four seen-before programs are correct negatives.
 
 ### secp256r1-precompile — not measured
 
