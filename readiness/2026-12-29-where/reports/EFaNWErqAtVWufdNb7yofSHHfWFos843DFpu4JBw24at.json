@@ -1,0 +1,203 @@
+{
+  "tool": "qready",
+  "version": "0.3.0",
+  "scanned_at": "2026-12-29T07:42:58Z",
+  "target": "EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "8hpLFKZpCBAmQsJqnLNeJsECxAhfvymxaiHoc81DL44p",
+    "last_deploy_slot": 332196630,
+    "elf_bytes": 97320,
+    "elf_sha256": "6b1e2db28fd49e2111ff2af33dd24d9580b454e2771007754f6e29decb798226",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_create_program_address",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_keccak256",
+      "sol_log_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_secp256k1_recover"
+    ],
+    "syscall_call_sites": 46,
+    "security_txt": null,
+    "reachability": {
+      "0x75c0": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 487311853,
+      "last_deploy_slot": 332196630,
+      "fetched_at": "2026-12-29T07:42:58Z",
+      "elf_sha256": "6b1e2db28fd49e2111ff2af33dd24d9580b454e2771007754f6e29decb798226"
+    },
+    "source_tree": {
+      "label": "https://github.com/wormhole-foundation/wormhole@28e2d012982e",
+      "program_crate": "svm/wormhole-core-shims/programs/verify-vaa",
+      "linked_crates": [
+        "svm/wormhole-core-shims/programs/verify-vaa",
+        "svm/wormhole-core-shims/crates/definitions",
+        "svm/wormhole-core-shims/crates/shim"
+      ],
+      "files_read": 13,
+      "matches_deployed": true,
+      "why": "the registry's build of https://github.com/wormhole-foundation/wormhole at 28e2d012982e has the same sha256 as the bytes read from the chain",
+      "repo": "https://github.com/wormhole-foundation/wormhole",
+      "commit": "28e2d012982e4a1b0b42fe116248383193b5f6ed",
+      "verified_at": "2025-04-09"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-SECP256K1-RECOVER",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 487311853 via getAccountInfo (2026-12-29T07:42:58Z)",
+      "dependency": {
+        "what": "Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover",
+        "evidence": [
+          "sol_secp256k1_recover call at file offset 0x75c0 (relocation) \u2014 reached from the program's entrypoint (a path of direct calls exists)"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "ECDSA over secp256k1 is broken by Shor's algorithm. Programs use this to verify signatures from Ethereum keys, bridge guardians or oracles. The evidence line says whether this call site is reachable from the program's entrypoint.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "The signer set must move to a post-quantum scheme off-chain as well; on Solana, verify Falcon-512 or a hash-based signature instead. Coordinate with the bridge or oracle that signs these messages.",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      },
+      "where_to_change": {
+        "bytecode": [
+          {
+            "syscall": "sol_secp256k1_recover",
+            "offset": "0x75c0",
+            "reach": "direct",
+            "function": "0x7548",
+            "call_depth": 1
+          }
+        ],
+        "source": {
+          "sites": [
+            {
+              "file": "svm/wormhole-core-shims/programs/verify-vaa/src/lib.rs",
+              "line": 291,
+              "code": "let recovered_pubkey = solana_program::secp256k1_recover::secp256k1_recover(",
+              "function": "process_verify_hash",
+              "item": null,
+              "kind": "call",
+              "import": "solana_program::secp256k1_recover::secp256k1_recover",
+              "called_from": [
+                {
+                  "file": "svm/wormhole-core-shims/programs/verify-vaa/src/lib.rs",
+                  "line": 40,
+                  "function": "process_instruction",
+                  "candidates": 1
+                }
+              ]
+            }
+          ],
+          "more_sites": 0,
+          "dependencies": [],
+          "lockfile": "svm/wormhole-core-shims/Cargo.lock",
+          "matches_deployed": true
+        }
+      },
+      "consider": [
+        "Start with the signers, not the call: list whose secp256k1 keys this check accepts (guardians, a verifier set, oracle nodes, an Ethereum key). Those signers need post-quantum keys first; the on-chain check follows.",
+        "Add a second verification path instead of editing this one in place: a post-quantum scheme (Falcon-512, as in Anza's prototype, or a hash-based signature, which the Keccak-p1600 syscall proposed in SIMD-0579 makes cheaper), chosen by a version byte in the signed message, so old and new signatures both verify during the switch.",
+        "Plan for size: a Falcon-512 signature is 666 bytes and its public key 897 bytes, against 65 and 64 for secp256k1 (64 and 32 for Ed25519). A few such signatures do not fit one 1,232-byte transaction, so plan a buffer account (post the signatures first, verify after) and larger signer-set accounts.",
+        "This program is immutable: the change ships as a new program, with users and state moved to it."
+      ]
+    },
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 487311853 via getAccountInfo (2026-12-29T07:42:58Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      },
+      "where_to_change": {},
+      "consider": []
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at, read at slot 487311853 via getAccountInfo (2026-12-29T07:42:58Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_keccak256",
+        "evidence": [
+          "sol_keccak256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      },
+      "where_to_change": {},
+      "consider": []
+    }
+  ]
+}

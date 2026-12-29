@@ -80,6 +80,11 @@ class Finding:
     # deployed bytecode or a source tree. Only a live-traffic census or replay could populate it; a plain scan has
     # none. NEVER infer runtime from static reachability.
     runtime: str = ("Not observed by this scan (a static read does not show whether or when the code runs).")
+    # Where a developer changes it (bytecode call sites, and source lines when a source tree is given) and a short
+    # list of what to weigh for the post-quantum move. Both are filled after the analysis (see consider() and
+    # locate.py); empty means nothing applies.
+    where: dict = field(default_factory=dict)
+    consider: list = field(default_factory=list)
 
     def to_dict(self):
         # Serialise each finding as the three-way split, always in this order: the cryptographic dependency the
@@ -99,6 +104,9 @@ class Finding:
                 "exploitability": "not assessed",
                 "migration": [{"text": t, "url": u} for t, u in self.migration],
             },
+            # after the three-way split: where a developer changes it, and what to weigh for the migration
+            "where_to_change": self.where,
+            "consider": self.consider,
         }
 
 
@@ -445,3 +453,94 @@ def verdict(findings):
             text = "No quantum-breakable cryptography found in the bytecode."
     return {"label": label, "text": text, "worst": worst,
             "counts": {s: sum(1 for x in findings if x.severity == s) for s in SEVERITY_ORDER}}
+
+
+# ---------------------------------------------------------------- what to consider for the migration
+# Short, developer-facing notes per finding: what changes, in what order, and what breaks if you forget it. Facts
+# only; sizes are the published parameter sizes (Falcon-512: 666-byte padded signature, 897-byte public key).
+_SIG_SIZE = ("Plan for size: a Falcon-512 signature is 666 bytes and its public key 897 bytes, against 65 and 64 "
+             "for secp256k1 (64 and 32 for Ed25519). A few such signatures do not fit one 1,232-byte transaction, so "
+             "plan a buffer account (post the signatures first, verify after) and larger signer-set accounts.")
+CONSIDER = {
+    "QR-SECP256K1-RECOVER": [
+        "Start with the signers, not the call: list whose secp256k1 keys this check accepts (guardians, a verifier "
+        "set, oracle nodes, an Ethereum key). Those signers need post-quantum keys first; the on-chain check follows.",
+        "Add a second verification path instead of editing this one in place: a post-quantum scheme (Falcon-512, as in "
+        "Anza's prototype, or a hash-based signature, which the Keccak-p1600 syscall proposed in SIMD-0579 makes "
+        "cheaper), chosen by a version byte in the signed message, so old and new signatures both verify during the "
+        "switch.",
+        _SIG_SIZE],
+    "QR-PRECOMPILE": [
+        "What changes is the instruction-introspection check shown below, which requires a signature-precompile "
+        "instruction (%s) earlier in the transaction, and whoever produces those signatures (your backend, a relayer, "
+        "an outside signer set or the user's wallet).",
+        "Solana's planned upgrade covers wallets and validators; Anza names programs that check signatures "
+        "themselves as needing their own path. Solana has no post-quantum signature precompile yet, so plan an "
+        "in-program verifier or a future syscall, behind a version flag so both schemes verify during the switch.",
+        _SIG_SIZE],
+    "QR-BN254": [
+        "Two moves, in this order: BLS12-381 now for the classical warning (its syscalls are live, SIMD-0388; it needs "
+        "a new trusted setup, and proofs grow from 256 to 384 bytes), then a hash-based proof system (for example a "
+        "STARK) for the quantum threat. BLS12-381 alone is not post-quantum.",
+        "Everything tied to the old setup moves with it: the verifying key in the program, the prover in your client "
+        "or SDK, and any state that earlier proofs vouched for.",
+        "Keep the verifier upgradeable and choose between a window where both proof types verify and a hard cut-over "
+        "slot; write the choice down before changing the code."],
+    "QR-POSEIDON-BN254": [
+        "Values already stored with this hash (Merkle roots, commitments, nullifiers) only fit BN254 circuits: moving "
+        "the proofs means recomputing them, or starting a new tree and migrating balances into it.",
+        "Off-chain code that computes the same hash (SDK, indexer, prover) has to change in the same release."],
+    "QR-CURVE-OPS": [
+        "First name what the curve arithmetic protects: an in-program signature or VRF proof, encrypted amounts "
+        "(ElGamal), or commitments. That answer decides the fix.",
+        "Encrypted data stored on-chain today under this curve can be read once the curve falls ('harvest now, "
+        "decrypt later'), so keep long-lived secrets out of it. Signatures and VRF proofs need a post-quantum "
+        "replacement; keep the program upgradeable until there is one.",
+        "Solana has no post-quantum replacement for these curve syscalls yet; follow Anza's roadmap (link above) "
+        "before building one yourself."],
+    "QR-MODEXP": [
+        "Confirm what the exponentiation verifies (RSA for JWT or DKIM checks is common). If it is RSA, the party that "
+        "signs needs a post-quantum or hash-based scheme first; then this check changes."],
+    "QR-PRIVATE-STATE": [
+        "Ask (or check) which scheme encrypts the private state off-chain and how wallets get the keys; if it is an "
+        "elliptic-curve key exchange (ECDH, X25519), plan ML-KEM for it. Rate it separately from the on-chain "
+        "verifier."],
+    "QR-UPGRADE-KEY": [
+        "This one needs no code change: move the upgrade authority to a multisig (for example Squads) now, which "
+        "removes the single-key risk today.",
+        "When Solana's post-quantum key registry goes live (Anza's target is 2027-03-31), register backup keys for "
+        "the multisig members.",
+        "If no more upgrades are planned, making the program immutable removes the key, but then every code finding "
+        "above can only be fixed by deploying a new program."],
+    "QR-UPGRADE-PDA": [
+        "Ask the team behind the multisig or governance program what its plan is for its members' Ed25519 keys; "
+        "your upgrades are only as safe as theirs."],
+    "QR-IDLIST": [
+        "Check in the code whether a signature is ever verified with this precompile; if not, nothing changes."],
+}
+SOURCE_TO_RULE = {"SRC-SECP256K1": "QR-SECP256K1-RECOVER", "SRC-BN254": "QR-BN254", "SRC-POSEIDON": "QR-POSEIDON-BN254",
+                  "SRC-CURVE": "QR-CURVE-OPS", "SRC-RSA": "QR-MODEXP", "SRC-PRECOMPILE": "QR-PRECOMPILE",
+                  "SRC-P256": "QR-PRECOMPILE"}
+
+
+def consider(findings, dep=None):
+    """Fill Finding.consider for every finding that needs action."""
+    immutable = any(x.id == "QR-IMMUTABLE" for x in findings)
+    for x in findings:
+        if x.severity == "ok" or x.threat == "not affected":
+            continue
+        key = SOURCE_TO_RULE.get(x.id, x.id)
+        if key.startswith("QR-PRECOMPILE"):
+            scheme = x.id.split("-", 2)[-1] if x.id.startswith("QR-PRECOMPILE-") else "signature"
+            name = {"ED25519": "Ed25519", "SECP256K1": "secp256k1", "SECP256R1": "secp256r1"}.get(scheme, "signature")
+            notes = [CONSIDER["QR-PRECOMPILE"][0] % name] + \
+                CONSIDER["QR-PRECOMPILE"][1:]
+        elif key.startswith("QR-IDLIST"):
+            notes = list(CONSIDER["QR-IDLIST"])
+        else:
+            notes = list(CONSIDER.get(key, []))
+        if immutable and x.category in ("bytecode", "source") and notes:
+            notes.append("This program is immutable: the change ships as a new program, with users and state moved "
+                         "to it.")
+        x.consider = notes
+    return findings

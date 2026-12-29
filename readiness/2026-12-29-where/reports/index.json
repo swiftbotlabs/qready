@@ -1,0 +1,180 @@
+[
+  {
+    "program": "gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-UPGRADE-KEY"
+    ]
+  },
+  {
+    "program": "offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-INTROSPECTION",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-UPGRADE-KEY"
+    ]
+  },
+  {
+    "program": "EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-IMMUTABLE"
+    ]
+  },
+  {
+    "program": "4Zmi8rE6TYbS2fVb5TS9yLFoAvHGwySRYPssvV9sNJqb",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-IMMUTABLE"
+    ]
+  },
+  {
+    "program": "EaDQN4gpKBApyfd4UPkjeuahenFzBtZbmwVeipbEf79o",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-IMMUTABLE"
+    ]
+  },
+  {
+    "program": "XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-PRECOMPILE-SECP256K1",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-PRECOMPILE-ED25519",
+      "QR-IMMUTABLE"
+    ]
+  },
+  {
+    "program": "yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-PRECOMPILE-ED25519",
+      "QR-UPGRADE-KEY"
+    ]
+  },
+  {
+    "program": "9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD",
+    "verdict": "TREAT AS INSECURE (BN254)",
+    "findings": [
+      "QR-BN254",
+      "QR-POSEIDON-BN254",
+      "QR-PRIVATE-STATE",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-CURVE-OPS",
+      "QR-PRIVATE-STATE",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-CURVE-OPS",
+      "QR-INTROSPECTION",
+      "QR-PRIVATE-STATE",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-CURVE-OPS",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-PRECOMPILE-SECP256K1",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7",
+    "verdict": "TREAT AS INSECURE (BN254)",
+    "findings": [
+      "QR-BN254",
+      "QR-POSEIDON-BN254",
+      "QR-PRIVATE-STATE",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-SECP256K1-RECOVER",
+      "QR-UPGRADE-KEY",
+      "QR-INTROSPECTION"
+    ]
+  },
+  {
+    "program": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-CURVE-OPS",
+      "QR-INTROSPECTION",
+      "QR-UPGRADE-PDA"
+    ]
+  },
+  {
+    "program": "3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU",
+    "verdict": "QUANTUM-EXPOSED",
+    "findings": [
+      "QR-PRECOMPILE-ED25519",
+      "QR-UPGRADE-KEY"
+    ]
+  },
+  {
+    "program": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+    "verdict": "LOW EXPOSURE",
+    "findings": [
+      "QR-CURVE-CHECK",
+      "QR-UPGRADE-PDA"
+    ]
+  }
+]

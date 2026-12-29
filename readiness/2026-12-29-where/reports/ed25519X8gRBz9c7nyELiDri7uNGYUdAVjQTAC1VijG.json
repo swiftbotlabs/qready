@@ -1,0 +1,188 @@
+{
+  "tool": "qready",
+  "version": "0.3.0",
+  "scanned_at": "2026-12-29T07:43:09Z",
+  "target": "ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "EPbSKYg6mqSbN9Q64fG2pdny8TJBuJRk86Zk9FuPeCWk",
+    "authority_kind": "program-derived address",
+    "programdata": "BXzm1DMrgi7YXSEvcYNZC85kJNF3AJw4TVbJYSHqpz68",
+    "last_deploy_slot": 485399439,
+    "elf_bytes": 10376,
+    "elf_sha256": "3c7051b723ab365484cc50efaeeb6bf4bdbe60cf4aa17fee47e3331c3060467e",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 3,
+    "security_txt": null,
+    "reachability": {
+      "0x1f48": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 487312990,
+      "last_deploy_slot": 485399439,
+      "fetched_at": "2026-12-29T07:43:09Z",
+      "elf_sha256": "3c7051b723ab365484cc50efaeeb6bf4bdbe60cf4aa17fee47e3331c3060467e"
+    },
+    "source_tree": {
+      "label": "https://github.com/blueshift-gg/vector-ed25519@11d3c4c811ea",
+      "program_crate": "program",
+      "linked_crates": [
+        "program",
+        "sdk"
+      ],
+      "files_read": 2,
+      "matches_deployed": true,
+      "why": "the registry's build of https://github.com/blueshift-gg/vector-ed25519 at 11d3c4c811ea has the same sha256 as the bytes read from the chain",
+      "repo": "https://github.com/blueshift-gg/vector-ed25519",
+      "commit": "11d3c4c811eae91834e55c28c803fd7b7eba5311",
+      "verified_at": "2026-12-24"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 2,
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-CURVE-OPS",
+      "severity": "medium",
+      "threat": "quantum, future",
+      "title": "Elliptic-curve arithmetic on Curve25519 Edwards",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG, read at slot 487312990 via getAccountInfo (2026-12-29T07:43:09Z)",
+      "dependency": {
+        "what": "Elliptic-curve arithmetic on Curve25519 Edwards",
+        "evidence": [
+          "sol_curve_multiscalar_mul call at file offset 0x1f48 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); every path passes 4 fixed-value comparison(s), which this scan does not identify",
+          "curves resolved from the call arguments: Curve25519 Edwards"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Elliptic-curve group operations rest on the discrete-log problem, which Shor's algorithm solves. Whatever these operations protect fails against a large quantum computer. On Curve25519/Ristretto this is typically ElGamal encryption or Pedersen commitments with sigma or range proofs (for example confidential balances): ciphertexts stored on-chain today could be decrypted later ('harvest now, decrypt later'), and proofs could be forged.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Solana has no post-quantum replacement for these syscalls yet. Keep long-lived secrets out of on-chain ciphertexts, keep the program upgradeable, and track the network's post-quantum roadmap.",
+            "url": null
+          },
+          {
+            "text": "Anza: securing Solana against a powerful quantum adversary",
+            "url": "https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary"
+          }
+        ]
+      },
+      "where_to_change": {
+        "bytecode": [
+          {
+            "syscall": "sol_curve_multiscalar_mul",
+            "offset": "0x1f48",
+            "reach": "direct",
+            "function": "0x4d0",
+            "call_depth": 1
+          }
+        ],
+        "source": {
+          "sites": [],
+          "more_sites": 0,
+          "dependencies": [
+            {
+              "file": "program/Cargo.toml",
+              "line": 13,
+              "crate": "brine-ed25519",
+              "versions": [
+                "1.0.0"
+              ]
+            }
+          ],
+          "lockfile": "Cargo.lock",
+          "matches_deployed": true
+        }
+      },
+      "consider": [
+        "First name what the curve arithmetic protects: an in-program signature or VRF proof, encrypted amounts (ElGamal), or commitments. That answer decides the fix.",
+        "Encrypted data stored on-chain today under this curve can be read once the curve falls ('harvest now, decrypt later'), so keep long-lived secrets out of it. Signatures and VRF proofs need a post-quantum replacement; keep the program upgradeable until there is one.",
+        "Solana has no post-quantum replacement for these curve syscalls yet; follow Anza's roadmap (link above) before building one yourself."
+      ]
+    },
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG, read at slot 487312990 via getAccountInfo (2026-12-29T07:43:09Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: EPbSKYg6mqSbN9Q64fG2pdny8TJBuJRk86Zk9FuPeCWk (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      },
+      "where_to_change": {},
+      "consider": [
+        "Ask the team behind the multisig or governance program what its plan is for its members' Ed25519 keys; your upgrades are only as safe as theirs."
+      ]
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha512",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG, read at slot 487312990 via getAccountInfo (2026-12-29T07:43:09Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha512",
+        "evidence": [
+          "sol_sha512 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      },
+      "where_to_change": {},
+      "consider": []
+    }
+  ]
+}

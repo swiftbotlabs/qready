@@ -248,7 +248,7 @@ class ThreeWaySplitTests(unittest.TestCase):
         # top-level keys, then the three split blocks in order
         self.assertEqual(list(f.keys()),
                          ["id", "severity", "threat", "title", "confidence", "category", "source",
-                          "dependency", "runtime_usage", "security_risk"])
+                          "dependency", "runtime_usage", "security_risk", "where_to_change", "consider"])
         self.assertEqual(set(f["dependency"].keys()), {"what", "evidence"})
         self.assertEqual(f["dependency"]["what"], f["title"])
         self.assertTrue(f["dependency"]["evidence"])

@@ -1,0 +1,383 @@
+{
+  "tool": "qready",
+  "version": "0.3.0",
+  "scanned_at": "2026-12-29T07:43:12Z",
+  "target": "SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": "7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY",
+    "authority_kind": "program-derived address",
+    "programdata": "Hohi6858RKfUZaS3BGTgKyX2Qt2wEDNey2aPZTXUChQz",
+    "last_deploy_slot": 482833996,
+    "elf_bytes": 579464,
+    "elf_sha256": "1b9ebc5a93ffea16912ce876b4fc657cdd160dc503043ce21195373286c9ed29",
+    "sbpf_version": "v3",
+    "syscalls_imported": [],
+    "syscall_call_sites": 226,
+    "security_txt": {
+      "name": "light_system_program",
+      "project_url": "lightprotocol.com",
+      "contacts": "email:security@lightprotocol.com",
+      "policy": "https://github.com/Lightprotocol/light-protocol/blob/main/SECURITY.md",
+      "source_code": "https://github.com/Lightprotocol/light-protocol"
+    },
+    "reachability": {
+      "0x70db8": "direct",
+      "0x70eb8": "direct",
+      "0x71180": "direct",
+      "0x71638": "direct",
+      "0x71780": "direct",
+      "0x71a60": "direct",
+      "0x71ee8": "direct",
+      "0x72038": "direct",
+      "0x72258": "direct",
+      "0x72368": "direct",
+      "0x725b8": "direct",
+      "0x72b30": "direct",
+      "0x72c30": "direct",
+      "0x72ef8": "direct",
+      "0x734b0": "direct",
+      "0x735b0": "direct",
+      "0x73878": "direct",
+      "0x73e30": "direct",
+      "0x73f30": "direct",
+      "0x741f8": "direct",
+      "0x747b0": "direct",
+      "0x748b0": "direct",
+      "0x74b78": "direct",
+      "0x75130": "direct",
+      "0x75230": "direct",
+      "0x754f8": "direct",
+      "0x78c80": "direct",
+      "0x78d10": "direct",
+      "0x823c0": "direct",
+      "0x82608": "direct",
+      "0x829a8": "direct",
+      "0x82d28": "direct",
+      "0x83518": "direct"
+    },
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 487311740,
+      "last_deploy_slot": 482833996,
+      "fetched_at": "2026-12-29T07:43:12Z",
+      "elf_sha256": "1b9ebc5a93ffea16912ce876b4fc657cdd160dc503043ce21195373286c9ed29"
+    },
+    "source_tree": {
+      "matches_deployed": false,
+      "why": "the registry's build hash differs from the deployed bytes: the program was redeployed after its last verified build, so these source lines may not be the code that runs"
+    }
+  },
+  "verdict": {
+    "label": "TREAT AS INSECURE (BN254)",
+    "text": "Our reading: BN254 should be treated as insecure now, before any quantum computer (Ethereum Foundation, 2026-12-06).",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 1,
+      "low": 0,
+      "info": 2,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Reachability is a call-graph result. \"Reached from the entrypoint\" means a path exists in the code, not that mainnet transactions take that path.",
+    "Who controls upgrades. The upgrade authority is a program-derived address owned by 11111111111111111111111111111111; qready does not identify the people or keys that approve upgrades through it.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-BN254",
+      "severity": "high",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 487311740 via getAccountInfo (2026-12-29T07:43:12Z)",
+      "dependency": {
+        "what": "Uses the BN254 (alt_bn128) curve, including pairings (a Groth16-style proof verifier)",
+        "evidence": [
+          "sol_alt_bn128_group_op call at file offset 0x70db8 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "sol_alt_bn128_group_op call at file offset 0x70eb8 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "sol_alt_bn128_group_op call at file offset 0x71180 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "sol_alt_bn128_group_op call at file offset 0x71638 (static hash) \u2014 reached from the program's entrypoint (a path of direct calls exists); the program checks its own id on the way, which is not specific to this call",
+          "... 24 more call sites",
+          "BN254 operations resolved from the call arguments: G1 add, G1 mul, pairing",
+          "point compression modes: G1 decompress, G2 decompress"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "BN254 is the curve behind most Groth16 zero-knowledge verifiers on Solana. On 2026-12-06 the Ethereum Foundation wrote that BN254 'should now be treated as insecure, including against classical, non-quantum attackers' (blog.ethereum.org/2026/12/06/bn254-security-warning). We found no specific attack described in the post. Our reading: if BN254 were broken, a forged proof could pass whatever this verifier protects, and BN254 is in any case broken by a quantum computer. qready reports whether the call site is reachable from the entrypoint (see the evidence).",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Move the verifier and circuit to BLS12-381 (new trusted setup; proofs grow from 256 to 384 bytes). This is the near-term CLASSICAL fix the EF's warning calls for \u2014 and only that: BLS12-381 is still broken by a large quantum computer.",
+            "url": null
+          },
+          {
+            "text": "For post-quantum security no pairing curve helps: BN254 and BLS12-381 alike fall to Shor. A quantum-safe verifier needs a hash-based proof system (for example a STARK), whose security rests on the hash and not on an elliptic curve. Plan BLS12-381 now for the classical risk and the hash-based move for the quantum one.",
+            "url": null
+          },
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          },
+          {
+            "text": "SIMD-0388: BLS12-381 syscalls (active on mainnet)",
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0388-bls12-381-syscalls.md"
+          }
+        ]
+      },
+      "where_to_change": {
+        "bytecode": [
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x70db8",
+            "reach": "direct",
+            "function": "0x70970",
+            "call_depth": 4
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x70eb8",
+            "reach": "direct",
+            "function": "0x70970",
+            "call_depth": 4
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x71180",
+            "reach": "direct",
+            "function": "0x70970",
+            "call_depth": 4
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x71638",
+            "reach": "direct",
+            "function": "0x712f0",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x71780",
+            "reach": "direct",
+            "function": "0x712f0",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x71a60",
+            "reach": "direct",
+            "function": "0x712f0",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x71ee8",
+            "reach": "direct",
+            "function": "0x71b90",
+            "call_depth": 4
+          },
+          {
+            "syscall": "sol_alt_bn128_group_op",
+            "offset": "0x72038",
+            "reach": "direct",
+            "function": "0x71b90",
+            "call_depth": 4
+          }
+        ]
+      },
+      "consider": [
+        "Two moves, in this order: BLS12-381 now for the classical warning (its syscalls are live, SIMD-0388; it needs a new trusted setup, and proofs grow from 256 to 384 bytes), then a hash-based proof system (for example a STARK) for the quantum threat. BLS12-381 alone is not post-quantum.",
+        "Everything tied to the old setup moves with it: the verifying key in the program, the prover in your client or SDK, and any state that earlier proofs vouched for.",
+        "Keep the verifier upgradeable and choose between a window where both proof types verify and a hard cut-over slot; write the choice down before changing the code."
+      ]
+    },
+    {
+      "id": "QR-POSEIDON-BN254",
+      "severity": "medium",
+      "threat": "classical (EF: treat as insecure now)",
+      "title": "Hashes with Poseidon over the BN254 field",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 487311740 via getAccountInfo (2026-12-29T07:43:12Z)",
+      "dependency": {
+        "what": "Hashes with Poseidon over the BN254 field",
+        "evidence": [
+          "sol_poseidon call at file offset 0x823c0 (static hash)",
+          "sol_poseidon call at file offset 0x82608 (static hash)",
+          "sol_poseidon call at file offset 0x829a8 (static hash)",
+          "sol_poseidon call at file offset 0x82d28 (static hash)",
+          "... 1 more call sites",
+          "Poseidon parameter set(s): 0 = BN254 x^5"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "The Poseidon hash itself is not what was broken, but Solana's sol_poseidon only supports the BN254 field. Values it produces (Merkle roots, commitments) only fit BN254 circuits, so they must be recomputed when the proofs move to BLS12-381.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If the hash feeds a ZK proof: hash inside the new BLS12-381 circuit and recompute stored roots \u2014 but BLS12-381 is only the classical fix (see the BN254 finding); a post-quantum verifier would be hash-based (for example a STARK). If it is used on-chain with no proof: switch to SHA-256 or Keccak (about 117 CU for two inputs), which are already hash-based and post-quantum.",
+            "url": null
+          },
+          {
+            "text": "Solana Foundation: BN254 to BLS12-381 migration examples",
+            "url": "https://github.com/solana-foundation/program-examples/tree/main/cryptography/bn254-to-bls12-381"
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      },
+      "where_to_change": {
+        "bytecode": [
+          {
+            "syscall": "sol_poseidon",
+            "offset": "0x823c0",
+            "reach": "direct",
+            "function": "0x82238",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_poseidon",
+            "offset": "0x82608",
+            "reach": "direct",
+            "function": "0x82238",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_poseidon",
+            "offset": "0x829a8",
+            "reach": "direct",
+            "function": "0x82900",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_poseidon",
+            "offset": "0x82d28",
+            "reach": "direct",
+            "function": "0x82900",
+            "call_depth": 3
+          },
+          {
+            "syscall": "sol_poseidon",
+            "offset": "0x83518",
+            "reach": "direct",
+            "function": "0x83470",
+            "call_depth": 7
+          }
+        ]
+      },
+      "consider": [
+        "Values already stored with this hash (Merkle roots, commitments, nullifiers) only fit BN254 circuits: moving the proofs means recomputing them, or starting a new tree and migrating balances into it.",
+        "Off-chain code that computes the same hash (SDK, indexer, prover) has to change in the same release."
+      ]
+    },
+    {
+      "id": "QR-PRIVATE-STATE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
+      "confidence": "medium",
+      "category": "bytecode",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 487311740 via getAccountInfo (2026-12-29T07:43:12Z)",
+      "dependency": {
+        "what": "Looks like a privacy or proof system: part of its cryptography runs off-chain",
+        "evidence": [
+          "BN254 pairing (a proof verifier) found"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Private balances and notes are usually encrypted by the wallet and stored or served as ciphertext; the wallet fetches that state and decrypts it locally. The scheme that encrypts it, and any key exchange with an RPC provider, is not in this bytecode, so qready cannot rate it. A quantum computer that later breaks that scheme reads every stored ciphertext.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Ask the team which scheme encrypts the private state and the keys that open it, and whether a post-quantum key exchange (ML-KEM) is planned. Rate the on-chain verifier and the off-chain encryption separately.",
+            "url": null
+          },
+          {
+            "text": "Anza: securing Solana against a powerful quantum adversary",
+            "url": "https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary"
+          }
+        ]
+      },
+      "where_to_change": {},
+      "consider": [
+        "Ask (or check) which scheme encrypts the private state off-chain and how wallets get the keys; if it is an elliptic-curve key exchange (ECDH, X25519), plan ML-KEM for it. Rate it separately from the on-chain verifier."
+      ]
+    },
+    {
+      "id": "QR-UPGRADE-PDA",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Upgrade authority is a program-derived address (multisig or governance)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 487311740 via getAccountInfo (2026-12-29T07:43:12Z)",
+      "dependency": {
+        "what": "Upgrade authority is a program-derived address (multisig or governance)",
+        "evidence": [
+          "upgrade authority: 7PeqkcCXeqgsp5Mi15gjJh8qvSLk7n3dgNuyfPhJJgqY (a system-owned address, as multisig vaults usually are), not on the Ed25519 curve"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "A program controls upgrades, which is better than a single key. The members who approve upgrades still sign with Ed25519 keys, so the governing program's own post-quantum plan matters.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Check the multisig or governance program's post-quantum plan (post-quantum voting, backup keys for members).",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          }
+        ]
+      },
+      "where_to_change": {},
+      "consider": [
+        "Ask the team behind the multisig or governance program what its plan is for its members' Ed25519 keys; your upgrades are only as safe as theirs."
+      ]
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_keccak256, sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7, read at slot 487311740 via getAccountInfo (2026-12-29T07:43:12Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_keccak256, sol_sha256",
+        "evidence": [
+          "sol_keccak256 used",
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      },
+      "where_to_change": {},
+      "consider": []
+    }
+  ]
+}

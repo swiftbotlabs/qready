@@ -85,6 +85,53 @@ For example, the BN254 finding reads:
 What the scan **can't** show: whether the code actually runs on real mainnet transactions, and whether anything it
 finds is exploitable.
 
+## Where to change it
+
+A finding a developer can act on names the code to change, not only the dependency. Give qready the program's source
+and every finding gets a **Where to change it** block and a short **What to consider for the migration** list:
+
+```
+python3 -m qready scan gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz --source auto
+```
+
+```
+HIGH  Recovers secp256k1 (Ethereum-style) signers with sol_secp256k1_recover
+  Where to change it:
+  · bytecode: sol_secp256k1_recover call at file offset 0x164a8, inside the function at 0x16440, 5 call(s) below the entrypoint
+  · source: programs/solana-axelar-gateway/src/state/verification_session.rs:146 in fn verify_ecdsa_signature,
+    called from process_signature <- verify_signature_handler <- verify_signature (callers matched by name)
+      solana_secp256k1_recover::secp256k1_recover(&hashed_message, *recovery_id, signature);
+  · dependency: programs/solana-axelar-gateway/Cargo.toml:17 declares solana-secp256k1-recover 3.1.1 (Cargo.lock)
+  · (source matches the deployed bytecode: https://github.com/axelarnetwork/axelar-amplifier-solana@3a1f2e7fa4c5)
+  What to consider for the migration:
+  1. Start with the signers, not the call: list whose secp256k1 keys this check accepts ...
+  2. Add a second verification path instead of editing this one in place ...
+  3. Plan for size: a Falcon-512 signature is 666 bytes and its public key 897 bytes ...
+```
+
+How it works, and how far to trust it:
+
+- **Is this source the deployed code?** `--source auto` asks the public verified-build registry (verify.osec.io) which
+  commit it built for the program, and compares the registry's hash with the sha256 of the bytes qready just read from
+  the chain. Only an equal hash prints "source matches the deployed bytecode". A redeploy after the last verified build,
+  a local folder, or a commit the registry did not build are all printed as "source NOT proven to match".
+- **Which code?** qready finds the crate that declares the program id (or binds a constant holding it, as the
+  Wormhole shims do; an interface crate gives way to the program crate that links it, as in Token-2022) and follows its
+  `path =` dependencies. Lines in other crates of the repository, in tests, in comments, and in code built only off-chain
+  (`#[cfg(test)]`, `#[cfg(not(target_os = "solana"))]`) are not locations.
+- **Function and callers.** The function around each line is read from the source. The callers are matched by name in
+  the same crates, so they are a hint of which instruction reaches the line, not a compiled call graph; a common name
+  such as `add` only counts when the call is written with its module path.
+- **Dependency.** The `Cargo.toml` line that declares a crate providing the primitive, with its version from
+  `Cargo.lock`. When no line of the program's own crates makes the call, the report says so and names the crate.
+- **Without source** a finding still gets its bytecode location: the call offset, the function holding it and how deep
+  it sits below the entrypoint.
+- **SARIF.** Source lines and `Cargo.toml` lines become SARIF locations, so GitHub code scanning marks them in the file
+  view when the action runs in the program's repository: `target: <your program id>`, `source: .`.
+
+Checked against the hand labels in [docs/accuracy-ground-truth.md](docs/accuracy-ground-truth.md): all 11 positives
+land on the file and one of the lines the hand label cites. Run and table: [readiness/2026-12-29-where](readiness/2026-12-29-where/README.md).
+
 ## Install and run
 
 Python 3.11+, no dependencies.
@@ -102,6 +149,8 @@ Options: `-o report.md`, `-o report.json`, `-o report.sarif` (repeatable), `--js
 `$QREADY_RPC` (default: the public mainnet endpoint), `--cache <dir>`, and `--fail-on high` to exit 3 in CI.
 `qready batch ids.txt out/` scans a list of program ids into one report per program plus `index.json`.
 Reachability runs automatically; each curve/secp256k1 finding's evidence says whether the call is reached from the entrypoint.
+`--source auto` (or a folder, or `https://github.com/<owner>/<repo>@<commit>`) adds the source lines of each finding;
+`--source-cache <dir>` reuses checkouts named `<owner>__<repo>@<commit10>`.
 
 ### In CI (GitHub Actions)
 
@@ -174,6 +223,10 @@ block listing what this scan did not verify for that program.
 - A program-derived upgrade authority could be any program; qready does not yet identify which multisig or
   governance program controls it.
 - Source rules cover direct dependencies and common code patterns, not every library that wraps a curve.
+- Source lines are only as good as the match: trust them as the deployed code only when the report says "source
+  matches the deployed bytecode". Callers are matched by name, a hint rather than a call graph. When no crate in the
+  repository declares the program id (LayerZero sets it at build time), the lines come from the whole repository and
+  the report says so.
 - BN254 status follows the Ethereum Foundation and Solana Developers statements of 6 and 8 December 2026; qready
   will update its wording as those teams publish details.
 
@@ -205,6 +258,11 @@ block listing what this scan did not verify for that program.
   `PostUpdate`'s is never reported as one. The replay harness (`qready.replay`, `tests/test_replay.py`) compares a real
   run with one whose recover calls are patched out; our standalone replay of an inner `PostUpdate` stops at a signer
   check, so it proves nothing about this case.
+- Done 29 December 2026: **where to change it**, after the STVN judge asked that each finding show the exact file and
+  call site and what to consider for the migration. Each finding now names its bytecode call site and the function
+  holding it; with `--source auto` also the source file, line, function, callers and `Cargo.toml` line, from the
+  commit whose verified build matches the deployed bytes; and three or fewer short migration notes. 20 flagged
+  programs re-scanned in [readiness/2026-12-29-where](readiness/2026-12-29-where/README.md).
 - Next: replay a top-level atomic price update, and drive an inner recover call through its full calling-instruction
   context (CPI + `invoke_signed`).
 - Identify which multisig or governance program controls a PDA upgrade authority.

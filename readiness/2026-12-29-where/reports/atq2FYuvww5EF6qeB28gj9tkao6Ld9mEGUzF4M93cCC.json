@@ -1,0 +1,290 @@
+{
+  "tool": "qready",
+  "version": "0.3.0",
+  "scanned_at": "2026-12-29T07:43:02Z",
+  "target": "atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC",
+  "kind": "program",
+  "meta": {
+    "cluster_rpc": "https://api.mainnet-beta.solana.com",
+    "loader": "upgradeable (BPFLoaderUpgradeable)",
+    "upgrade_authority": null,
+    "authority_kind": "none",
+    "programdata": "GsmAiJu25Q5W3P75VFExhwGvPwQJQwRs7vgtVReYn1ui",
+    "last_deploy_slot": 424325841,
+    "elf_bytes": 500000,
+    "elf_sha256": "d3bef91460796f27ad11b2199e2b8e9c36fce63542143222e2730fccb577f0b4",
+    "sbpf_version": "v0 (legacy)",
+    "syscalls_imported": [
+      "abort",
+      "sol_create_program_address",
+      "sol_get_clock_sysvar",
+      "sol_get_rent_sysvar",
+      "sol_invoke_signed_rust",
+      "sol_log_",
+      "sol_log_data",
+      "sol_log_pubkey",
+      "sol_memcmp_",
+      "sol_memcpy_",
+      "sol_memset_",
+      "sol_sha256",
+      "sol_try_find_program_address"
+    ],
+    "syscall_call_sites": 447,
+    "security_txt": null,
+    "reachability": {},
+    "provenance": {
+      "input": "deployed bytecode",
+      "rpc_method": "getAccountInfo",
+      "rpc_url": "https://api.mainnet-beta.solana.com",
+      "read_slot": 487311769,
+      "last_deploy_slot": 424325841,
+      "fetched_at": "2026-12-29T07:43:02Z",
+      "elf_sha256": "d3bef91460796f27ad11b2199e2b8e9c36fce63542143222e2730fccb577f0b4"
+    },
+    "source_tree": {
+      "label": "https://github.com/atomiqlabs/atomiq-contracts-solana@fa3f14606014",
+      "program_crate": "swaps/programs/swap-program",
+      "linked_crates": [
+        "swaps/programs/swap-program"
+      ],
+      "files_read": 15,
+      "matches_deployed": true,
+      "why": "the registry's build of https://github.com/atomiqlabs/atomiq-contracts-solana at fa3f14606014 has the same sha256 as the bytes read from the chain",
+      "repo": "https://github.com/atomiqlabs/atomiq-contracts-solana",
+      "commit": "fa3f14606014f467ee231b2588fd2829c275ce42",
+      "verified_at": "2026-06-04"
+    }
+  },
+  "verdict": {
+    "label": "QUANTUM-EXPOSED",
+    "text": "Its code relies on elliptic-curve cryptography a quantum computer would break; it needs its own migration plan.",
+    "worst": 1,
+    "counts": {
+      "critical": 0,
+      "high": 1,
+      "medium": 0,
+      "low": 0,
+      "info": 1,
+      "ok": 1
+    }
+  },
+  "not_confirmed": [
+    "Live use. A call site in the bytecode is a dependency, not proof that mainnet transactions reach it. Whether real traffic exercises it needs transaction replay, which this scan does not do.",
+    "Off-chain cryptography. Anything a program does off-chain (encryption, key exchange, the signer set's own keys) is not in this bytecode and is not rated here."
+  ],
+  "findings": [
+    {
+      "id": "QR-PRECOMPILE-ED25519",
+      "severity": "high",
+      "threat": "quantum, future",
+      "title": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 487311769 via getAccountInfo (2026-12-29T07:43:02Z)",
+      "dependency": {
+        "what": "Verifies Ed25519 signatures itself through the Ed25519 signature-verify precompile",
+        "evidence": [
+          "Ed25519 program id Ed25519SigVerify111111111111111111111111111 found as raw bytes at file offset 0x61400",
+          "Instructions sysvar id found as raw bytes at file offset 0x613e0 (instruction introspection)"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "This program reads the transaction's instructions to accept a signature checked by the Ed25519 signature-verify precompile. Solana's own post-quantum upgrade covers wallets and validators; Anza names the exception: 'programs that check signatures themselves, such as bridges, which will need their own upgrade path'. A quantum computer that recovers the signer's private key from its public key could produce signatures this program accepts.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "Plan a second, post-quantum signature check this program can switch to: Falcon-512 verification on Solana (Anza prototype), or a hash-based scheme (Winternitz 0.2+, cheaper with the Keccak-p1600 syscall). Keep the signer set's key rotation upgradeable.",
+            "url": null
+          },
+          {
+            "text": "Anza: Solana's post-quantum path (PQ Key Registry, Falcon-512, March 2027 target)",
+            "url": "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era"
+          },
+          {
+            "text": "SIMD-0579: Keccak-p1600 syscall (cheaper hash-based signatures)",
+            "url": "https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md"
+          }
+        ]
+      },
+      "where_to_change": {
+        "bytecode": [
+          {
+            "precompile_id": "Ed25519SigVerify111111111111111111111111111",
+            "found": "raw bytes at file offset 0x61400"
+          }
+        ],
+        "source": {
+          "sites": [
+            {
+              "file": "swaps/programs/swap-program/src/utils/signature.rs",
+              "line": 18,
+              "code": "if  ix.program_id       != ED25519_ID",
+              "function": "verify_ed25519_ix",
+              "item": null,
+              "kind": "call",
+              "import": "use anchor_lang::solana_program::ed25519_program::ID as ED25519_ID;",
+              "called_from": [
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+                  "line": 80,
+                  "function": "verify_signature",
+                  "candidates": 1
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+                  "line": 32,
+                  "function": "process_refund",
+                  "candidates": 1
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/lib.rs",
+                  "line": 165,
+                  "function": "offerer_refund",
+                  "candidates": 2
+                }
+              ]
+            },
+            {
+              "file": "swaps/programs/swap-program/src/ixs/claim.rs",
+              "line": 143,
+              "code": "let ix: Instruction = load_instruction_at_checked(0, ix_sysvar)?;",
+              "function": "check_claim_chain",
+              "item": null,
+              "kind": "check",
+              "import": "use anchor_lang::solana_program::sysvar::instructions::load_instruction_at_checked;",
+              "called_from": [
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/claim.rs",
+                  "line": 67,
+                  "function": "check_claim",
+                  "candidates": 1
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/claim.rs",
+                  "line": 37,
+                  "function": "process_claim",
+                  "candidates": 2
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/lib.rs",
+                  "line": 197,
+                  "function": "claimer_claim",
+                  "candidates": 2
+                }
+              ]
+            },
+            {
+              "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+              "line": 67,
+              "code": "let ix: Instruction = load_instruction_at_checked(0, ix_sysvar)?;",
+              "function": "verify_signature",
+              "item": null,
+              "kind": "check",
+              "import": "use anchor_lang::solana_program::sysvar::instructions::load_instruction_at_checked;",
+              "called_from": [
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+                  "line": 32,
+                  "function": "process_refund",
+                  "candidates": 1
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/lib.rs",
+                  "line": 165,
+                  "function": "offerer_refund",
+                  "candidates": 2
+                }
+              ]
+            },
+            {
+              "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+              "line": 94,
+              "code": "let ix: Instruction = load_instruction_at_checked(0, ix_sysvar.as_ref().unwrap())?;",
+              "function": "verify_timeout",
+              "item": null,
+              "kind": "check",
+              "import": "use anchor_lang::solana_program::sysvar::instructions::load_instruction_at_checked;",
+              "called_from": [
+                {
+                  "file": "swaps/programs/swap-program/src/ixs/refund.rs",
+                  "line": 34,
+                  "function": "process_refund",
+                  "candidates": 1
+                },
+                {
+                  "file": "swaps/programs/swap-program/src/lib.rs",
+                  "line": 165,
+                  "function": "offerer_refund",
+                  "candidates": 2
+                }
+              ]
+            }
+          ],
+          "more_sites": 0,
+          "dependencies": [],
+          "lockfile": "swaps/Cargo.lock",
+          "matches_deployed": true
+        }
+      },
+      "consider": [
+        "What changes is the instruction-introspection check shown below, which requires a signature-precompile instruction (Ed25519) earlier in the transaction, and whoever produces those signatures (your backend, a relayer, an outside signer set or the user's wallet).",
+        "Solana's planned upgrade covers wallets and validators; Anza names programs that check signatures themselves as needing their own path. Solana has no post-quantum signature precompile yet, so plan an in-program verifier or a future syscall, behind a version flag so both schemes verify during the switch.",
+        "Plan for size: a Falcon-512 signature is 666 bytes and its public key 897 bytes, against 65 and 64 for secp256k1 (64 and 32 for Ed25519). A few such signatures do not fit one 1,232-byte transaction, so plan a buffer account (post the signatures first, verify after) and larger signer-set accounts.",
+        "This program is immutable: the change ships as a new program, with users and state moved to it."
+      ]
+    },
+    {
+      "id": "QR-IMMUTABLE",
+      "severity": "info",
+      "threat": "quantum, future",
+      "title": "Program is immutable (no upgrade authority)",
+      "confidence": "high",
+      "category": "authority",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 487311769 via getAccountInfo (2026-12-29T07:43:02Z)",
+      "dependency": {
+        "what": "Program is immutable (no upgrade authority)",
+        "evidence": [
+          "loader: upgradeable (BPFLoaderUpgradeable)",
+          "upgrade authority: none"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "No key can replace this program, so there is no upgrade-key risk. It also means any cryptography listed above cannot be fixed in place: the fix is a new program and a migration of users and state.",
+        "exploitability": "not assessed",
+        "migration": [
+          {
+            "text": "If a finding above applies, plan the replacement program and the state migration now.",
+            "url": null
+          }
+        ]
+      },
+      "where_to_change": {},
+      "consider": []
+    },
+    {
+      "id": "QR-HASHES",
+      "severity": "ok",
+      "threat": "not affected",
+      "title": "Hash syscalls: sol_sha256",
+      "confidence": "high",
+      "category": "bytecode",
+      "source": "deployed bytecode of atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC, read at slot 487311769 via getAccountInfo (2026-12-29T07:43:02Z)",
+      "dependency": {
+        "what": "Hash syscalls: sol_sha256",
+        "evidence": [
+          "sol_sha256 used"
+        ]
+      },
+      "runtime_usage": "Not observed by this scan (a static read does not show whether or when the code runs).",
+      "security_risk": {
+        "why": "Hash functions keep about half their security bits against Grover's algorithm; 256-bit hashes are not a migration item.",
+        "exploitability": "not assessed",
+        "migration": []
+      },
+      "where_to_change": {},
+      "consider": []
+    }
+  ]
+}

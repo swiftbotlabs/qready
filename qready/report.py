@@ -14,6 +14,61 @@ def _c(code, s, color):
     return "\033[%sm%s\033[0m" % (code, s) if color else s
 
 
+def where_lines(f, rep=None):
+    """Plain lines for the 'Where to change it' block of one finding (shared by text and Markdown)."""
+    w = f.get("where_to_change") or {}
+    out = []
+    for b in w.get("bytecode", []):
+        if b.get("precompile_id"):
+            out.append("bytecode: the precompile's program id %s, found as %s; the code that compares an "
+                       "instruction's program id with it is the check to change" % (b["precompile_id"], b["found"]))
+            continue
+        line = "bytecode: %s call at file offset %s" % (b["syscall"], b["offset"])
+        if b.get("function"):
+            line += ", inside the function at %s, %d call(s) below the entrypoint" % (b["function"], b["call_depth"])
+        if b.get("reach") == "not reached":
+            line += " (not reached from the entrypoint)"
+        out.append(line)
+    src = w.get("source")
+    if src:
+        tag = ("source matches the deployed bytecode" if src.get("matches_deployed")
+               else "source NOT proven to match the deployed bytecode")
+        tree = (rep or {}).get("meta", {}).get("source_tree", {}) if rep else {}
+        where = tree.get("label") or ""
+        if tree.get("program_crate"):
+            where += " (program crate %s)" % tree["program_crate"]
+        elif tree:
+            where += (" (the program's own crate was not found: no crate in the source declares this id, so these "
+                      "lines are from the whole repository)")
+        if not src.get("sites") and not src.get("dependencies"):
+            out.append("source (%s): no line in the program's own crates makes this call; it may come from a "
+                       "dependency outside the repository" % tag)
+        for st in src.get("sites", []):
+            line = "source: %s:%d" % (st["file"], st["line"])
+            if st.get("function"):
+                line += " in fn %s" % st["function"]
+            elif st.get("item"):
+                line += " in %s" % st["item"]
+            chain = [c["function"] for c in st.get("called_from", []) if c.get("function")]
+            if chain:
+                line += ", called from " + " <- ".join(chain) + " (callers matched by name)"
+            if st.get("kind") == "check":
+                line += " [point check]" if "CURVE" in f["id"] else " [reads another instruction of the transaction]"
+            out.append(line)
+            out.append("    %s" % st["code"])
+            if st.get("import") and st["import"] not in st["code"]:
+                out.append("    from: %s" % st["import"])
+        if src.get("more_sites"):
+            out.append("source: %d more place(s) in the code" % src["more_sites"])
+        for d in src.get("dependencies", []):
+            v = (" " + ", ".join(d["versions"])) if d.get("versions") else ""
+            out.append("dependency: %s:%d declares %s%s%s" % (d["file"], d["line"], d["crate"], v,
+                                                           " (Cargo.lock)" if v else ""))
+        if src.get("sites") or src.get("dependencies"):
+            out.append("(%s%s)" % (tag, ": " + where if where else ""))
+    return out
+
+
 def text(rep, color=None, width=92):
     if color is None:
         color = (sys.stdout.isatty() or bool(os.environ.get("FORCE_COLOR"))) and not os.environ.get("NO_COLOR")
@@ -45,6 +100,11 @@ def text(rep, color=None, width=92):
             out.append(_c("2", "      · " + e, color))
         if f.get("source"):
             out.append(_c("2", "      source: " + f["source"], color))
+        wl = where_lines(f, rep)
+        if wl:
+            out.append(_c("1", "      Where to change it:", color))
+            for x in wl:
+                out.append(("      · " + x) if not x.startswith("    ") else ("        " + x.strip()))
         if f["severity"] != "ok":
             out.append(_c("1", "      Runtime usage:", color))
             out.append(w(f["runtime_usage"], "      "))
@@ -53,6 +113,10 @@ def text(rep, color=None, width=92):
             out.append(w("Exploitability: not assessed (we did not test whether this can be exploited).", "      "))
             for mg in risk["migration"]:
                 out.append(w(("→ " + mg["text"]) + ((" " + mg["url"]) if mg["url"] else ""), "      "))
+            if f.get("consider"):
+                out.append(_c("1", "      What to consider for the migration:", color))
+                for i, c in enumerate(f["consider"], 1):
+                    out.append(textwrap.fill(c, width, initial_indent="      %d. " % i, subsequent_indent="         "))
         out.append("")
     nc = rep.get("not_confirmed") or []
     if nc:
@@ -87,6 +151,17 @@ def markdown(rep):
              ["- `%s`" % e.replace("`", "'") for e in dep["evidence"]] + [""]
         if f.get("source"):
             L += ["*Source: %s*" % f["source"], ""]
+        wl = where_lines(f, rep)
+        if wl:
+            L += ["**Where to change it**", ""]
+            for x in wl:
+                if x.startswith("    from: "):
+                    L.append("  from `%s`" % x[10:].replace("`", "'"))
+                elif x.startswith("    "):
+                    L.append("  `%s`" % x.strip().replace("`", "'"))
+                else:
+                    L.append("- " + x)
+            L.append("")
         if f["severity"] != "ok":
             L += ["**Runtime usage.** " + f["runtime_usage"], "",
                   "**Security risk.** " + risk["why"], "",
@@ -95,6 +170,9 @@ def markdown(rep):
             for mg in risk["migration"]:
                 L.append("- [%s](%s)" % (mg["text"], mg["url"]) if mg["url"] else "- " + mg["text"])
             L.append("")
+            if f.get("consider"):
+                L += ["**What to consider for the migration**", ""]
+                L += ["%d. %s" % (i, c) for i, c in enumerate(f["consider"], 1)] + [""]
     nc = rep.get("not_confirmed") or []
     if nc:
         L += ["## Not confirmed", "", "What this scan did **not** verify:", ""]
@@ -118,10 +196,20 @@ def sarif(rep):
         dep, risk = f["dependency"], f["security_risk"]
         rules.setdefault(f["id"], {"id": f["id"], "shortDescription": {"text": f["title"]},
                                    "fullDescription": {"text": risk["why"]},
-                                   "help": {"text": "\n".join(m["text"] + (" " + m["url"] if m["url"] else "")
-                                                              for m in risk["migration"])},
+                                   "help": {"text": "\n".join([m["text"] + (" " + m["url"] if m["url"] else "")
+                                                               for m in risk["migration"]] +
+                                                              ["%d. %s" % (i, c) for i, c in
+                                                               enumerate(f.get("consider") or [], 1)])},
                                    "properties": {"threat": f["threat"]}})
         locs = []
+        src = (f.get("where_to_change") or {}).get("source") or {}
+        for st in src.get("sites", []):
+            locs.append({"physicalLocation": {"artifactLocation": {"uri": st["file"]},
+                                              "region": {"startLine": st["line"]}},
+                         "message": {"text": "in fn %s" % st["function"] if st.get("function") else st["code"]}})
+        for d in src.get("dependencies", []):
+            locs.append({"physicalLocation": {"artifactLocation": {"uri": d["file"]}, "region": {"startLine": d["line"]}},
+                         "message": {"text": "declares %s" % d["crate"]}})
         for e in dep["evidence"]:
             mm = re.match(r"^(\S+?):(\d+)\s", e)
             if mm and f["category"] == "source":
@@ -130,7 +218,8 @@ def sarif(rep):
         if not locs:
             locs = [{"logicalLocations": [{"name": rep["target"], "kind": "module"}]}]
         props = {"dependency_evidence": dep["evidence"], "runtime_usage": f["runtime_usage"],
-                 "security_risk": risk["why"], "exploitability": "not assessed"}
+                 "security_risk": risk["why"], "exploitability": "not assessed",
+                 "consider": f.get("consider") or [], "where_to_change": f.get("where_to_change") or {}}
         if f.get("source"):
             props["source"] = f["source"]
         res = {"ruleId": f["id"], "level": SARIF_LEVEL[f["severity"]],

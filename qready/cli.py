@@ -25,7 +25,7 @@ def cmd_scan(a):
     code = 0
     for t in a.targets:
         try:
-            rep = scan_target(t, rpc)
+            rep = scan_target(t, rpc, source=a.source, source_cache=a.source_cache)
         except (ChainError, ElfError, ValueError) as e:
             print("qready: %s: %s" % (t, e), file=sys.stderr)
             code = 2
@@ -51,7 +51,7 @@ def cmd_batch(a):
     index = []
     for i, pid in enumerate(ids, 1):
         try:
-            rep = scan_target(pid, rpc)
+            rep = scan_target(pid, rpc, source=a.source, source_cache=a.source_cache)
             write(rep, os.path.join(a.outdir, pid + ".json"))
             write(rep, os.path.join(a.outdir, pid + ".md"))
             index.append({"program": pid, "verdict": rep["verdict"]["label"],
@@ -84,11 +84,18 @@ def main(argv=None):
     s.add_argument("--json", dest="json_stdout", action="store_true", help="print JSON instead of text")
     s.add_argument("--fail-on", choices=["critical", "high", "medium", "low"],
                    help="exit 3 if any finding is at or above this severity (for CI)")
+    s.add_argument("--source", default=None,
+                   help="tie each finding to source lines: 'auto' (the commit the verified-build registry matched to "
+                        "the deployed bytes), a folder, or https://github.com/<owner>/<repo>@<commit>")
+    s.add_argument("--source-cache", default=None,
+                   help="folder of checkouts named <owner>__<repo>@<commit10>, used before fetching")
     s.set_defaults(fn=cmd_scan)
     b = sub.add_parser("batch", help="scan a list of program ids into a folder of reports")
     b.add_argument("listfile")
     b.add_argument("outdir")
     b.add_argument("--delay", type=float, default=1.0, help="seconds between programs (public RPC limits)")
+    b.add_argument("--source", default=None, choices=["auto"], help="'auto': source lines for verified builds")
+    b.add_argument("--source-cache", default=None)
     b.set_defaults(fn=cmd_batch)
     w = sub.add_parser("serve", help="local web page: paste a program id, get the report")
     w.add_argument("--host", default="127.0.0.1")

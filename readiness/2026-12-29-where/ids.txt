@@ -1,0 +1,24 @@
+# build-matched (verify.osec.io hash = deployed bytes) with a breakable-crypto finding
+gtwqvLL93XK7pC2eMvfGamqokvs19AytzaVhrL2iKiz  # Axelar gateway
+offqSMQWgQud6WJz694LRzkeN5kMYpCHTpXQr3Rkcjm  # Chainlink CCIP offramp
+CdvSq48QUukYuMczgZAVNZrwcHNshBdtqrjW26sQiGPs  # Polymer prover
+EFaNWErqAtVWufdNb7yofSHHfWFos843DFpu4JBw24at  # Wormhole verify-vaa shim
+4Zmi8rE6TYbS2fVb5TS9yLFoAvHGwySRYPssvV9sNJqb  # LayerZero
+EaDQN4gpKBApyfd4UPkjeuahenFzBtZbmwVeipbEf79o  # LayerZero
+XzTT4XB8m7sLD2xi6snefSasaswsKCxx5Tifjondogm  # Ondo GM
+atq2FYuvww5EF6qeB28gj9tkao6Ld9mEGUzF4M93cCC  # Atomiq swap
+yoAKw22kCCCStCP5uJ9mkMa8NGjYdtnGgNDxBrv8kfe  # Redpacket
+9fhQBbumKEFuXtMBDw8AaQyAjCorLGJQiS3skWZdQyQD  # Privacy Cash
+Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz  # MagicBlock VRF
+TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb  # Token-2022
+ed25519X8gRBz9c7nyELiDri7uNGYUdAVjQTAC1VijG  # vector ed25519
+# no verified build that matches: bytecode locations only
+rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ  # Pyth receiver
+worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth  # Wormhole core
+SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7  # Light system
+JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4  # Jupiter v6
+BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi
+DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH
+3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU
+# point check only (QR-CURVE-CHECK, not affected): kept for the hand-label check
+DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh  # MagicBlock delegation
