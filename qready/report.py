@@ -127,6 +127,71 @@ def text(rep, color=None, width=92):
     return "\n".join(out)
 
 
+ISSUES_URL = "https://github.com/swiftbotlabs/qready/issues"
+
+
+def _first_sentence(s):
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z])", s.strip(), maxsplit=1)[0]
+
+
+def brief_places(f):
+    """(places, note) for one finding: where to change it in as few words as the evidence allows."""
+    w = f.get("where_to_change") or {}
+    src = w.get("source") or {}
+    calls = [s for s in src.get("sites", []) if s.get("kind") != "check"] or src.get("sites", [])
+    if calls:
+        out = ["%s:%d" % (s["file"], s["line"]) + (" in %s" % s["function"] if s.get("function") else "") for s in calls]
+        more = len(out) - 1 + (src.get("more_sites") or 0)
+        note = ("this source matches the deployed bytecode" if src.get("matches_deployed")
+                else "this source is NOT proven to match the deployed bytecode")
+        return out[:1] + (["and %d more place(s): see the full report" % more] if more else []), note
+    if src.get("dependencies"):
+        d = src["dependencies"][0]
+        note = ("this source matches the deployed bytecode" if src.get("matches_deployed")
+                else "this source is NOT proven to match the deployed bytecode")
+        return ["no line of the program's own; it comes from %s (%s:%d)" % (d["crate"], d["file"], d["line"])], note
+    for b in w.get("bytecode", []):
+        if b.get("precompile_id"):
+            return ["bytecode only: where the code compares an id with %s" % b["precompile_id"]], None
+        return ["bytecode only: %s call at file offset %s" % (b["syscall"], b["offset"])], None
+    if f["id"].startswith("QR-UPGRADE"):
+        return ["no code change: the program's upgrade authority"], None
+    ev = f["dependency"]["evidence"]          # a source scan: its evidence lines already are file:line
+    return [ev[0]] + (["and %d more place(s): see the full report" % (len(ev) - 1)] if len(ev) > 1 else []), None
+
+
+def brief(rep, color=None, width=100):
+    """What a maintainer needs first: what is exposed, the line to change, the first step. The proof stays in text()."""
+    if color is None:
+        color = (sys.stdout.isatty() or bool(os.environ.get("FORCE_COLOR"))) and not os.environ.get("NO_COLOR")
+    st = rep["meta"].get("security_txt") or {}
+    v = rep["verdict"]
+    todo = [f for f in rep["findings"] if f["severity"] not in ("ok", "info")]
+    out = [_c("1", rep["target"] + ("  (%s)" % st["name"] if st.get("name") else ""), color),
+           _c(VERDICT_COLOR[v["label"]], " %s " % v["label"], color)
+           + "  %d finding(s) to plan for" % len(todo), ""]
+    row = lambda k, s: textwrap.fill(s, width, initial_indent="  %-8s" % k, subsequent_indent=" " * 10,
+                                     break_long_words=False, break_on_hyphens=False)
+    for f in todo:
+        out.append("%s %s" % (_c(SEV_COLOR[f["severity"]], f["severity"].upper(), color), _c("1", f["title"], color)))
+        places, note = brief_places(f)
+        for i, p in enumerate(places):
+            out.append(row("" if i else "change", p))
+        if note:
+            out.append(row("source", note))
+        if f.get("consider"):
+            out.append(row("first", _first_sentence(f["consider"][0]).replace(" shown below", "")))
+        out.append("")
+    listed = [f for f in rep["findings"] if f["id"].startswith("QR-IDLIST")]
+    for f in listed:                          # never shown as clean: the id is there, its use is not confirmed
+        out += [row("check", "a signature precompile id (%s) is listed, use not confirmed: look in the code"
+                    % f["id"].rsplit("-", 1)[-1].lower().replace("ed", "Ed")), ""]
+    out.append(row("limits", "a dependency, not a proof that it runs or can be exploited" if todo or listed
+                   else "nothing to plan for in this scan; off-chain cryptography is not covered"))
+    out.append(row("wrong?", "tell us which line: " + ISSUES_URL))
+    return "\n".join(out)
+
+
 def markdown(rep):
     m, v = rep["meta"], rep["verdict"]
     L = ["# Quantum readiness report: `%s`" % rep["target"], "",

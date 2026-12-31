@@ -151,6 +151,8 @@ Options: `-o report.md`, `-o report.json`, `-o report.sarif` (repeatable), `--js
 Reachability runs automatically; each curve/secp256k1 finding's evidence says whether the call is reached from the entrypoint.
 `--source auto` (or a folder, or `https://github.com/<owner>/<repo>@<commit>`) adds the source lines of each finding;
 `--source-cache <dir>` reuses checkouts named `<owner>__<repo>@<commit10>`.
+`--brief` prints the short view a maintainer needs first: what is exposed, the line to change, the first step. The full
+report stays the default and holds the evidence.
 
 ### In CI (GitHub Actions)
 

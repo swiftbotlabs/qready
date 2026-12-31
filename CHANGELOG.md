@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-31
+
+- `qready scan ... --brief`: a few lines per finding (what is exposed, the line to change, whether that source matches
+  the deployed bytes, the first step) and where to tell us a line is wrong. The full report is unchanged and stays the
+  default. A precompile id that is only listed is still shown as "listed, use not confirmed", never as clean.
+
 ## 0.3.0 — 2026-12-29
 
 Every finding says where to change it and what to consider for the migration.

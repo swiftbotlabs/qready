@@ -8,7 +8,7 @@ import time
 from . import __version__
 from .chain import Rpc, ChainError, DEFAULT_RPC
 from .elf import ElfError
-from .report import text, write
+from .report import brief, text, write
 from .rules import SEVERITY_ORDER
 from .scan import scan_target
 
@@ -33,7 +33,7 @@ def cmd_scan(a):
         if a.json_stdout:
             print(json.dumps(rep, indent=2))
         else:
-            print(text(rep))
+            print(brief(rep) if a.brief else text(rep))
         for out in a.out or []:
             if len(a.targets) > 1:
                 base, ext = os.path.splitext(out)
@@ -82,6 +82,8 @@ def main(argv=None):
     s.add_argument("targets", nargs="+")
     s.add_argument("-o", "--out", action="append", help="also write a report (.json, .md, .sarif or .txt); repeatable")
     s.add_argument("--json", dest="json_stdout", action="store_true", help="print JSON instead of text")
+    s.add_argument("--brief", action="store_true",
+                   help="a few lines per finding: what is exposed, where to change it, the first step")
     s.add_argument("--fail-on", choices=["critical", "high", "medium", "low"],
                    help="exit 3 if any finding is at or above this severity (for CI)")
     s.add_argument("--source", default=None,
