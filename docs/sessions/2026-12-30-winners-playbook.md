@@ -28,5 +28,5 @@ including two that stop the short view from looking cleaner than the full one (s
 precompile id that is only listed).
 
 ## What this does not show yet
-No maintainer has used the short view. On 28 and 29 December we mailed teams whose programs we scanned and asked whether we read
+No maintainer has used the short view. Between 26 and 29 December we mailed seven teams whose programs we scanned and asked whether we read
 their code right. Until someone answers, `--brief` is our guess at what they need.
