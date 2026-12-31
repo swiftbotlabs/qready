@@ -459,8 +459,10 @@ def verdict(findings):
 # Short, developer-facing notes per finding: what changes, in what order, and what breaks if you forget it. Facts
 # only; sizes are the published parameter sizes (Falcon-512: 666-byte padded signature, 897-byte public key).
 _SIG_SIZE = ("Plan for size: a Falcon-512 signature is 666 bytes and its public key 897 bytes, against 65 and 64 "
-             "for secp256k1 (64 and 32 for Ed25519). A few such signatures do not fit one 1,232-byte transaction, so "
-             "plan a buffer account (post the signatures first, verify after) and larger signer-set accounts.")
+             "for secp256k1 (64 and 32 for Ed25519). One signature with its key is already over the old 1,232-byte "
+             "transaction limit; a version 1 transaction holds 4,096 bytes, so two fit and a larger signer set needs "
+             "several transactions or a buffer account (post the signatures first, verify after). Signer-set accounts "
+             "grow too.")
 CONSIDER = {
     "QR-SECP256K1-RECOVER": [
         "Start with the signers, not the call: list whose secp256k1 keys this check accepts (guardians, a verifier "

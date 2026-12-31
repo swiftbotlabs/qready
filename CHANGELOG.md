@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-31
+
+- The signature-size note named only the old 1,232-byte transaction limit. Version 1 transactions, live on mainnet
+  since September 2026, hold 4,096 bytes: the note now says what fits in each. Reports made before today carry the old note.
+
 ## 0.3.1 — 2026-12-31
 
 - `qready scan ... --brief`: a few lines per finding (what is exposed, the line to change, whether that source matches
